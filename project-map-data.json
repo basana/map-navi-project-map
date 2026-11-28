@@ -14,8 +14,8 @@
       "todo": "Запланировано"
     },
     "dashboard": "Панель показывает состояние карты и журнал изменений с точным местным временем (Europe/Berlin).",
-    "currentFocus": "28 Nov 2026: responsive audit now confirms the live turrettales.de map is constrained by fixed dimensions: #mapDiv has a 400px height on default layout; min-width:768px applies width/max-width 900px and height 600px; no wide-desktop breakpoint was found. New interaction Preview already has 100dvh full-screen map + top categories + bottom rail in source, but its device layout is untested. Prioritize responsive fix in the new isolated Preview, removing fixed map dimensions and recalculating Leaflet size/bounds on resize/orientation/panel changes; improve POI legibility and fullscreen icon. User does not need browser Responsive Design tools. No merge or Production publish without explicit approval. Weak-network tile diagnostics and 01.12 content cleanup remain open.",
-    "updatedAt": "2026-11-28T19:30:00+01:00",
+    "currentFocus": "28 Nov 2026: permanent Preview register created. Published GPS/My Ship Preview URL, source repo, branch and commit are recorded separately from the source-only full bottom-panel interaction branch. Keep Preview and Production strictly isolated; record exact commit and manual tests for every future Preview deployment.",
+    "updatedAt": "2026-11-28T19:45:00+01:00",
     "timeZone": "Europe/Berlin"
   },
   "groups": [
@@ -594,6 +594,39 @@
         {
           "label": "Project Map",
           "url": "https://basana.github.io/map-navi-project-map/"
+        }
+      ]
+    },
+    {
+      "id": "preview-register",
+      "group": "technical",
+      "title": "Preview — постоянный реестр",
+      "subtitle": "Адреса, commit SHA, публикация и тесты",
+      "status": "done",
+      "summary": "Создан постоянный реестр Preview. Опубликованный GPS / My Ship Preview и отдельная source-only ветка большой нижней панели записаны раздельно, чтобы больше не путать опубликованную версию с экспериментальной.",
+      "details": "Опубликованный Preview: https://basana.github.io/turret-tales-preview/ ; repo basana/turret-tales-preview ; branch main ; recorded commit 595f8df38df4e36db2f61e3002aed0528803b0ad (26 Nov 2026). README репозитория подтверждает назначение isolated GPS Follow / Free View Preview, статус Not Production и этот адрес. Пользователь сообщает, что многократно открывал и тестировал Preview. Отдельно: большая нижняя панель находится в source branch map-navi-interaction-build-2026-11-25, HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059; Pages deployment и URL этой ветки не подтверждены. Не смешивать эти две сборки. Не использовать старую публикацию turret-tales-experimental-preview как эталон.",
+      "where": "PREVIEW_REGISTER_2026-11-28.md; README.md и index.html в basana/turret-tales-preview",
+      "next": "При каждом новом обновлении Preview добавлять URL, repo/branch, полный SHA, deployment run, дату и результаты ручной проверки в PREVIEW_REGISTER_2026-11-28.md. Для полной нижней панели отдельно найти или создать подтверждённую публикацию из interaction branch — без Production.",
+      "links": [
+        {
+          "label": "Постоянный реестр Preview",
+          "url": "https://github.com/basana/map-navi-project-map/blob/main/PREVIEW_REGISTER_2026-11-28.md"
+        },
+        {
+          "label": "Открыть опубликованный Preview",
+          "url": "https://basana.github.io/turret-tales-preview/"
+        },
+        {
+          "label": "Исходный репозиторий Preview",
+          "url": "https://github.com/basana/turret-tales-preview"
+        },
+        {
+          "label": "Recorded Preview commit",
+          "url": "https://github.com/basana/turret-tales-preview/commit/595f8df38df4e36db2f61e3002aed0528803b0ad"
+        },
+        {
+          "label": "Отдельная ветка большой нижней панели",
+          "url": "https://github.com/basana/turret-tales-preview/tree/map-navi-interaction-build-2026-11-25"
         }
       ]
     }
