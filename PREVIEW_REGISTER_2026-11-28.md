@@ -31,16 +31,19 @@
 
 - **Intended Preview URL:** https://basana.github.io/map-navi-project-map/full-panel-preview/
 - **Deployment repository:** https://github.com/basana/map-navi-project-map
-- **Deployment branch under preparation:** `restore/full-panel-preview-2026-11-29`
+- **Deployment branch merged:** `restore/full-panel-preview-2026-11-29` → `main`
 - **Source repository:** https://github.com/basana/turret-tales-preview
 - **Source branch:** `map-navi-interaction-build-2026-11-25`
 - **Exact source HEAD:** `65facc6fa1f5150deb174d4fab816e3be4ae8059`
 - **Source files:** `index.html`, `map-navi-full-panel.js`, `manifest.json`
 - **Restoration changes:** fixed the stale JS URL that pointed to the rejected experimental Preview; moved the module alongside the restored page; gave the restored page its own manifest; repaired both state helpers and drag snap points so compact / quarter / third / half / full are all reachable. The original source CSS already contained quarter and half styling.
 - **Production boundary:** only the Project Map repository is changed. No application Production files, Netlify site, or live turrettales.de assets are modified.
-- **Deployment state:** pending. The URL above is not confirmed live until the GitHub Pages workflow succeeds and the page/module are fetched successfully.
-- **Manual test state:** pending. Do not label this version approved or device-tested.
-- **Known remaining checks:** category switching, My Ship save/show, POI cards and marker focus, five sheet heights, iPhone portrait, iPad landscape, and map movement while the panel expands. The source currently calls Leaflet `invalidateSize()`; smooth upward map shifting is not yet verified.
+- **Live deployment commit:** `9a03f48b2dcb4d39c7a264237b25150da0359ec4` (Project Map repository `main`).
+- **GitHub Pages workflow:** [Run #91 — successful, 17 seconds](https://github.com/basana/map-navi-project-map/actions/runs/46292411043).
+- **Deployment state:** published and fetched successfully. The page, its JS module and its manifest all return successfully at the Preview URL above.
+- **Browser test:** [Desktop browser test run](https://agent.tinyfish.ai/runs/60ecbb6b-8d25-4dfa-979b-d2fc12776866), 29 Nov 2026. Map and markers rendered; bottom rail/handle present; Places / My Ship / Toilets / Pharmacy buttons present; Toilets displayed 12 cards and Pharmacy 10; no JavaScript runtime errors observed; GPS permission was not requested.
+- **Manual/device test state:** iPhone/iPad testing is still pending. The desktop browser test is not user approval.
+- **Known remaining checks:** Places mode showed its hint but no object cards in the desktop test; investigate why its initial castle-card track was empty. My Ship had no saved berth, so save/show was not tested. Carto tiles showed an `API KEY REQUIRED` watermark; map remained interactive. Verify POI marker focus, drag through all five heights, iPhone portrait, iPad landscape, and smooth map movement while the panel expands. The source currently calls Leaflet `invalidateSize()`; upward map shifting is not yet verified.
 
 ## Operating rule — never lose Preview again
 
