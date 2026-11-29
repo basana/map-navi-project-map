@@ -4,7 +4,7 @@
     "subtitle": "Рабочая карта решений и реализации ChatGPT + Anatoly",
     "updated": "2026-11-29",
     "scope": "Project Map — единый журнал решений, реализации и релизного контроля. Текущий план переноса и сроки первой экскурсии вынесены в IMPLEMENTATION_RELEASE_TRACKER_2026-11-15.md.",
-    "branch": "Application main 212334d45 (index blob 59e4db3c, sw blob e2ea1a5f unchanged). Application candidate feature/map-navi-poi-pulse-states-2026-11-19 remains exact HEAD 80f542b3 (37 ahead / 1 behind main; 33 ahead integration f29ad217; 20 ahead PR #6 4c0d6d28); index blob 43cc9949, sw blob 5fdf2b83. Separate Preview interaction branch map-navi-interaction-build-2026-11-25 is exact HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059 (43 ahead / 1 behind Preview main 41d2f051), index blob 46d13413, module blob fb82b733; source contains full-screen map, dynamic Places/My Ship/Toilets/Pharmacy rail and POI cards, but Pages deployment, runtime/device tests and user approval are unverified. Its base href still points to production. No Netlify deployed commit confirmed. Full Panel Preview restoration: source 65facc6fa1f5150deb174d4fab816e3be4ae8059 copied to Project Map Pages /full-panel-preview/; external module path repaired; quarter/half snap states restored in both state helpers and drag snap points. Deployment and runtime/device checks pending.",
+    "branch": "Application main 212334d45 (index blob 59e4db3c, sw blob e2ea1a5f unchanged). Application candidate feature/map-navi-poi-pulse-states-2026-11-19 remains exact HEAD 80f542b3 (37 ahead / 1 behind main; 33 ahead integration f29ad217; 20 ahead PR #6 4c0d6d28); index blob 43cc9949, sw blob 5fdf2b83. Separate Preview interaction branch map-navi-interaction-build-2026-11-25 is exact HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059 (43 ahead / 1 behind Preview main 41d2f051), index blob 46d13413, module blob fb82b733; source contains full-screen map, dynamic Places/My Ship/Toilets/Pharmacy rail and POI cards, but Pages deployment, runtime/device tests and user approval are unverified. Its base href still points to production. No Netlify deployed commit confirmed. Full Panel Preview restoration: source 65facc6fa1f5150deb174d4fab816e3be4ae8059 copied to Project Map Pages /full-panel-preview/; external module path repaired; quarter/half snap states restored in both state helpers and drag snap points. Pages deployment succeeded; desktop browser test passed for the Full Panel Preview, with iPhone/iPad checks still pending.",
     "mainProtected": true,
     "legend": {
       "done": "Сделано / зафиксировано",
@@ -14,8 +14,8 @@
       "todo": "Запланировано"
     },
     "dashboard": "Панель показывает состояние карты и журнал изменений с точным местным временем (Europe/Berlin).",
-    "currentFocus": "29 Nov 2026: Full Bottom Panel Preview is now published at https://basana.github.io/map-navi-project-map/full-panel-preview/ from source 65facc6, via Project Map Pages commit 9a03f48 and successful workflow #91. Desktop browser test confirms map/markers, expandable rail, four categories, 12 toilet cards and 10 pharmacy cards, with no JS errors. Follow-up: Places card track appeared empty in the test; Carto basemap watermark; verify My Ship saved berth, five drag heights and map offset on iPhone/iPad. Project Map spatial-node coordinates repaired; visual graph check remains pending. Production untouched.",
-    "updatedAt": "2026-11-29T19:05:06+01:00",
+    "currentFocus": "29 Nov 2026: Full Panel Preview is live at https://basana.github.io/map-navi-project-map/full-panel-preview/ (source 65facc6, Project Map Pages commit 9a03f48). Desktop test confirms map, expandable panel, categories, 12 Toilets cards and 10 Pharmacy cards; Places card track needs follow-up, Carto tiles show an API KEY REQUIRED watermark, and iPhone/iPad checks remain pending. Project Map dashboard syntax repaired in commit 6479725; browser verification confirms Dashboard and interactive graph now render all 31 nodes / 32 connections, including both spatial nodes. Production untouched.",
+    "updatedAt": "2026-11-29T19:11:23+01:00",
     "timeZone": "Europe/Berlin"
   },
   "groups": [
@@ -166,9 +166,9 @@
       "subtitle": "Три круглые кнопки в одной правой колонке",
       "status": "progress",
       "summary": "The separate Full Panel Preview is restored and published at https://basana.github.io/map-navi-project-map/full-panel-preview/. Desktop browser test confirmed the map, expandable panel, four categories, 12 toilet cards and 10 pharmacy cards. Places card track appeared empty in the test; device testing remains pending.",
-      "details": "29 Nov restoration: copied the source build from basana/turret-tales-preview branch map-navi-interaction-build-2026-11-25 (HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059) into Project Map Pages /full-panel-preview/. Replaced the stale experimental-preview module URL with the dedicated hosted module. Fixed both state helpers and drag snap points to support compact / quarter / third / half / full; source CSS already defined quarter and half. The source still uses <base href=\"https://turrettales.de/\"> for established public assets. Deployment and runtime/device checks remain pending; this is not Production. Published 29 Nov 2026: Project Map Pages commit 9a03f48b2dcb4d39c7a264237b25150da0359ec4; GitHub Pages workflow #91 succeeded (17s). Desktop browser test run 60ecbb6b-8d25-4dfa-979b-d2fc12776866 confirmed map/markers, panel handle and categories; Toilets=12 cards, Pharmacy=10 cards, no JS runtime errors. Follow-up: Places list was empty in test; Carto tiles show API KEY REQUIRED watermark; My Ship saved berth not tested; iPhone/iPad and smooth map shift remain unverified.",
+      "details": "29 Nov restoration: copied the source build from basana/turret-tales-preview branch map-navi-interaction-build-2026-11-25 (HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059) into Project Map Pages /full-panel-preview/. Replaced the stale experimental-preview module URL with the dedicated hosted module. Fixed both state helpers and drag snap points to support compact / quarter / third / half / full; source CSS already defined quarter and half. The source still uses <base href=\"https://turrettales.de/\"> for established public assets. Deployment and runtime/device checks remain pending; this is not Production. Published 29 Nov 2026: Project Map Pages commit 9a03f48b2dcb4d39c7a264237b25150da0359ec4; GitHub Pages workflow #91 succeeded (17s). Desktop browser test run 60ecbb6b-8d25-4dfa-979b-d2fc12776866 confirmed map/markers, panel handle and categories; Toilets=12 cards, Pharmacy=10 cards, no JS runtime errors. Follow-up: Places list was empty in test; Carto tiles show API KEY REQUIRED watermark; My Ship saved berth not tested; iPhone/iPad and smooth map shift remain unverified. Project Map repair 29 Nov: found and fixed a literal `\\\\n` sequence outside a string in `renderDashboard()` that prevented the entire inline script from parsing. After Pages workflow #95 succeeded, browser test 99811104-0b16-4081-b31d-e377ac8124ea confirmed the Dashboard and interactive graph render; 31 nodes and 32 connections are visible, both spatial nodes open their details, and no script errors were observed.",
       "where": "basana/turret-tales-christmas: integration PR #3 commit 943801e; draft PR #6 head 8beefce; separate Preview commits db9f392, 6d6a9bf, fc0078a, b27c044",
-      "next": "After Pages deployment, verify the Full Panel Preview opens, module loads, drag/tap reaches all five states, categories switch correctly, cards focus the right map point, and layout works in iPhone portrait + iPad landscape. Separately assess smooth map shift while panel expands; source currently invalidates Leaflet size but map offset is not verified.",
+      "next": "Follow up on the empty Places card track in Full Panel Preview, the Carto API KEY REQUIRED tile watermark, My Ship saved-berth flow, iPhone/iPad layout and smooth map shift while panel expands.",
       "links": [
         {
           "label": "Integration branch",
@@ -1162,6 +1162,16 @@
       "summary": "В renderMap добавлены координаты для группы spatial и третьего ряда; canvas/SVG увеличены до 1120px по высоте. В Project Map добавлена отдельная ссылка Full Panel Preview. JSON по-прежнему содержит 31 узел и 32 связи. Визуальная проверка графа в браузере пока не завершена.",
       "nodeId": "spatial-architecture",
       "commitUrl": "https://github.com/basana/map-navi-project-map/commit/9a03f48b2dcb4d39c7a264237b25150da0359ec4"
+    },
+    {
+      "date": "2026-11-29",
+      "timestamp": "2026-11-29T19:11:23+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "repair",
+      "title": "Project Map — исправлена синтаксическая ошибка, граф проверен",
+      "summary": "В index.html найдена лишняя буквальная последовательность \\\\n вне JS-строки между HTML-фрагментами календаря в renderDashboard(). Из-за неё весь inline script не разбирался. Последовательность заменена на настоящий перенос строки; inline JavaScript проходит синтаксическую проверку. GitHub Pages workflow #95 успешен (21s), commit 647972544ee02cea440fcdde1cb93004ae89bb27. Browser test 99811104-0b16-4081-b31d-e377ac8124ea: Dashboard показывает статистику; вкладка Карта отрисовывает 31 узел и 32 связи; обе spatial-карточки видны и открывают подробности; ошибок JS не замечено.",
+      "nodeId": "spatial-architecture",
+      "commitUrl": "https://github.com/basana/map-navi-project-map/commit/647972544ee02cea440fcdde1cb93004ae89bb27"
     }
   ],
   "decisions": [
