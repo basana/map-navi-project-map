@@ -25,7 +25,22 @@
 - **Panel module:** https://github.com/basana/turret-tales-preview/blob/map-navi-interaction-build-2026-11-25/map-navi-full-panel.js
 - **Panel module blob:** `fb82b7331d408bf88151c90718322b82414a9896`
 - Source contains the full-screen map, top category rail, large expandable bottom rail, nested horizontal card track and My Ship / Toilets / Pharmacy interactions.
-- **Status:** source branch identified; a separate published Pages deployment and its exact URL are not confirmed in the available records. Do not invent a URL or say this panel branch was deployed. Do not substitute the older `turret-tales-experimental-preview` deployment.
+- **Status:** the source has now been restored into an isolated Project Map Pages subfolder; Pages deployment is pending until the restoration branch is merged and its workflow succeeds. The exact Preview URL is reserved below but must not be treated as live until verified. Do not substitute the older `turret-tales-experimental-preview` deployment.
+
+## C. Restored Full Bottom Panel Preview — isolated Project Map Pages deployment
+
+- **Intended Preview URL:** https://basana.github.io/map-navi-project-map/full-panel-preview/
+- **Deployment repository:** https://github.com/basana/map-navi-project-map
+- **Deployment branch under preparation:** `restore/full-panel-preview-2026-11-29`
+- **Source repository:** https://github.com/basana/turret-tales-preview
+- **Source branch:** `map-navi-interaction-build-2026-11-25`
+- **Exact source HEAD:** `65facc6fa1f5150deb174d4fab816e3be4ae8059`
+- **Source files:** `index.html`, `map-navi-full-panel.js`, `manifest.json`
+- **Restoration changes:** fixed the stale JS URL that pointed to the rejected experimental Preview; moved the module alongside the restored page; gave the restored page its own manifest; repaired both state helpers and drag snap points so compact / quarter / third / half / full are all reachable. The original source CSS already contained quarter and half styling.
+- **Production boundary:** only the Project Map repository is changed. No application Production files, Netlify site, or live turrettales.de assets are modified.
+- **Deployment state:** pending. The URL above is not confirmed live until the GitHub Pages workflow succeeds and the page/module are fetched successfully.
+- **Manual test state:** pending. Do not label this version approved or device-tested.
+- **Known remaining checks:** category switching, My Ship save/show, POI cards and marker focus, five sheet heights, iPhone portrait, iPad landscape, and map movement while the panel expands. The source currently calls Leaflet `invalidateSize()`; smooth upward map shifting is not yet verified.
 
 ## Operating rule — never lose Preview again
 
