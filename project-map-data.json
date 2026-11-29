@@ -2,9 +2,9 @@
   "meta": {
     "title": "Map Navi — совместная карта проекта",
     "subtitle": "Рабочая карта решений и реализации ChatGPT + Anatoly",
-    "updated": "2026-11-28",
+    "updated": "2026-11-29",
     "scope": "Project Map — единый журнал решений, реализации и релизного контроля. Текущий план переноса и сроки первой экскурсии вынесены в IMPLEMENTATION_RELEASE_TRACKER_2026-11-15.md.",
-    "branch": "Application main 212334d45 (index blob 59e4db3c, sw blob e2ea1a5f unchanged). Application candidate feature/map-navi-poi-pulse-states-2026-11-19 remains exact HEAD 80f542b3 (37 ahead / 1 behind main; 33 ahead integration f29ad217; 20 ahead PR #6 4c0d6d28); index blob 43cc9949, sw blob 5fdf2b83. Separate Preview interaction branch map-navi-interaction-build-2026-11-25 is exact HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059 (43 ahead / 1 behind Preview main 41d2f051), index blob 46d13413, module blob fb82b733; source contains full-screen map, dynamic Places/My Ship/Toilets/Pharmacy rail and POI cards, but Pages deployment, runtime/device tests and user approval are unverified. Its base href still points to production. No Netlify deployed commit confirmed.",
+    "branch": "Application main 212334d45 (index blob 59e4db3c, sw blob e2ea1a5f unchanged). Application candidate feature/map-navi-poi-pulse-states-2026-11-19 remains exact HEAD 80f542b3 (37 ahead / 1 behind main; 33 ahead integration f29ad217; 20 ahead PR #6 4c0d6d28); index blob 43cc9949, sw blob 5fdf2b83. Separate Preview interaction branch map-navi-interaction-build-2026-11-25 is exact HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059 (43 ahead / 1 behind Preview main 41d2f051), index blob 46d13413, module blob fb82b733; source contains full-screen map, dynamic Places/My Ship/Toilets/Pharmacy rail and POI cards, but Pages deployment, runtime/device tests and user approval are unverified. Its base href still points to production. No Netlify deployed commit confirmed. Full Panel Preview restoration: source 65facc6fa1f5150deb174d4fab816e3be4ae8059 copied to Project Map Pages /full-panel-preview/; external module path repaired; quarter/half snap states restored in both state helpers and drag snap points. Deployment and runtime/device checks pending.",
     "mainProtected": true,
     "legend": {
       "done": "Сделано / зафиксировано",
@@ -14,8 +14,8 @@
       "todo": "Запланировано"
     },
     "dashboard": "Панель показывает состояние карты и журнал изменений с точным местным временем (Europe/Berlin).",
-    "currentFocus": "28 Nov 2026: permanent Preview register created. Published GPS/My Ship Preview URL, source repo, branch and commit are recorded separately from the source-only full bottom-panel interaction branch. Keep Preview and Production strictly isolated; record exact commit and manual tests for every future Preview deployment.",
-    "updatedAt": "2026-11-28T19:45:00+01:00",
+    "currentFocus": "29 Nov 2026: restore the separate Full Bottom Panel Preview from turret-tales-preview/map-navi-interaction-build-2026-11-25. Re-host it under Project Map Pages at /full-panel-preview/, fix the stale module URL, restore five panel snap states, and repair the spatial-group layout so the Project Map can render all nodes. Preview only; no Production changes. Runtime/device checks remain pending.",
+    "updatedAt": "2026-11-29T18:49:00+01:00",
     "timeZone": "Europe/Berlin"
   },
   "groups": [
@@ -137,7 +137,7 @@
       "subtitle": "GPS Follow / Free View — первая реализация",
       "status": "progress",
       "summary": "Application candidate 80f542b3 содержит Follow / Free View / manual recenter на main, Christmas и wine maps. Отдельный interaction build 65facc6 перестраивает основную карту в полноэкранный режим с верхними категориями и нижним rail, но не является проверенной сборкой.",
-      "details": "На 26 Nov: app candidate source unchanged; index blob 43cc9949, sw blob 5fdf2b83. Preview interaction branch 65facc6 содержит fullscreen `#view-map`, top category rail и bottom card rail; GPS toggle/Follow controls перемещаются в search/header rail. Прямой Pages deployment не подтверждён, `base href` остаётся на production. Runtime, GPS permission/first fix, Free View, `↻ Follow`, iPhone/iPad и user approval не подтверждены.",
+      "details": "На 26 Nov: app candidate source unchanged; index blob 43cc9949, sw blob 5fdf2b83. Preview interaction branch 65facc6 содержит fullscreen `#view-map`, top category rail и bottom card rail; GPS toggle/Follow controls перемещаются в search/header rail. Прямой Pages deployment не подтверждён, `base href` остаётся на production. Runtime, GPS permission/first fix, Free View, `↻ Follow`, iPhone/iPad и user approval не подтверждены. 29 Nov: source branch 65facc6 is now copied into isolated Project Map Pages path /full-panel-preview/ with a repaired module URL; runtime GPS/Free View and device tests are still pending.",
       "where": "basana/turret-tales-christmas: PR #3 integration commit e094b25; draft PR #6 stabilized integration head 8beefce",
       "next": "Проверить только на опубликованном и доступном Preview: GPS permission/first fix, continuous updates, manual pan/zoom → Free View, ↻ Follow, POI priority и поведение при переключении категорий; затем отдельно live Netlify.",
       "links": [
@@ -152,6 +152,10 @@
         {
           "label": "GPS implementation commit",
           "url": "https://github.com/basana/turret-tales-christmas/commit/e094b25e8742c151f3cc5c215c221d8a91481bb9"
+        },
+        {
+          "label": "Full Panel Preview",
+          "url": "https://basana.github.io/map-navi-project-map/full-panel-preview/"
         }
       ]
     },
@@ -161,10 +165,10 @@
       "title": "Управление картой",
       "subtitle": "Три круглые кнопки в одной правой колонке",
       "status": "progress",
-      "summary": "Application candidate 80f542b3 содержит Pharmacy/Toilets/Reset и полный Reset cleanup на main + Christmas maps. Отдельный Preview interaction build 65facc6 реализует категории Places/My Ship/Toilets/Pharmacy и динамический горизонтальный card rail, но остаётся экспериментом.",
-      "details": "На 26 Nov: candidate app controls не изменились и не тестировались. В отдельной Preview ветке 65facc6 подтверждены top categories Places/My Ship/Toilets/Pharmacy, нижний horizontal card rail, POI cards, My Ship status card и drag-expand panel. CSS задаёт `.poi-toggle-btn` 84×84 px; внешний module вызывает `setState('quarter')`, но helper сводит неизвестное состояние к `third` — требуется runtime/visual check. Interaction UI привязан к основной карте `#view-map`; одинаковая реализация на Christmas/wine maps не подтверждена. `base href` указывает на production; Pages deployment не подтверждён.",
+      "summary": "Application candidate 80f542b3 contains Pharmacy/Toilets/Reset and full Reset cleanup on main + Christmas maps. The separate Full Panel Preview has now been restored from source branch 65facc6: Places/My Ship/Toilets/Pharmacy categories, bottom card rail, expandable panel and POI cards. It is isolated under Project Map Pages; runtime/device testing is pending.",
+      "details": "29 Nov restoration: copied the source build from basana/turret-tales-preview branch map-navi-interaction-build-2026-11-25 (HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059) into Project Map Pages /full-panel-preview/. Replaced the stale experimental-preview module URL with the dedicated hosted module. Fixed both state helpers and drag snap points to support compact / quarter / third / half / full; source CSS already defined quarter and half. The source still uses <base href=\"https://turrettales.de/\"> for established public assets. Deployment and runtime/device checks remain pending; this is not Production.",
       "where": "basana/turret-tales-christmas: integration PR #3 commit 943801e; draft PR #6 head 8beefce; separate Preview commits db9f392, 6d6a9bf, fc0078a, b27c044",
-      "next": "Не принимать экспериментальный UI автоматически. Проверить размеры/расположение Pharmacy/Toilets/Reset, нижнюю карусель и категории на iPhone portrait и iPad landscape; убедиться, что все map profiles сохраняют согласованный интерфейс.",
+      "next": "After Pages deployment, verify the Full Panel Preview opens, module loads, drag/tap reaches all five states, categories switch correctly, cards focus the right map point, and layout works in iPhone portrait + iPad landscape. Separately assess smooth map shift while panel expands; source currently invalidates Leaflet size but map offset is not verified.",
       "links": [
         {
           "label": "Integration branch",
@@ -173,6 +177,14 @@
         {
           "label": "PR #3 — Preview only",
           "url": "https://github.com/basana/turret-tales-christmas/pull/3"
+        },
+        {
+          "label": "Full Panel Preview — restored isolated build",
+          "url": "https://basana.github.io/map-navi-project-map/full-panel-preview/"
+        },
+        {
+          "label": "Exact source branch — 25 Nov build",
+          "url": "https://github.com/basana/turret-tales-preview/tree/map-navi-interaction-build-2026-11-25"
         }
       ]
     },
@@ -1120,6 +1132,16 @@
       "title": "Проверено ограничение карты на опубликованном turrettales.de",
       "summary": "В браузере открыт действующий turrettales.de и выполнен переход на Map. #mapDiv имеет фиксированную высоту 400px в базовом стиле; при min-width:768px CSS задаёт width/max-width 900px и height 600px. Широкого desktop breakpoint не найдено. Это подтверждает, что карта не адаптируется к широкому экрану и может превышать доступную ширину на части планшетов; aspect-ratio 21/9 не спасает при одновременно заданных фиксированных width/height. Следующий шаг — убрать fixed 900px/400px/600px sizing в новой изолированной Preview, использовать доступный viewport/container, вызывать Leaflet invalidateSize и пересчитывать bounds после resize/orientation/panel changes. Это browser/source audit, не тест на реальных iPad и не изменение кода.",
       "nodeId": "responsive-layout"
+    },
+    {
+      "date": "2026-11-29",
+      "timestamp": "2026-11-29T18:49:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "restoration",
+      "title": "Восстановлен отдельный Full Panel Preview — подготовка публикации",
+      "summary": "Исходная сборка из basana/turret-tales-preview, ветка map-navi-interaction-build-2026-11-25, HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059, перенесена в отдельную папку Project Map Pages /full-panel-preview/. Исправлена устаревшая ссылка на JS-модуль, подготовлен отдельный manifest, восстановлены все пять состояний панели compact/quarter/third/half/full в state helpers и drag snap points. В Project Map исправлено размещение группы spatial и увеличена высота карты. GitHub Pages deployment и браузерные/device tests ещё ожидаются; Production не менялась.",
+      "nodeId": "map-ui",
+      "commitUrl": ""
     }
   ],
   "decisions": [
