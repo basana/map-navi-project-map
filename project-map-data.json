@@ -14,8 +14,8 @@
       "todo": "Запланировано"
     },
     "dashboard": "Панель показывает состояние карты и журнал изменений с точным местным временем (Europe/Berlin).",
-    "currentFocus": "29 Nov 2026: restore the separate Full Bottom Panel Preview from turret-tales-preview/map-navi-interaction-build-2026-11-25. Re-host it under Project Map Pages at /full-panel-preview/, fix the stale module URL, restore five panel snap states, and repair the spatial-group layout so the Project Map can render all nodes. Preview only; no Production changes. Runtime/device checks remain pending.",
-    "updatedAt": "2026-11-29T18:49:00+01:00",
+    "currentFocus": "29 Nov 2026: Full Bottom Panel Preview is now published at https://basana.github.io/map-navi-project-map/full-panel-preview/ from source 65facc6, via Project Map Pages commit 9a03f48 and successful workflow #91. Desktop browser test confirms map/markers, expandable rail, four categories, 12 toilet cards and 10 pharmacy cards, with no JS errors. Follow-up: Places card track appeared empty in the test; Carto basemap watermark; verify My Ship saved berth, five drag heights and map offset on iPhone/iPad. Project Map spatial-node coordinates repaired; visual graph check remains pending. Production untouched.",
+    "updatedAt": "2026-11-29T19:05:06+01:00",
     "timeZone": "Europe/Berlin"
   },
   "groups": [
@@ -165,8 +165,8 @@
       "title": "Управление картой",
       "subtitle": "Три круглые кнопки в одной правой колонке",
       "status": "progress",
-      "summary": "Application candidate 80f542b3 contains Pharmacy/Toilets/Reset and full Reset cleanup on main + Christmas maps. The separate Full Panel Preview has now been restored from source branch 65facc6: Places/My Ship/Toilets/Pharmacy categories, bottom card rail, expandable panel and POI cards. It is isolated under Project Map Pages; runtime/device testing is pending.",
-      "details": "29 Nov restoration: copied the source build from basana/turret-tales-preview branch map-navi-interaction-build-2026-11-25 (HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059) into Project Map Pages /full-panel-preview/. Replaced the stale experimental-preview module URL with the dedicated hosted module. Fixed both state helpers and drag snap points to support compact / quarter / third / half / full; source CSS already defined quarter and half. The source still uses <base href=\"https://turrettales.de/\"> for established public assets. Deployment and runtime/device checks remain pending; this is not Production.",
+      "summary": "The separate Full Panel Preview is restored and published at https://basana.github.io/map-navi-project-map/full-panel-preview/. Desktop browser test confirmed the map, expandable panel, four categories, 12 toilet cards and 10 pharmacy cards. Places card track appeared empty in the test; device testing remains pending.",
+      "details": "29 Nov restoration: copied the source build from basana/turret-tales-preview branch map-navi-interaction-build-2026-11-25 (HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059) into Project Map Pages /full-panel-preview/. Replaced the stale experimental-preview module URL with the dedicated hosted module. Fixed both state helpers and drag snap points to support compact / quarter / third / half / full; source CSS already defined quarter and half. The source still uses <base href=\"https://turrettales.de/\"> for established public assets. Deployment and runtime/device checks remain pending; this is not Production. Published 29 Nov 2026: Project Map Pages commit 9a03f48b2dcb4d39c7a264237b25150da0359ec4; GitHub Pages workflow #91 succeeded (17s). Desktop browser test run 60ecbb6b-8d25-4dfa-979b-d2fc12776866 confirmed map/markers, panel handle and categories; Toilets=12 cards, Pharmacy=10 cards, no JS runtime errors. Follow-up: Places list was empty in test; Carto tiles show API KEY REQUIRED watermark; My Ship saved berth not tested; iPhone/iPad and smooth map shift remain unverified.",
       "where": "basana/turret-tales-christmas: integration PR #3 commit 943801e; draft PR #6 head 8beefce; separate Preview commits db9f392, 6d6a9bf, fc0078a, b27c044",
       "next": "After Pages deployment, verify the Full Panel Preview opens, module loads, drag/tap reaches all five states, categories switch correctly, cards focus the right map point, and layout works in iPhone portrait + iPad landscape. Separately assess smooth map shift while panel expands; source currently invalidates Leaflet size but map offset is not verified.",
       "links": [
@@ -1142,6 +1142,26 @@
       "summary": "Исходная сборка из basana/turret-tales-preview, ветка map-navi-interaction-build-2026-11-25, HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059, перенесена в отдельную папку Project Map Pages /full-panel-preview/. Исправлена устаревшая ссылка на JS-модуль, подготовлен отдельный manifest, восстановлены все пять состояний панели compact/quarter/third/half/full в state helpers и drag snap points. В Project Map исправлено размещение группы spatial и увеличена высота карты. GitHub Pages deployment и браузерные/device tests ещё ожидаются; Production не менялась.",
       "nodeId": "map-ui",
       "commitUrl": ""
+    },
+    {
+      "date": "2026-11-29",
+      "timestamp": "2026-11-29T19:05:06+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "deployment",
+      "title": "Full Panel Preview опубликован и проверен в desktop browser",
+      "summary": "GitHub Pages workflow #91 завершился успешно (17s), commit 9a03f48b2dcb4d39c7a264237b25150da0359ec4. URL https://basana.github.io/map-navi-project-map/full-panel-preview/. Desktop test: карта и маркеры отображаются, нижняя панель и handle работают, видны Places/My Ship/Toilets/Pharmacy; Toilets=12 карточек, Pharmacy=10; JS runtime errors не замечены, GPS permission не запрашивался. Открытые пункты: Places card track пуст в тесте; Carto API KEY REQUIRED watermark; My Ship saved berth и iPhone/iPad не проверены; map shift при раскрытии не подтверждён.",
+      "nodeId": "map-ui",
+      "commitUrl": "https://github.com/basana/map-navi-project-map/commit/9a03f48b2dcb4d39c7a264237b25150da0359ec4"
+    },
+    {
+      "date": "2026-11-29",
+      "timestamp": "2026-11-29T19:05:06+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "repair",
+      "title": "Исправлено отображение spatial-группы в Project Map",
+      "summary": "В renderMap добавлены координаты для группы spatial и третьего ряда; canvas/SVG увеличены до 1120px по высоте. В Project Map добавлена отдельная ссылка Full Panel Preview. JSON по-прежнему содержит 31 узел и 32 связи. Визуальная проверка графа в браузере пока не завершена.",
+      "nodeId": "spatial-architecture",
+      "commitUrl": "https://github.com/basana/map-navi-project-map/commit/9a03f48b2dcb4d39c7a264237b25150da0359ec4"
     }
   ],
   "decisions": [
