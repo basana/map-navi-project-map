@@ -17,7 +17,7 @@
 - The project owner reports having opened and repeatedly tested the published Preview. Preserve this as user-reported test history; do not erase or downgrade it because a later assistant cannot retrieve the original browser session.
 - **Important scope distinction:** this deployed `main` snapshot is the published GPS / My Ship Preview. Its current `index.html` does not contain the separate `.mn-bottom-rail` / `.mn-card-track` full bottom-panel implementation described in section B. Do not claim those two builds are identical.
 
-## B. Separate full bottom-panel interaction build — source exists, deployment not confirmed
+## B. Original full bottom-panel interaction source branch
 
 - **Repository:** https://github.com/basana/turret-tales-preview
 - **Branch:** `map-navi-interaction-build-2026-11-25`
@@ -25,11 +25,11 @@
 - **Panel module:** https://github.com/basana/turret-tales-preview/blob/map-navi-interaction-build-2026-11-25/map-navi-full-panel.js
 - **Panel module blob:** `fb82b7331d408bf88151c90718322b82414a9896`
 - Source contains the full-screen map, top category rail, large expandable bottom rail, nested horizontal card track and My Ship / Toilets / Pharmacy interactions.
-- **Status:** the source has now been restored into an isolated Project Map Pages subfolder; Pages deployment is pending until the restoration branch is merged and its workflow succeeds. The exact Preview URL is reserved below but must not be treated as live until verified. Do not substitute the older `turret-tales-experimental-preview` deployment.
+- **Status:** this is the original source branch, not the hosted copy. The restored, published copy and its deployment record are in section C. Do not substitute the older `turret-tales-experimental-preview` deployment.
 
 ## C. Restored Full Bottom Panel Preview — isolated Project Map Pages deployment
 
-- **Intended Preview URL:** https://basana.github.io/map-navi-project-map/full-panel-preview/
+- **Preview URL:** https://basana.github.io/map-navi-project-map/full-panel-preview/
 - **Deployment repository:** https://github.com/basana/map-navi-project-map
 - **Deployment branch merged:** `restore/full-panel-preview-2026-11-29` → `main`
 - **Source repository:** https://github.com/basana/turret-tales-preview
@@ -39,7 +39,7 @@
 - **Restoration changes:** fixed the stale JS URL that pointed to the rejected experimental Preview; moved the module alongside the restored page; gave the restored page its own manifest; repaired both state helpers and drag snap points so compact / quarter / third / half / full are all reachable. The original source CSS already contained quarter and half styling.
 - **Production boundary:** only the Project Map repository is changed. No application Production files, Netlify site, or live turrettales.de assets are modified.
 - **Live deployment commit:** `9a03f48b2dcb4d39c7a264237b25150da0359ec4` (Project Map repository `main`).
-- **GitHub Pages workflow:** [Run #91 — successful, 17 seconds](https://github.com/basana/map-navi-project-map/actions/runs/46292411043).
+- **GitHub Pages workflow:** [Run #91 — successful, 17 seconds](https://github.com/basana/map-navi-project-map/actions/runs/46292411043) published the restored page; [Run #93 — successful, 18 seconds](https://github.com/basana/map-navi-project-map/actions/runs/46293203952) published the final register and Project Map test record.
 - **Deployment state:** published and fetched successfully. The page, its JS module and its manifest all return successfully at the Preview URL above.
 - **Browser test:** [Desktop browser test run](https://agent.tinyfish.ai/runs/60ecbb6b-8d25-4dfa-979b-d2fc12776866), 29 Nov 2026. Map and markers rendered; bottom rail/handle present; Places / My Ship / Toilets / Pharmacy buttons present; Toilets displayed 12 cards and Pharmacy 10; no JavaScript runtime errors observed; GPS permission was not requested.
 - **Manual/device test state:** iPhone/iPad testing is still pending. The desktop browser test is not user approval.
