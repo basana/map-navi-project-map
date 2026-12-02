@@ -14,7 +14,7 @@
       "todo": "Запланировано"
     },
     "dashboard": "Панель показывает состояние карты и журнал изменений с точным местным временем (Europe/Berlin).",
-    "currentFocus": "02 Dec 2026: potential cruise and tour-operator partner list updated from Team Madlen emails (01 Oct–02 Dec); six outreach drafts created; existing Emerald, AmaWaterways and Viking drafts checked. See POTENTIAL_CRUISE_PARTNERS_2026-12-02.md. Gate 1 Travel added.",
+    "currentFocus": "02 Dec: Cruise partner contact follow-up: three Gmail drafts now have published trade contacts; AHI direct email remains unverified. No emails sent.",
     "updatedAt": "2026-12-02T10:20:00+01:00",
     "timeZone": "Europe/Berlin"
   },
@@ -649,9 +649,9 @@
       "subtitle": "Лиды из писем Team Madlen · 01.10–02.12.2026",
       "status": "progress",
       "summary": "По рабочим письмам Team Madlen подтверждены девять организаторов/брендов, чьи гости посещали Кобленц или регион. Для шести компаний подготовлены новые письма; по Emerald Cruises и AmaWaterways черновики уже существовали; по Viking найден отдельный текст для контактной формы.",
-      "details": "Подтверждённые письмами Team Madlen: Emerald Cruises (Emerald Star / Emerald Destiny), Trafalgar River Cruises (Trafalgar Verity), Great Rail Journeys (MS Cara / Amadeus Riva), AmaWaterways (Unique Lahneck Castle Visit; отдельный черновик Mr Rutten), AHI Travel (MS Amadeus Star), APT, Avalon Waterways (Avalon Imagery II), Viking (Viking Gersemi). Новые outreach drafts созданы для Great Rail Journeys, Trafalgar, AHI Travel, APT и Avalon. Для Great Rail Journeys использован опубликованный trade contact trade@greatrail.com. Для Trafalgar, AHI, APT и Avalon адреса не подтверждены — черновики оставлены без адресата для отправки через официальную форму/уточнённый контакт. Проверенные ранее потенциальные обращения в Gmail: Viking (текст для официальной формы), nicko cruises, A-ROSA и Phoenix Reisen; это не подтверждает наличие отправленных писем или ответов. См. подробный реестр и статусы в POTENTIAL_CRUISE_PARTNERS_2026-12-02.md. Gate 1 Travel — письмо Madlen от 05.10.2026, Orientation Walk в Кобленце запланирован на 06.12.2026; новый черновик на английском сохранён без адресата.",
+      "details": "Подтверждённые письмами Team Madlen: Emerald Cruises (Emerald Star / Emerald Destiny), Trafalgar River Cruises (Trafalgar Verity), Great Rail Journeys (MS Cara / Amadeus Riva), AmaWaterways (Unique Lahneck Castle Visit; отдельный черновик Mr Rutten), AHI Travel (MS Amadeus Star), APT, Avalon Waterways (Avalon Imagery II), Viking (Viking Gersemi). Новые outreach drafts созданы для Great Rail Journeys, Trafalgar, AHI Travel, APT и Avalon. Для Great Rail Journeys использован опубликованный trade contact trade@greatrail.com. Для Trafalgar, AHI, APT и Avalon адреса не подтверждены — черновики оставлены без адресата для отправки через официальную форму/уточнённый контакт. Проверенные ранее потенциальные обращения в Gmail: Viking (текст для официальной формы), nicko cruises, A-ROSA и Phoenix Reisen; это не подтверждает наличие отправленных писем или ответов. См. подробный реестр и статусы в POTENTIAL_CRUISE_PARTNERS_2026-12-02.md. Gate 1 Travel — письмо Madlen от 05.10.2026, Orientation Walk в Кобленце запланирован на 06.12.2026; новый черновик на английском сохранён без адресата.\n02 Dec follow-up: Gmail recipients updated: Trafalgar partnerservices@ttc.com; APT agentclub@aptouring.co.uk; Avalon agencysales@cosmos.co.uk. AHI remains without recipient; official partnerships/contact form. These are published routing contacts, not verified procurement decision makers. No emails sent.",
       "where": "POTENTIAL_CRUISE_PARTNERS_2026-12-02.md; Gmail drafts checked 02.12.2026; Team Madlen threads 27.10–27.11.2026",
-      "next": "Проверить адресатов и отправить письма после подтверждения контактов; затем фиксировать ответы и статус переговоров в реестре. Уточнить контакт Gate 1 Travel.",
+      "next": "AHI: use official inquiry form or obtain destination operations contact. Review and approve existing drafts before sending.",
       "links": [
         {
           "label": "Реестр потенциальных партнёров",
