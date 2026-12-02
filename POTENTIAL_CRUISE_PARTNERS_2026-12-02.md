@@ -1,0 +1,73 @@
+# MAP NAVI — Potential Cruise & Tour-Operator Partners
+
+**Updated:** 2026-12-02  
+**Category:** Partner development / outreach register  
+**Status:** Working lead list — not a list of signed partners  
+**Scope:** Review of emails from Team Madlen (team@madlendonath.de) dated 1 October–2 December 2026, plus a check of existing Gmail drafts.  
+**Project Map node:** cruise-prospects
+
+## 1. Companies confirmed in Team Madlen operational emails
+
+These names appear in real tour assignments or planning messages for Koblenz / the Middle Rhine. They are potential outreach leads, not confirmed commercial partners.
+
+| Company / brand | Evidence in Team Madlen mail | Prospect type | Outreach status |
+|---|---|---|---|
+| Emerald Cruises | Emerald Star on Luna; Emerald Destiny on Astra (28 Nov 2026) | River-cruise operator | **Existing draft found** — hello@emeraldcruises.eu, created 2 Dec |
+| Trafalgar River Cruises | Trafalgar Verity (30 Nov 2026) | River-cruise brand / tour operator | **New draft created** — recipient not verified; use official contact route |
+| Great Rail Journeys | MS Cara on MS Amadeus Riva (27 Nov 2026) | Tour operator / cruise programme | **New draft created** — trade@greatrail.com (published trade-enquiry address) |
+| AmaWaterways | Repeated Unique Lahneck Castle Visit assignments (Oct–Nov 2026) | River-cruise operator | **Existing draft found** — addressed to Mr Rutten at bartrutten@amawaterways.com, 26 Nov |
+| AHI Travel | MS Amadeus Star (6 Nov 2026) | Tour operator / travel programme | **New draft created** — recipient not verified; official contact form |
+| APT | Koblenz tour assignment (13 Nov 2026) | Tour operator / travel programme | **New draft created** — recipient not verified |
+| Avalon Waterways | Avalon Imagery II (28 Oct 2026) | River-cruise operator | **New draft created** — recipient not verified; official contact form |
+| Viking | Viking Gersemi (1 Nov 2026) | River-cruise operator | **Existing contact-form text found** — draft prepared 22 Nov for berth information and a MAP NAVI introduction; not a confirmed sent partnership offer |
+
+## 2. Previously identified prospects in Gmail
+
+The following additional companies were already present in the user's earlier MAP NAVI-related outreach drafts. They are retained as existing leads and are not counted as newly discovered from the Team Madlen mail review:
+
+- **nicko cruises** — draft to fluss@nicko-cruises.de (22 Nov); subject concerns Koblenz berths and possible MAP NAVI cooperation.
+- **A-ROSA** — draft to service@a-rosa.com (22 Nov); subject concerns Koblenz berths and digital guest orientation.
+- **Phoenix Reisen** — draft to info@phoenixreisen.com (22 Nov); subject concerns berths and digital guest information.
+- **Viking** — contact-form text described above.
+
+The presence of a draft does not mean that an email was sent or that a company responded.
+
+## 3. New Gmail drafts created on 2 December 2026
+
+| Company | Subject | Recipient | Gmail draft ID |
+|---|---|---|---|
+| Great Rail Journeys | Partnership idea: a practical digital guide for Great Rail Journeys guests in Koblenz | trade@greatrail.com | r-5218258258010816958 |
+| Trafalgar River Cruises | Partnership idea: MAP NAVI for Trafalgar River Cruises guests in Koblenz | Not set — verify contact / use official form | r17856903807839741 |
+| AHI Travel | Partnership idea: digital destination navigator for AHI Travel guests in Koblenz | Not set — official contact form | r6069717353835786608 |
+| APT | Partnership idea: MAP NAVI for APT river-cruise guests in Koblenz | Not set — verify contact | r-5377904701999567721 |
+| Avalon Waterways | Partnership idea: a digital Koblenz guide for Avalon Waterways guests | Not set — official contact form | r-9211058140238391774 |
+
+**No emails were sent.** The five drafts are saved in Gmail. Four have intentionally been left without a recipient because no reliable direct business-development email address was verified.
+
+## 4. Contact routes checked
+
+- Great Rail Journeys: its published travel-agent booklet lists trade@greatrail.com for trade / sales enquiries: https://www.greatrail.com/media/36774124/travel-agent-booklet.pdf
+- Trafalgar: official EU contact page; river-cruise enquiries are routed through its contact centre: https://www.trafalgar.com/en-eu/contact-us
+- AHI Travel: official contact form and telephone details: https://www.ahitravel.com/contact
+- Avalon Waterways: official contact page and enquiry route: https://www.avalonwaterways.com/contact/
+- APT: no direct email address was verified in this review; recipient intentionally left blank.
+
+## 5. Existing drafts checked
+
+- Emerald Cruises — substantive outreach draft exists.
+- AmaWaterways — substantive English outreach draft to Mr Rutten exists.
+- Viking — contact-form text exists, but it is primarily a request for berth information and a MAP NAVI introduction.
+- Avalon — an older reply draft in the Avalon Imagery II thread contained only a signature; it was not treated as an outreach letter. A new substantive draft has therefore been created.
+- No substantive outreach drafts for Trafalgar River Cruises, Great Rail Journeys, AHI Travel or APT were found in the drafts reviewed.
+
+## 6. Next steps
+
+1. Confirm the recipient / official form route for Trafalgar, AHI Travel, APT and Avalon Waterways.
+2. Review the Great Rail Journeys trade-address draft before sending.
+3. Record sent date, contact person, response and follow-up date here; do not mark a prospect as a partner until an agreement exists.
+
+## 7. Source mail threads reviewed
+
+Team Madlen messages from 27 Oct to 30 Nov 2026, including Avalon Imagery II (28 Oct), AmaWaterways assignments (31 Oct and November), Viking Gersemi (1 Nov), AHI Travel / MS Amadeus Star (3–6 Nov), APT (13 Nov), Great Rail Journeys (27 Nov), Emerald Star / Emerald Destiny (28 Nov), and Trafalgar Verity (30 Nov).
+
+The review covered 22 matching email threads from the two-month period. Duplicate planning / completion messages were consolidated by company.
