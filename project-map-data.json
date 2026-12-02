@@ -15,7 +15,7 @@
     },
     "dashboard": "Панель показывает состояние карты и журнал изменений с точным местным временем (Europe/Berlin).",
     "currentFocus": "02 Dec: Cruise partner contact follow-up: three Gmail drafts now have published trade contacts; AHI direct email remains unverified. No emails sent.",
-    "updatedAt": "2026-12-02T10:20:00+01:00",
+    "updatedAt": "2026-12-02T10:28:00+01:00",
     "timeZone": "Europe/Berlin"
   },
   "groups": [
@@ -658,6 +658,39 @@
           "url": "https://github.com/basana/map-navi-project-map/blob/main/POTENTIAL_CRUISE_PARTNERS_2026-12-02.md"
         }
       ]
+    },
+    {
+      "id": "apple-sheet-style",
+      "group": "technical",
+      "title": "MAP NAVI — Apple Sheet Style",
+      "subtitle": "Отдельная экспериментальная версия",
+      "status": "verify",
+      "summary": "GitHub HEAD: 61c005c41fad330d212ec64a036b19993d947604. Отдельный Preview не подтверждён. Не смешивать со стандартной картой или Full Panel Preview.",
+      "details": "Проверка 2 декабря 2026, 10:28 CET (начало сессии). Репозиторий basana/turret-tales-preview; рабочая ветка test/apple-sheet-refactor-GM; исходная map-navi/map-viewport-counter-layout. Коммит 4e76c31f7164a8db5c6c2b1d9a42f01e24006d7a отсутствует на GitHub (422). 61c005c — синхронизация карусели без задержки; bf65e45 — разделение жестов шторки; 3ddae92 — удаление дублирующей строки My Ship. В коде присутствуют горизонтальный свайп, вертикальное перетаскивание, сохранение/удаление корабля, время отправления и таймер. Функциональные тесты не проводились; видимость My Ship, выбор корабля, доступность кнопок и плавность шторки требуют проверки. Pages settings недоступны через API; workflows в рабочей ветке не найдены. Production, Netlify и ветки приложения не изменены.",
+      "where": "basana/turret-tales-preview / test/apple-sheet-refactor-GM",
+      "next": "Claude: найти локальный коммит 4e76c31, сравнить с remote и синхронизировать без force push. Проверить отдельную публикацию без замены старого Preview; изменение инфраструктуры только после согласования. Провести функциональные тесты, записать URL и SHA.",
+      "links": [
+        {
+          "label": "Рабочая ветка",
+          "url": "https://github.com/basana/turret-tales-preview/tree/test/apple-sheet-refactor-GM"
+        },
+        {
+          "label": "Исходная ветка",
+          "url": "https://github.com/basana/turret-tales-preview/tree/map-navi/map-viewport-counter-layout"
+        },
+        {
+          "label": "Подтверждённый SHA",
+          "url": "https://github.com/basana/turret-tales-preview/commit/61c005c41fad330d212ec64a036b19993d947604"
+        },
+        {
+          "label": "Исходный код",
+          "url": "https://github.com/basana/turret-tales-preview/blob/61c005c41fad330d212ec64a036b19993d947604/index.html"
+        },
+        {
+          "label": "История коммитов",
+          "url": "https://github.com/basana/turret-tales-preview/commits/test/apple-sheet-refactor-GM/"
+        }
+      ]
     }
   ],
   "edges": [
@@ -792,6 +825,10 @@
     [
       "partner-model",
       "cruise-prospects"
+    ],
+    [
+      "preview-register",
+      "apple-sheet-style"
     ]
   ],
   "views": [
@@ -1213,6 +1250,16 @@
       "summary": "Письмо Madlen от 5 октября: экскурсия запланирована на 6 декабря. Черновик сохранён, адресат не подтверждён.",
       "nodeId": "cruise-prospects",
       "commitUrl": "https://github.com/basana/map-navi-project-map/commit/2bff4000605550458b53570cae6f474a3df7f81d"
+    },
+    {
+      "date": "2026-12-02",
+      "timestamp": "2026-12-02T10:28:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "audit",
+      "title": "Apple Sheet Style — отдельная запись",
+      "summary": "HEAD подтверждён; 4e76c31 отсутствует (422). Статическая проверка частичная; runtime и Preview не подтверждены. Обновление карты проекта разрешено пользователем.",
+      "nodeId": "apple-sheet-style",
+      "commitUrl": "https://github.com/basana/turret-tales-preview/commit/61c005c41fad330d212ec64a036b19993d947604"
     }
   ],
   "decisions": [
