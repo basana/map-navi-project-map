@@ -14,7 +14,7 @@
       "todo": "Запланировано"
     },
     "dashboard": "Панель показывает состояние карты и журнал изменений с точным местным временем (Europe/Berlin).",
-    "currentFocus": "2 December: master outreach register consolidated; Madlen proactive follow-ups paused.",
+    "currentFocus": "X-MAP+Card — separate Christmas Edition audit and preview isolation; release gated by Pages/device tests and original postcard images.",
     "updatedAt": "2026-12-02T13:39:00+01:00",
     "timeZone": "Europe/Berlin"
   },
@@ -691,6 +691,31 @@
           "url": "https://github.com/basana/turret-tales-preview/commits/test/apple-sheet-refactor-GM/"
         }
       ]
+    },
+    {
+      "id": "x-map-card-christmas-2026",
+      "group": "technical",
+      "title": "X-MAP+Card — Christmas Edition 2026",
+      "subtitle": "Christmas Markets + Postcards · separate seasonal preview",
+      "status": "progress",
+      "summary": "Сезонная навигация: рынки Кобленца и Среднего Рейна, GPS, My Ship, причалы, туалеты, аптеки, авторские открытки. Production/Netlify и Apple Sheet Style не менять.",
+      "details": "Начало 2 декабря 2026. Source map-navi-interaction-build-2026-11-25 HEAD f5f52eac2185694da9c8b659a335524721c34a3b; target feature/christmas-edition-2026. Первый этап: Рождественский режим закреплён; Classic switch и нецелевые пункты основного меню убраны; base заменён на ./ (только ветка, в фактической Pages-публикации пока не подтверждено); внешняя experimental full panel заменена локальным map-navi-full-panel.js; manifest сезонный и без production icons; отдельное имя service-worker cache; GPS в Christmas бесплатный в текущем коде, убрана звёздочка. Исходные модули для замков, вина, Premium и фотоконтента пока в index.html и не полностью исключены из загрузки. Критический риск: репозиторий содержит 31 файл верхнего уровня; множество рождественских JPG/WebP отсутствуют локально. Риск: GitHub Pages публикует отдельный configured source, не выбранную ветку автоматически — прямой Preview не подтвержден. Функции GPS / Follow / Free View / My Ship / WC / Pharmacy, тесты iPhone/iPad не подтверждены на новом Preview.",
+      "where": "basana/turret-tales-preview · feature/christmas-edition-2026 · index.html, map-navi-full-panel.js, manifest.json, sw.js",
+      "next": "Проверить и создать именно branch-scoped GitHub Preview, проверить местные ресурсы, убрать остаточные зависимости и заменить нецелевой контент; далее добавить 4–6 оригинальных открыток и проверенный заказ по email/WhatsApp. Если задержки — Christmas Markets Light. Не публиковать в Netlify без разрешения.",
+      "links": [
+        {
+          "label": "Рабочая ветка",
+          "url": "https://github.com/basana/turret-tales-preview/tree/feature/christmas-edition-2026"
+        },
+        {
+          "label": "Последний подтверждённый кодовый коммит",
+          "url": "https://github.com/basana/turret-tales-preview/commit/5651df7a7bb390cf874d32856d76425a40ce034a"
+        },
+        {
+          "label": "Service-worker commit",
+          "url": "https://github.com/basana/turret-tales-preview/commit/718b8640d05efa6b0b399bdc7376784025361f1b"
+        }
+      ]
     }
   ],
   "edges": [
@@ -829,6 +854,18 @@
     [
       "preview-register",
       "apple-sheet-style"
+    ],
+    [
+      "core",
+      "x-map-card-christmas-2026"
+    ],
+    [
+      "postcard-catalog",
+      "x-map-card-christmas-2026"
+    ],
+    [
+      "preview-register",
+      "x-map-card-christmas-2026"
     ]
   ],
   "views": [
@@ -1260,6 +1297,16 @@
       "summary": "HEAD подтверждён; 4e76c31 отсутствует (422). Статическая проверка частичная; runtime и Preview не подтверждены. Обновление карты проекта разрешено пользователем.",
       "nodeId": "apple-sheet-style",
       "commitUrl": "https://github.com/basana/turret-tales-preview/commit/61c005c41fad330d212ec64a036b19993d947604"
+    },
+    {
+      "date": "2026-12-02",
+      "timestamp": "2026-12-02T14:10:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "implementation",
+      "title": "X-MAP+Card — первая изоляция рождественской ветки",
+      "summary": "Проверен HEAD исходной и сезонной ветки (f5f52eac..., identical 0 ahead/0 behind); внесены 5 последовательных коммитов: 6718d15c, ad3d1710, 0e667afb, 5651df7a, 718b8640. Только feature/christmas-edition-2026. Production, Netlify, Apple Sheet Style не менялись. GitHub Preview и устройство не протестированы. Дата фиксации 2 декабря 2026; время 14:10 Europe/Berlin — время записи в журнал (требуется проверка фактического времени).",
+      "nodeId": "x-map-card-christmas-2026",
+      "commitUrl": "https://github.com/basana/turret-tales-preview/commit/718b8640d05efa6b0b399bdc7376784025361f1b"
     }
   ],
   "decisions": [
