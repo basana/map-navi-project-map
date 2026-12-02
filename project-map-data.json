@@ -2,7 +2,7 @@
   "meta": {
     "title": "Map Navi — совместная карта проекта",
     "subtitle": "Рабочая карта решений и реализации ChatGPT + Anatoly",
-    "updated": "2026-11-29",
+    "updated": "2026-12-02",
     "scope": "Project Map — единый журнал решений, реализации и релизного контроля. Текущий план переноса и сроки первой экскурсии вынесены в IMPLEMENTATION_RELEASE_TRACKER_2026-11-15.md.",
     "branch": "Application main 212334d45 (index blob 59e4db3c, sw blob e2ea1a5f unchanged). Application candidate feature/map-navi-poi-pulse-states-2026-11-19 remains exact HEAD 80f542b3 (37 ahead / 1 behind main; 33 ahead integration f29ad217; 20 ahead PR #6 4c0d6d28); index blob 43cc9949, sw blob 5fdf2b83. Separate Preview interaction branch map-navi-interaction-build-2026-11-25 is exact HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059 (43 ahead / 1 behind Preview main 41d2f051), index blob 46d13413, module blob fb82b733; source contains full-screen map, dynamic Places/My Ship/Toilets/Pharmacy rail and POI cards, but Pages deployment, runtime/device tests and user approval are unverified. Its base href still points to production. No Netlify deployed commit confirmed. Full Panel Preview restoration: source 65facc6fa1f5150deb174d4fab816e3be4ae8059 copied to Project Map Pages /full-panel-preview/; external module path repaired; quarter/half snap states restored in both state helpers and drag snap points. Pages deployment succeeded; desktop browser test passed for the Full Panel Preview, with iPhone/iPad checks still pending.",
     "mainProtected": true,
@@ -14,8 +14,8 @@
       "todo": "Запланировано"
     },
     "dashboard": "Панель показывает состояние карты и журнал изменений с точным местным временем (Europe/Berlin).",
-    "currentFocus": "29 Nov 2026: Full Panel Preview is live at https://basana.github.io/map-navi-project-map/full-panel-preview/ (source 65facc6, Project Map Pages commit 9a03f48). Desktop test confirms map, expandable panel, categories, 12 Toilets cards and 10 Pharmacy cards; Places card track needs follow-up, Carto tiles show an API KEY REQUIRED watermark, and iPhone/iPad checks remain pending. Project Map dashboard syntax repaired in commit 6479725; browser verification confirms Dashboard and interactive graph now render all 31 nodes / 32 connections, including both spatial nodes. Production untouched.",
-    "updatedAt": "2026-11-29T19:11:23+01:00",
+    "currentFocus": "02 Dec 2026: potential cruise and tour-operator partner list updated from Team Madlen emails (01 Oct–02 Dec); five outreach drafts created; existing Emerald, AmaWaterways and Viking drafts checked. See POTENTIAL_CRUISE_PARTNERS_2026-12-02.md.",
+    "updatedAt": "2026-12-02T10:16:00+01:00",
     "timeZone": "Europe/Berlin"
   },
   "groups": [
@@ -641,6 +641,23 @@
           "url": "https://github.com/basana/turret-tales-preview/tree/map-navi-interaction-build-2026-11-25"
         }
       ]
+    },
+    {
+      "id": "cruise-prospects",
+      "group": "partners",
+      "title": "Круизные компании и туроператоры — потенциальные партнёры",
+      "subtitle": "Лиды из писем Team Madlen · 01.10–02.12.2026",
+      "status": "progress",
+      "summary": "По рабочим письмам Team Madlen подтверждены восемь организаторов/брендов, чьи гости посещали Кобленц или регион. Для пяти компаний подготовлены новые письма; по Emerald Cruises и AmaWaterways черновики уже существовали; по Viking найден отдельный текст для контактной формы.",
+      "details": "Подтверждённые письмами Team Madlen: Emerald Cruises (Emerald Star / Emerald Destiny), Trafalgar River Cruises (Trafalgar Verity), Great Rail Journeys (MS Cara / Amadeus Riva), AmaWaterways (Unique Lahneck Castle Visit; отдельный черновик Mr Rutten), AHI Travel (MS Amadeus Star), APT, Avalon Waterways (Avalon Imagery II), Viking (Viking Gersemi). Новые outreach drafts созданы для Great Rail Journeys, Trafalgar, AHI Travel, APT и Avalon. Для Great Rail Journeys использован опубликованный trade contact trade@greatrail.com. Для Trafalgar, AHI, APT и Avalon адреса не подтверждены — черновики оставлены без адресата для отправки через официальную форму/уточнённый контакт. Проверенные ранее потенциальные обращения в Gmail: Viking (текст для официальной формы), nicko cruises, A-ROSA и Phoenix Reisen; это не подтверждает наличие отправленных писем или ответов. См. подробный реестр и статусы в POTENTIAL_CRUISE_PARTNERS_2026-12-02.md.",
+      "where": "POTENTIAL_CRUISE_PARTNERS_2026-12-02.md; Gmail drafts checked 02.12.2026; Team Madlen threads 27.10–27.11.2026",
+      "next": "Проверить адресатов и отправить письма после подтверждения контактов; затем фиксировать ответы и статус переговоров в реестре.",
+      "links": [
+        {
+          "label": "Реестр потенциальных партнёров",
+          "url": "https://github.com/basana/map-navi-project-map/blob/main/POTENTIAL_CRUISE_PARTNERS_2026-12-02.md"
+        }
+      ]
     }
   ],
   "edges": [
@@ -771,6 +788,10 @@
     [
       "project-map",
       "release-tracker"
+    ],
+    [
+      "partner-model",
+      "cruise-prospects"
     ]
   ],
   "views": [
@@ -1172,6 +1193,16 @@
       "summary": "В index.html найдена лишняя буквальная последовательность \\\\n вне JS-строки между HTML-фрагментами календаря в renderDashboard(). Из-за неё весь inline script не разбирался. Последовательность заменена на настоящий перенос строки; inline JavaScript проходит синтаксическую проверку. GitHub Pages workflow #95 успешен (21s), commit 647972544ee02cea440fcdde1cb93004ae89bb27. Browser test 99811104-0b16-4081-b31d-e377ac8124ea: Dashboard показывает статистику; вкладка Карта отрисовывает 31 узел и 32 связи; обе spatial-карточки видны и открывают подробности; ошибок JS не замечено.",
       "nodeId": "spatial-architecture",
       "commitUrl": "https://github.com/basana/map-navi-project-map/commit/647972544ee02cea440fcdde1cb93004ae89bb27"
+    },
+    {
+      "date": "2026-12-02",
+      "timestamp": "2026-12-02T10:16:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "partner-research",
+      "title": "Список потенциальных круизных партнёров дополнен по письмам Team Madlen",
+      "summary": "Проверены 22 email-треда от team@madlendonath.de за последние два месяца. Восемь компаний/организаторов подтверждены в рабочих назначениях туров. Проверены Gmail drafts: существующие обращения Emerald Cruises и AmaWaterways, текст для Viking; обнаружены ранее подготовленные лиды nicko cruises, A-ROSA и Phoenix Reisen. Созданы пять новых черновиков: Great Rail Journeys (trade@greatrail.com), Trafalgar River Cruises, AHI Travel, APT и Avalon Waterways. У четырёх последних адресаты не указаны, так как надёжный email не подтверждён; отправка не производилась. Подробности: POTENTIAL_CRUISE_PARTNERS_2026-12-02.md.",
+      "nodeId": "cruise-prospects",
+      "commitUrl": ""
     }
   ],
   "decisions": [
