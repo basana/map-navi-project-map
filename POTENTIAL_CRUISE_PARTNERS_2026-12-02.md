@@ -79,3 +79,7 @@ The review covered 22 matching email threads from the two-month period. Duplicat
 ## 8. Supplement — 2 December 2026, 10:20 CET
 
 Gate 1 Travel added after reading the 5 October planning email. The 6 December tour is scheduled, not yet completed. No existing Gate 1 draft was found; a new English draft was saved without a recipient. Source: Gmail, subject Terminliste Dezember 2026 (5 October).
+
+## 8. Contact verification follow-up — 2 December 2026
+
+Gmail drafts updated in place: Trafalgar — partnerservices@ttc.com (trade/agent services, not confirmed supplier team; https://www.travelpulse.com/news/tour-operators/trafalgar-launches-60-percent-off-travel-advisor-rate-for-2026-river-cruises); APT — agentclub@aptouring.co.uk; Avalon — agencysales@cosmos.co.uk (both listed in https://trade.cruising.org/sites/default/files/2025-10/CLIA%20Member%20Guide%202025%20-%20DIGITAL%20FINAL.pdf). APT alternate BDM: jessica.tansey@aptouring.co.uk, listed at https://designertravel.co.uk/partners/aptouring-river-cruises-tours. AHI remains without recipient: https://ahitravel.com/partnerships or https://ahitravel.com/contact. These are routing contacts, not confirmed local procurement decision makers. No messages sent. This update supersedes earlier recipient status.
