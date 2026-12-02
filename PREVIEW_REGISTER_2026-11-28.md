@@ -40,6 +40,21 @@
 - **Browser verification:** https://agent.tinyfish.ai/runs/99811104-0b16-4081-b31d-e377ac8124ea
 - **Result:** Dashboard and graph both render; 31 nodes and 32 connections are visible; both spatial nodes are present and open their details; no JavaScript errors were observed.
 
+## E. X-MAP+Card — Christmas Edition 2026 (2 December)
+
+- **Status:** source changes committed; NOT yet a live branch-specific Preview; no iPhone/iPad test or approval. Do not send the ordinary Pages URL as if it represented Christmas Edition.
+- **Source repository:** https://github.com/basana/turret-tales-preview
+- **Source branch:** `feature/christmas-edition-2026`
+- **Source branch HEAD (verified):** `107134494e722fa39ce2b3e436d541e45fd53006`
+- **Source from:** `map-navi-interaction-build-2026-11-25` at `f5f52eac2185694da9c8b659a335524721c34a3b`
+- **New files:** `postcards.html` (gallery/zoom/WhatsApp/email), `postcards-data.json` (empty until real author originals/prices are supplied).
+- **Changes:** seasonal mode locked; Classic switch absent; simplified primary tabs, local panel `./map-navi-full-panel.js`, relative base and manifest, own service-worker cache; local Christmas artwork used for splash.
+- **Known blockers:** existing GitHub Pages URL `https://basana.github.io/turret-tales-preview/` is documented as publishing `main`, *not* this feature branch. Many Christmas market JPG/WebP files are missing from the preview repository. The existing monolithic `index.html` still contains dormant Classic/castle/wine/Premium code; full lightweight extraction pending.
+- **Preview URL:** NONE CONFIRMED. Branch link is source only, not a Preview.
+- **Testing:** source files fetch OK, all inline JavaScript blocks syntactically compile; runtime, map/GPS/ship/POI, network and device tests NOT performed.
+- **Next:** isolate and verify a genuinely independent GitHub Preview without altering the existing standard/Apple style deployment; resolve required local assets and tests before release. Netlify/Production untouched.
+- **Last verified project record:** 2 December 2026, 14:00:09 Europe/Berlin.
+
 ## Operating rule — never lose Preview identity again
 
 For every Preview update, record all of the following in this file and the Project Map:
