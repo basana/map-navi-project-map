@@ -21,6 +21,8 @@ These names appear in real tour assignments or planning messages for Koblenz / t
 | Avalon Waterways | Avalon Imagery II (28 Oct 2026) | River-cruise operator | **New draft created** — recipient not verified; official contact form |
 | Viking | Viking Gersemi (1 Nov 2026) | River-cruise operator | **Existing contact-form text found** — draft prepared 22 Nov for berth information and a MAP NAVI introduction; not a confirmed sent partnership offer |
 
+| Gate 1 Travel | Madlen planning email 5 Oct; Koblenz Orientation Walk scheduled 6 Dec 2026 | Tour operator | **New draft created** — recipient not verified |
+
 ## 2. Previously identified prospects in Gmail
 
 The following additional companies were already present in the user's earlier MAP NAVI-related outreach drafts. They are retained as existing leads and are not counted as newly discovered from the Team Madlen mail review:
@@ -42,7 +44,9 @@ The presence of a draft does not mean that an email was sent or that a company r
 | APT | Partnership idea: MAP NAVI for APT river-cruise guests in Koblenz | Not set — verify contact | r-5377904701999567721 |
 | Avalon Waterways | Partnership idea: a digital Koblenz guide for Avalon Waterways guests | Not set — official contact form | r-9211058140238391774 |
 
-**No emails were sent.** The five drafts are saved in Gmail. Four have intentionally been left without a recipient because no reliable direct business-development email address was verified.
+| Gate 1 Travel | Partnership idea: MAP NAVI for Gate 1 Travel guests in Koblenz | Not set — verify contact | r-7747732866166498020 |
+
+**No emails were sent.** The six drafts are saved in Gmail. Five have intentionally been left without a recipient because no reliable direct business-development email address was verified.
 
 ## 4. Contact routes checked
 
@@ -71,3 +75,7 @@ The presence of a draft does not mean that an email was sent or that a company r
 Team Madlen messages from 27 Oct to 30 Nov 2026, including Avalon Imagery II (28 Oct), AmaWaterways assignments (31 Oct and November), Viking Gersemi (1 Nov), AHI Travel / MS Amadeus Star (3–6 Nov), APT (13 Nov), Great Rail Journeys (27 Nov), Emerald Star / Emerald Destiny (28 Nov), and Trafalgar Verity (30 Nov).
 
 The review covered 22 matching email threads from the two-month period. Duplicate planning / completion messages were consolidated by company.
+
+## 8. Supplement — 2 December 2026, 10:20 CET
+
+Gate 1 Travel added after reading the 5 October planning email. The 6 December tour is scheduled, not yet completed. No existing Gate 1 draft was found; a new English draft was saved without a recipient. Source: Gmail, subject Terminliste Dezember 2026 (5 October).
