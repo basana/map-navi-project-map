@@ -106,3 +106,28 @@ Sources: https://www.travelpulse.com/news/tour-operators/trafalgar-launches-60-p
 ## 10. Sending update — 2 December 2026
 
 After checking Sent by recipient, six existing drafts sent successfully with explicit user authorization: Viking (1a236c6a703dd7c7), Emerald (1a236c6afd4777b8), Great Rail (1a236c6b7d70af0d), Gate 1 (1a236c6bed8246a0), Trafalgar (1a236c6c73af4a4b), APT (1a236c6cfb6242e7). Proposed follow-up 9 Dec if no reply. AHI and Avalon drafts retained pending suitable contacts. Contact request for both sent to Team Madlen (1a236c7045ac3002); proposed check 9 Dec. Total 10 of 12 cruise prospects contacted; delivery and responses unverified. No production changes.
+
+## 11. CURRENT MASTER OUTREACH REGISTER — 2 December 2026
+
+This table supersedes all earlier status tables. Check Gmail Sent and this register before any new outreach. Sent does not mean delivered or answered. Replies not rechecked in this update; Madlen no reply to two proposals per user. Dates in 2026; follow-up dates proposed, not automatic sending.
+
+| Organization | Recipient | Sent date | Next action |
+|---|---|---|---|
+| AmaWaterways | bartrutten@amawaterways.com | 02.12 | 09.12 |
+| nicko cruises | fluss@nicko-cruises.de | 02.12 | 09.12 |
+| Phoenix Reisen | info@phoenixreisen.com | 02.12 | 09.12 |
+| A-ROSA | service@a-rosa.com | 02.12 | 09.12 |
+| Viking | mary.lee@viking.com | 02.12 | 09.12 |
+| Emerald | hello@emeraldcruises.eu | 02.12 | 09.12 |
+| Great Rail | trade@greatrail.com | 02.12 | 09.12 |
+| Gate 1 | robin.seifert@gate1travel.com | 02.12 | 09.12 |
+| Trafalgar | partnerservices@ttc.com | 02.12 | 09.12 |
+| APT | agentclub@aptouring.co.uk | 02.12 | 09.12 |
+| Rheinland-Pfalz Tourismus | info@rlp-tourismus.de | 02.12 | 09.12 |
+| Romantischer Rhein | info@romantischer-rhein.de | 02.12 | 09.12 |
+| WSA Rhein (infrastructure inquiry) | abz-koblenz@wsv.bund.de | 02.12 | 09.12 |
+| Madlen | donath@madlendonath.de; team@madlendonath.de | 01.11; 26.11; contact request 02.12 | PAUSED — no further outreach |
+| AHI | not verified | NOT SENT | independent contact search |
+| Avalon | agencysales@cosmos.co.uk (routing only) | NOT SENT | independent contact search |
+
+Madlen: no further proactive requests or partnership follow-ups; maintain normal guiding relationship. AHI/Avalon: independent contact search. Existing drafts retained. No new emails sent in this update.
