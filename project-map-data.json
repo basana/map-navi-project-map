@@ -15,7 +15,7 @@
     },
     "dashboard": "Панель показывает состояние карты и журнал изменений с точным местным временем (Europe/Berlin).",
     "currentFocus": "X-MAP+Card: isolated Christmas branch and empty original-only postcard catalog; next branch-specific Preview and device tests. Main / Netlify remain protected.",
-    "updatedAt": "2026-12-02T13:58:56+01:00",
+    "updatedAt": "2026-12-02T14:00:09+01:00",
     "timeZone": "Europe/Berlin"
   },
   "groups": [
@@ -699,7 +699,7 @@
       "subtitle": "Christmas Markets + Postcards · separate seasonal preview",
       "status": "progress",
       "summary": "Сезонная навигация: рынки Кобленца и Среднего Рейна, GPS, My Ship, причалы, туалеты, аптеки, авторские открытки. Production/Netlify и Apple Sheet Style не менять.",
-      "details": "Начало 2 декабря 2026. Source map-navi-interaction-build-2026-11-25 HEAD f5f52eac2185694da9c8b659a335524721c34a3b; target feature/christmas-edition-2026. Первый этап: Рождественский режим закреплён; Classic switch и нецелевые пункты основного меню убраны; base заменён на ./ (только ветка, в фактической Pages-публикации пока не подтверждено); внешняя experimental full panel заменена локальным map-navi-full-panel.js; manifest сезонный и без production icons; отдельное имя service-worker cache; GPS в Christmas бесплатный в текущем коде, убрана звёздочка. Исходные модули для замков, вина, Premium и фотоконтента пока в index.html и не полностью исключены из загрузки. Критический риск: репозиторий содержит 31 файл верхнего уровня; множество рождественских JPG/WebP отсутствуют локально. Риск: GitHub Pages публикует отдельный configured source, не выбранную ветку автоматически — прямой Preview не подтвержден. Функции GPS / Follow / Free View / My Ship / WC / Pharmacy, тесты iPhone/iPad не подтверждены на новом Preview.",
+      "details": "Начало 2 декабря 2026. Source map-navi-interaction-build-2026-11-25 HEAD f5f52eac2185694da9c8b659a335524721c34a3b; target feature/christmas-edition-2026. Первый этап: Рождественский режим закреплён; Classic switch и нецелевые пункты основного меню убраны; base заменён на ./ (только ветка, в фактической Pages-публикации пока не подтверждено); внешняя experimental full panel заменена локальным map-navi-full-panel.js; manifest сезонный и без production icons; отдельное имя service-worker cache; GPS в Christmas бесплатный в текущем коде, убрана звёздочка. Исходные модули для замков, вина, Premium и фотоконтента пока в index.html и не полностью исключены из загрузки. Критический риск: репозиторий содержит 31 файл верхнего уровня; множество рождественских JPG/WebP отсутствуют локально. Риск: GitHub Pages публикует отдельный configured source, не выбранную ветку автоматически — прямой Preview не подтвержден. Функции GPS / Follow / Free View / My Ship / WC / Pharmacy, тесты iPhone/iPad не подтверждены на новом Preview. Дополнительный локальный splash asset: существующий Rahmen KO kurz.webp вместо отсутствующего xmas-splash.webp. Последний HEAD 107134494e722fa39ce2b3e436d541e45fd53006. Синтаксическая проверка JS проведена: 6 inline blocks index.html и 1 block postcards.html без ошибок синтаксиса. Preview Register обновлён разделом E.",
       "where": "basana/turret-tales-preview · feature/christmas-edition-2026 · index.html, map-navi-full-panel.js, manifest.json, sw.js, postcards.html, postcards-data.json",
       "next": "Проверить branch-scoped GitHub Pages Preview: текущий Pages адрес относится к репозиторию, но опубликованная ветка не установлена. Провести браузерный/iPhone/iPad smoke test, локализовать отсутствующие market JPG/WebP; удалить лишние данные/загрузки без поломки GPS и My Ship. Добавить 4–6 утверждённых авторских изображений, названий, цен в postcards-data.json. Ни Netlify, ни основную ветку не менять.",
       "links": [
@@ -726,6 +726,14 @@
         {
           "label": "Актуальный commit X-MAP+Card",
           "url": "https://github.com/basana/turret-tales-preview/commit/0bfbb0a0cf01ebc5d40e98486a6b6faa44277a21"
+        },
+        {
+          "label": "Preview Register — статус сезонного Preview",
+          "url": "https://github.com/basana/map-navi-project-map/blob/main/PREVIEW_REGISTER_2026-11-28.md"
+        },
+        {
+          "label": "Последний коммит 2 декабря",
+          "url": "https://github.com/basana/turret-tales-preview/commit/107134494e722fa39ce2b3e436d541e45fd53006"
         }
       ]
     }
@@ -1319,6 +1327,16 @@
       "summary": "Начальная проверка: обе ветки HEAD f5f52eac... identical. Изоляция изменений в feature/christmas-edition-2026. Коммиты: 6718d15c, ad3d1710, 0e667afb, 5651df7a, 718b8640; после этого также 851df5bd, 5f9a6031, 8e9b309e, 7090e9a2, 0bfbb0a0. Созданы manifest каталога и интерфейс заказа через WhatsApp/email, каталог пуст до загрузки оригиналов. Production/Netlify и Apple Sheet Style не менялись. GitHub Pages branch Preview и device tests не подтверждены. Время обновления подтверждено 13:58:56 CET, 2 декабря 2026.",
       "nodeId": "x-map-card-christmas-2026",
       "commitUrl": "https://github.com/basana/turret-tales-preview/commit/0bfbb0a0cf01ebc5d40e98486a6b6faa44277a21"
+    },
+    {
+      "date": "2026-12-02",
+      "timestamp": "2026-12-02T14:00:09+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "audit",
+      "title": "X-MAP+Card — синтаксическая проверка и отдельный Preview Register",
+      "summary": "Источник X-MAP+Card HEAD 107134494e722fa39ce2b3e436d541e45fd53006; исправлен сезонный splash на существующий локальный WebP. Из GitHub повторно прочитаны index.html, postcards.html, postcards-data.json и карта проекта. Все 7 inline JS-блоков синтаксически компилируются; каталог 0 товаров до оригиналов. Source branch НЕ подтверждён как опубликованный GitHub Pages Preview; UI/GPS/iPhone/iPad не тестировались. Дата и местное время записи проверены: 2 декабря 2026 14:00:09 CET. Preview Register обновлён отдельно.",
+      "nodeId": "x-map-card-christmas-2026",
+      "commitUrl": "https://github.com/basana/turret-tales-preview/commit/107134494e722fa39ce2b3e436d541e45fd53006"
     }
   ],
   "decisions": [
