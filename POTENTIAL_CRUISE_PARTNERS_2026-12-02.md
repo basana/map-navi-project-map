@@ -83,3 +83,22 @@ Gate 1 Travel added after reading the 5 October planning email. The 6 December t
 ## 8. Contact verification follow-up — 2 December 2026
 
 Gmail drafts updated in place: Trafalgar — partnerservices@ttc.com (trade/agent services, not confirmed supplier team; https://www.travelpulse.com/news/tour-operators/trafalgar-launches-60-percent-off-travel-advisor-rate-for-2026-river-cruises); APT — agentclub@aptouring.co.uk; Avalon — agencysales@cosmos.co.uk (both listed in https://trade.cruising.org/sites/default/files/2025-10/CLIA%20Member%20Guide%202025%20-%20DIGITAL%20FINAL.pdf). APT alternate BDM: jessica.tansey@aptouring.co.uk, listed at https://designertravel.co.uk/partners/aptouring-river-cruises-tours. AHI remains without recipient: https://ahitravel.com/partnerships or https://ahitravel.com/contact. These are routing contacts, not confirmed local procurement decision makers. No messages sent. This update supersedes earlier recipient status.
+
+## 9. Current outreach status — 2 December 2026, 13:39 CET (audit started)
+
+Gmail audit: eight exact duplicate drafts moved to Trash successfully; sent originals retained. No new messages sent by this audit. This section supersedes earlier statuses.
+
+| Recipient | Sent (CET) | Proposed follow-up if no reply |
+|---|---|---|
+| AmaWaterways | 02 Dec 11:03 | 09 Dec |
+| nicko cruises | 02 Dec 11:04 | 09 Dec |
+| Phoenix Reisen | 02 Dec 11:04 | 09 Dec |
+| A-ROSA | 02 Dec 11:04 | 09 Dec |
+| Rheinland-Pfalz Tourismus | 02 Dec 11:03 | 09 Dec |
+| Romantischer Rhein | 02 Dec 11:03 | 09 Dec |
+| WSA Rhein | 02 Dec 11:04 | 09 Dec |
+| Madlen | 01 Nov initial; 26 Nov 19:54 follow-up | 10 Dec |
+
+Eight existing outreach drafts revised in place, direct https://turrettales.de link; seven addressed, AHI remains without recipient. Great Rail and Emerald retain existing addresses. Trafalgar partnerservices@ttc.com (2026 trade source), APT agentclub@aptouring.co.uk (trade publication), Avalon agencysales@cosmos.co.uk (CLIA trade directory; routing only). Gate 1: public 2024 B2B contractor contact Robin Seifert, current role unverified; Viking: public 2026 business development conference contact Mary Lee, German operations remit unverified. Drafts ask for routing to appropriate teams. AHI: https://ahitravel.com/partnerships or https://ahitravel.com/contact; direct email not verified. Gate 1 personal contact opportunity 06 Dec. Follow-up for unsent drafts: seven days after actual sending, subject to approval. No automatic sending or reminders configured.
+
+Sources: https://www.travelpulse.com/news/tour-operators/trafalgar-launches-60-percent-off-travel-advisor-rate-for-2026-river-cruises ; https://travelbulletin.co.uk/agent-perks/apt-travelmarvel-announces-new-trade-positions-and-largest-ever-fam-programme ; https://www.bodensee.eu/b2b/partner/internationale-marktbearbeitung/b2b-trade-reporting/2024/gem-2024-rv-termine_ibt-london-reiseveranstalter-profile_notizen_inkl.-nachbearbeitung.pdf ; https://avoyatravel.swoogo.com/conference2026/11031476 .
