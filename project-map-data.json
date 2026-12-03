@@ -744,6 +744,23 @@
           "url": "https://github.com/basana/turret-tales-preview/commit/56bb090510b59dfb4fca341322145ae0ae592742"
         }
       ]
+    },
+    {
+      "id": "platform-adaptive-ui",
+      "group": "technical",
+      "title": "MAP NAVI — Platform Adaptive UI",
+      "subtitle": "iOS Apple Style / Android Material Style",
+      "status": "plan",
+      "summary": "Единое ядро навигатора, два визуальных интерфейса. Концепция от 3 декабря 2026.",
+      "details": "Одна ссылка/QR, автоматическое определение iOS/iPadOS или Android, универсальный fallback и ручной выбор. Apple Maps Style и Google Maps / Material Style: отдельные CSS, символы, визуальные компоненты и параметры анимации. Единое ядро Leaflet, GPS, My Ship, POI, маршруты, фото, уведомления, Offline/PWA; не дублировать бизнес-логику. Сохранить независимость жестов шторки и каруселей, Peek/Nudge, верхние уведомления и доступность помощи. Apple/Google Maps API не нужны для оформления. Сначала стабилизировать независимую Apple Sheet, затем Material Style. Концепция, не реализация; тесты не проводились.",
+      "where": "Отдельная независимая разработка Apple Sheet; документация в карте проекта",
+      "next": "Стабилизировать Apple Sheet; отделить оформление от ядра; позднее реализовать Android и проверить обе платформы.",
+      "links": [
+        {
+          "label": "Техническое описание HTML",
+          "url": "https://basana.github.io/map-navi-project-map/platform-adaptive-ui.html"
+        }
+      ]
     }
   ],
   "edges": [
@@ -894,6 +911,10 @@
     [
       "preview-register",
       "x-map-card-christmas-2026"
+    ],
+    [
+      "apple-sheet-style",
+      "platform-adaptive-ui"
     ]
   ],
   "views": [
@@ -1345,6 +1366,13 @@
       "summary": "Источник X-MAP+Card HEAD 107134494e722fa39ce2b3e436d541e45fd53006; исправлен сезонный splash на существующий локальный WebP. Из GitHub повторно прочитаны index.html, postcards.html, postcards-data.json и карта проекта. Все 7 inline JS-блоков синтаксически компилируются; каталог 0 товаров до оригиналов. Source branch НЕ подтверждён как опубликованный GitHub Pages Preview; UI/GPS/iPhone/iPad не тестировались. Дата и местное время записи проверены: 2 декабря 2026 14:00:09 CET. Preview Register обновлён отдельно.",
       "nodeId": "x-map-card-christmas-2026",
       "commitUrl": "https://github.com/basana/turret-tales-preview/commit/107134494e722fa39ce2b3e436d541e45fd53006"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "decision",
+      "title": "Platform Adaptive UI — архитектурная концепция",
+      "summary": "Одна ссылка/QR, автоматическое определение iOS/iPadOS или Android, универсальный fallback и ручной выбор. Apple Maps Style и Google Maps / Material Style: отдельные CSS, символы, визуальные компоненты и параметры анимации. Единое ядро Leaflet, GPS, My Ship, POI, маршруты, фото, уведомления, Offline/PWA; не дублировать бизнес-логику. Сохранить независимость жестов шторки и каруселей, Peek/Nudge, верхние уведомления и доступность помощи. Apple/Google Maps API не нужны для оформления. Сначала стабилизировать независимую Apple Sheet, затем Material Style. Концепция, не реализация; тесты не проводились.",
+      "nodeId": "platform-adaptive-ui"
     }
   ],
   "decisions": [
