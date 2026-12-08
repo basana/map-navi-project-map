@@ -88,3 +88,13 @@ A source branch is not a published Preview. A URL is not proof of which source i
 - **Next:** Project lead review.
 
 - **Content update (2026-12-08T13:06:11+01:00):** Added “A distinctive approach to travel” and “Personal experiences beyond physical travel”. Live private video tours are presented as a planned paid service. Source branch: `feature/wine-tourism-author-statement`. Source commit: https://github.com/basana/map-navi-project-map/commit/65dbb68bcb05eb550045725b8e0409200ac4e64e.
+
+## G. Unified regional navigation — Mosel & Winningen
+
+- **Date:** 2026-12-08T13:22:34+01:00 (Europe/Berlin).
+- **Preview pages:** [Mosel](https://basana.github.io/map-navi-project-map/unified-navigation-preview/mosel.html#mapPanel), [Winningen Light](https://basana.github.io/map-navi-project-map/unified-navigation-preview/walks.html), [Winningen Dark](https://basana.github.io/map-navi-project-map/unified-navigation-preview/walks-prospekt.html).
+- **Repository and branch:** `basana/map-navi-project-map` · `feature/unified-regional-navigation`. [Preview commit](https://github.com/basana/map-navi-project-map/commit/1aa51ebc74c61510075cd2af7b33cd53a413becd).
+- **Source:** Published STANDARD NAVI from `basana/turret-tales-preview@595f8df38df4e36db2f61e3002aed0528803b0ad`, byte-for-byte match. Regional source and artwork from `basana/turret-tales-christmas@a1ffe60c6b515a744df64415fc3389c73cc206f3`.
+- **Deployment:** Existing Project Map GitHub Pages workflow on `main`.
+- **Tests:** Mac Chrome at 1440 px and iPhone 13 emulation at 390 px. Tested real map tiles, route layers, POI search, focus, Pharmacy/Toilets, Reset, simulated GPS updates, directions and Follow/Free View. Tested both Winningen winery maps. With a distant first fix, the walking route stays visible and the distance rail is below the map.
+- **Limits:** Physical iPhone and Safari checks remain open. Winningen route is still a schematic line. OSM tiles require a network connection.
