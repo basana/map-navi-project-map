@@ -15,7 +15,7 @@
     },
     "dashboard": "Панель показывает состояние карты и журнал изменений с точным местным временем (Europe/Berlin).",
     "currentFocus": "X-MAP+Card: isolated Christmas branch and empty original-only postcard catalog; next branch-specific Preview and device tests. Main / Netlify remain protected.",
-    "updatedAt": "2026-12-08T11:45:25+01:00",
+    "updatedAt": "2026-12-08T11:46:50+01:00",
     "timeZone": "Europe/Berlin"
   },
   "groups": [
@@ -805,19 +805,23 @@
       "group": "partners",
       "title": "Digital Wine Tourism Navigator — Rhine & Mosel",
       "subtitle": "Англоязычное партнёрское превью",
-      "status": "verify",
-      "summary": "Страница и локальные тесты готовы. Публичный Preview ожидает публикации.",
-      "details": "Rhine, Mosel, Winningen Light/Dark, партнёрство, Cycling Tourism и план на весну 2027. Source SHA cf97d1f0292935cef4380132ec67dcefb5c814b8; оригинальные изображения из basana/turret-tales-christmas @ a1ffe60c6b515a744df64415fc3389c73cc206f3. Chrome на Mac: 1440 px, iPhone 13 в эмуляции (390 px) и компактный экран 320 px. Проверены загрузка 13 элементов img и двух файлов EB Garamond, отсутствие горизонтального переполнения, кнопки и клавиатура в двух каруселях, свайп в эмуляции iPhone. Четыре ссылки на навигаторы вернули HTTP 200. Физический iPhone и Safari не проверялись.",
+      "status": "done",
+      "summary": "Публичный Preview проверен.",
+      "details": "Rhine, Mosel, Winningen Light/Dark, партнёрство, Cycling Tourism и план на весну 2027. Source SHA cf97d1f0292935cef4380132ec67dcefb5c814b8; оригинальные изображения из basana/turret-tales-christmas @ a1ffe60c6b515a744df64415fc3389c73cc206f3. Chrome на Mac: 1440 px, iPhone 13 в эмуляции (390 px) и компактный экран 320 px. Проверены загрузка 13 элементов img и двух файлов EB Garamond, отсутствие горизонтального переполнения, кнопки и клавиатура в двух каруселях, свайп в эмуляции iPhone. Четыре ссылки на навигаторы вернули HTTP 200. Физический iPhone и Safari не проверялись. Публикация из Project Map main, SHA bc80b4b98baf5a6d182869127ad5dc23d8e3d94c. Pages: https://github.com/basana/map-navi-project-map/actions/runs/48043058005.",
       "where": "basana/map-navi-project-map · feature/wine-tourism-presentation · /wine-tourism-preview/",
-      "next": "Опубликовать через GitHub Pages и проверить публичный URL.",
+      "next": "Утверждение презентации руководителем и проверка на физическом iPhone.",
       "links": [
         {
-          "label": "Адрес после публикации",
+          "label": "Открыть Preview",
           "url": "https://basana.github.io/map-navi-project-map/wine-tourism-preview/"
         },
         {
           "label": "Коммит презентации",
           "url": "https://github.com/basana/map-navi-project-map/commit/cf97d1f0292935cef4380132ec67dcefb5c814b8"
+        },
+        {
+          "label": "GitHub Pages workflow",
+          "url": "https://github.com/basana/map-navi-project-map/actions/runs/48043058005"
         }
       ]
     }
@@ -1459,6 +1463,15 @@
       "type": "decision",
       "title": "Wine Tourism Navigator — страница и локальные тесты готовы",
       "summary": "Страница и локальные тесты готовы. Публичный Preview ожидает публикации.",
+      "nodeId": "wine-tourism-presentation"
+    },
+    {
+      "date": "2026-12-08",
+      "timestamp": "2026-12-08T11:46:50+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "decision",
+      "title": "Wine Tourism Navigator — публичный Preview проверен",
+      "summary": "Публичный Preview проверен. Публикация из Project Map main, SHA bc80b4b98baf5a6d182869127ad5dc23d8e3d94c. Pages: https://github.com/basana/map-navi-project-map/actions/runs/48043058005.",
       "nodeId": "wine-tourism-presentation"
     }
   ],
