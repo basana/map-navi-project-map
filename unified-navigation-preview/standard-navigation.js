@@ -1,0 +1,362 @@
+/* Regional adapter for the STANDARD NAVI map in turret-tales-preview index.html.
+   Regional pages own their routes, station markers, POI data and detail actions. */
+(() => {
+  const { distanceMeters, bearingCompass, formatDistance, buildPoiLayer } = window.StandardMap;
+  const labels = {
+    en: ['Search places', 'Find', 'Follow', 'Free view', 'Pharmacy', 'Toilets', 'Reset', 'Points of interest', 'Details', 'Save position', 'Remove saved position', 'Location unavailable', 'No matching place', 'Locating…'],
+    de: ['Ort suchen', 'Suchen', 'Folgen', 'Freie Karte', 'Apotheken', 'Toiletten', 'Karte zurücksetzen', 'Orte', 'Details', 'Position speichern', 'Gespeicherte Position löschen', 'Standort nicht verfügbar', 'Kein Ort gefunden', 'Standortsuche…'],
+    ru: ['Найти место', 'Найти', 'Следовать', 'Свободный режим', 'Аптеки', 'Туалеты', 'Сброс карты', 'Места на карте', 'Подробнее', 'Сохранить позицию', 'Удалить сохранённую позицию', 'Геопозиция недоступна', 'Место не найдено', 'Поиск геопозиции…'],
+    fr: ['Rechercher un lieu', 'Rechercher', 'Suivre', 'Vue libre', 'Pharmacies', 'Toilettes', 'Réinitialiser', 'Lieux', 'Détails', 'Enregistrer la position', 'Effacer la position', 'Position indisponible', 'Aucun lieu trouvé', 'Localisation…'],
+    nl: ['Plaats zoeken', 'Zoeken', 'Volgen', 'Vrije kaart', 'Apotheken', 'Toiletten', 'Kaart herstellen', 'Plaatsen', 'Details', 'Positie opslaan', 'Positie wissen', 'Locatie niet beschikbaar', 'Geen plaats gevonden', 'Locatie bepalen…'],
+    sv: ['Sök plats', 'Sök', 'Följ', 'Fri vy', 'Apotek', 'Toaletter', 'Återställ', 'Platser', 'Detaljer', 'Spara position', 'Ta bort position', 'Position ej tillgänglig', 'Ingen plats hittades', 'Söker position…'],
+    zh: ['搜索地点', '搜索', '跟随', '自由浏览', '药店', '洗手间', '重置地图', '地点', '详情', '保存位置', '删除位置', '无法获取位置', '未找到地点', '定位中…'],
+    he: ['חיפוש מקום', 'חיפוש', 'מעקב', 'תצוגה חופשית', 'בתי מרקחת', 'שירותים', 'איפוס מפה', 'מקומות', 'פרטים', 'שמירת מיקום', 'מחיקת מיקום', 'המיקום לא זמין', 'לא נמצא מקום', 'איתור מיקום…'],
+  };
+  let activeStop;
+  let nextId = 0;
+  window.stopStandardNavigation = () => activeStop?.();
+  window.addEventListener('pagehide', window.stopStandardNavigation);
+
+  window.mountStandardNavigation = (map, config) => {
+    const box = map.getContainer();
+    const search = document.createElement('form');
+    search.className = 'standard-search';
+    search.setAttribute('role', 'search');
+    const input = document.createElement('input');
+    input.type = 'search';
+    input.autocomplete = 'off';
+    const list = document.createElement('datalist');
+    list.id = 'standard-places-' + (++nextId);
+    input.setAttribute('list', list.id);
+    const submit = document.createElement('button');
+    submit.type = 'submit';
+    search.append(input, list, submit);
+
+    const toolbar = document.createElement('div');
+    toolbar.className = 'standard-map-controls';
+    const actions = document.createElement('div');
+    actions.className = 'standard-actions';
+    const status = document.createElement('p');
+    status.className = 'standard-status';
+    status.setAttribute('role', 'status');
+    const rail = document.createElement('ul');
+    rail.className = 'standard-poi-rail';
+    const followGroup = document.createElement('div');
+    followGroup.className = 'standard-follow';
+    const serviceGroup = document.createElement('div');
+    serviceGroup.className = 'standard-services';
+    toolbar.append(followGroup, serviceGroup);
+    box.before(search, toolbar);
+    box.after(status, rail, actions);
+
+    const makeButton = (parent, text, click) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = text;
+      button.addEventListener('click', click);
+      parent.append(button);
+      return button;
+    };
+    const label = (button, value) => {
+      button.title = value;
+      button.setAttribute('aria-label', value);
+    };
+    const geo = navigator.geolocation;
+    let watch = null, user = null, userMarker = null, following = false, programmatic = false;
+    let userRequest = 0, service = null, serviceLayer = null, selected = null, target = null;
+    let saved = null, savedMarker = null, cards = [];
+    let message = '';
+    const buttonGps = makeButton(followGroup, 'GPS', () => watch === null ? start() : stop());
+    const buttonFollow = makeButton(followGroup, '', () => {
+      if (following) {
+        leaveFollow();
+      } else {
+        following = true;
+        parkAtUser();
+        syncControls();
+      }
+    });
+    const pharmacy = makeButton(serviceGroup, '💊', () => toggleService('pharmacy'));
+    pharmacy.className = 'standard-pharmacy';
+    const toilets = makeButton(serviceGroup, '🚻', () => toggleService('toilets'));
+    toilets.className = 'standard-toilets';
+    const reset = makeButton(serviceGroup, '⤢', () => {
+      leaveFollow();
+      clearService();
+      selected = null;
+      message = '';
+      drawTarget();
+      move(config.view);
+      refresh();
+    });
+    reset.className = 'standard-reset';
+    const details = makeButton(actions, '', () => selected?.details?.());
+    const save = makeButton(actions, '', () => updateSaved({ lat: user[0], lng: user[1], label: 'GPS' }));
+    const remove = makeButton(actions, '', () => updateSaved(null));
+
+    if (map.zoomControl) map.zoomControl.remove();
+    const zoomControl = L.control.zoom({ position: 'bottomleft' }).addTo(map);
+    zoomControl.getContainer().addEventListener('click', event => {
+      if (event.target.closest('a')) leaveFollow();
+    }, true);
+    map.on('dragstart zoomstart', leaveFollow);
+    map.on('unload', () => {
+      stop();
+      [search, toolbar, status, rail, actions].forEach(el => el.remove());
+    });
+    // The STANDARD NAVI suppresses Follow changes during its own camera moves.
+    // These regional camera updates are synchronous, so the guard ends with the move.
+    function move(callback) {
+      programmatic = true;
+      try {
+        map.stop();
+        callback();
+      } finally {
+        programmatic = false;
+      }
+    }
+
+    function leaveFollow() {
+      if (!following || programmatic) return;
+      following = false;
+      syncControls();
+    }
+
+    function parkAtUser() {
+      if (user) move(() => map.panTo(user, { animate: false }));
+    }
+
+    function syncControls() {
+      const words = labels[config.language()] || labels.en;
+      input.placeholder = words[0];
+      input.setAttribute('aria-label', words[0]);
+      search.setAttribute('aria-label', words[0]);
+      submit.textContent = words[1];
+      buttonGps.setAttribute('aria-pressed', String(watch !== null));
+      buttonFollow.hidden = watch === null;
+      buttonFollow.textContent = following ? words[2] : words[3] + ' · ' + words[2];
+      buttonFollow.setAttribute('aria-pressed', String(following));
+      label(pharmacy, words[4]);
+      label(toilets, words[5]);
+      label(reset, words[6]);
+      pharmacy.setAttribute('aria-pressed', String(service === 'pharmacy'));
+      toilets.setAttribute('aria-pressed', String(service === 'toilets'));
+      rail.setAttribute('aria-label', words[7]);
+      details.textContent = words[8];
+      details.hidden = !selected?.details;
+      save.textContent = words[9];
+      save.hidden = !user;
+      remove.textContent = words[10];
+      remove.hidden = !saved;
+      status.textContent = message ? words[message] : '';
+      status.hidden = !status.textContent;
+      actions.hidden = details.hidden && save.hidden && remove.hidden;
+    }
+
+    function activeItems() {
+      const points = service === 'pharmacy' ? config.pharmacies : config.toilets;
+      const items = service ? points.map(point => ({ name: point.name, ll: [point.lat, point.lng] })) : config.items();
+      return saved && !service ? [...items, { name: saved.label || (labels[config.language()] || labels.en)[9], ll: [saved.lat, saved.lng] }] : items;
+    }
+
+    function refresh() {
+      const items = activeItems();
+      const names = document.createDocumentFragment();
+      const row = document.createDocumentFragment();
+      cards = items.map(item => {
+        const option = document.createElement('option');
+        option.value = item.name;
+        names.append(option);
+        const li = document.createElement('li');
+        row.append(li);
+        const card = makeButton(li, item.name, () => focus(item, true));
+        const metric = document.createElement('span');
+        card.append(metric);
+        return { item, card, metric };
+      });
+      list.replaceChildren(names);
+      rail.replaceChildren(row);
+      updateMetrics();
+      syncControls();
+    }
+
+    function isSelected(item) {
+      return selected && selected.name === item.name
+        && selected.ll[0] === item.ll[0] && selected.ll[1] === item.ll[1];
+    }
+
+    function updateMetrics() {
+      for (const { item, card, metric } of cards) {
+        card.setAttribute('aria-pressed', String(Boolean(isSelected(item))));
+        const distance = user ? distanceMeters(...user, ...item.ll) : null;
+        const direction = distance > 10 ? ' · ' + bearingCompass(...user, ...item.ll) : '';
+        metric.textContent = distance === null ? '' : formatDistance(distance) + direction;
+        metric.hidden = distance === null;
+      }
+    }
+
+    function drawTarget() {
+      target?.remove();
+      target = selected ? L.circleMarker(selected.ll, {
+        radius: 24, color: '#FFD100', weight: 4, fill: false, interactive: false,
+      }).addTo(map) : null;
+    }
+
+    function focus(item, revealCard = false) {
+      leaveFollow();
+      selected = item;
+      message = '';
+      drawTarget();
+      move(() => map.setView(item.ll, service ? 17 : 16, { animate: false }));
+      updateMetrics();
+      syncControls();
+      if (revealCard) {
+        const match = cards.find(card => isSelected(card.item));
+        if (match) {
+          const railBox = rail.getBoundingClientRect();
+          const cardBox = match.card.getBoundingClientRect();
+          rail.scrollBy({ left: cardBox.left - railBox.left, behavior: 'auto' });
+        }
+      }
+    }
+
+    function clearService() {
+      service = null;
+      serviceLayer?.remove();
+      serviceLayer = null;
+    }
+
+    function toggleService(type) {
+      const enable = service !== type;
+      clearService();
+      selected = null;
+      drawTarget();
+      if (enable) {
+        service = type;
+        const isPharmacy = type === 'pharmacy';
+        serviceLayer = buildPoiLayer(map, isPharmacy ? config.pharmacies : config.toilets,
+          isPharmacy ? '💊' : '🚻', isPharmacy ? 'poi-apotheke' : 'poi-wc',
+          point => focus({ name: point.name, ll: [point.lat, point.lng] }, true));
+      }
+      refresh();
+      if (enable && user) focusNearestService();
+    }
+
+    function nearest(items) {
+      return items.reduce((best, item) => {
+        const distance = distanceMeters(...user, ...item.ll);
+        return !best || distance < best.distance ? { item, distance } : best;
+      }, null);
+    }
+
+    function focusNearestService() {
+      const match = nearest(activeItems());
+      if (match) focus(match.item, true);
+    }
+
+    search.addEventListener('submit', event => {
+      event.preventDefault();
+      const query = input.value.trim().toLocaleLowerCase();
+      if (!query) return;
+      const items = activeItems();
+      const match = items.find(item => item.name.toLocaleLowerCase() === query)
+        || items.find(item => item.name.toLocaleLowerCase().includes(query));
+      if (match) focus(match, true);
+      else {
+        message = 12;
+        syncControls();
+      }
+    });
+    input.addEventListener('change', () => {
+      const match = activeItems().find(item => item.name === input.value);
+      if (match) focus(match, true);
+    });
+
+    function drawSaved() {
+      savedMarker?.remove();
+      savedMarker = saved ? L.marker([saved.lat, saved.lng], {
+        icon: L.divIcon({ className: 'standard-saved', html: '📌', iconSize: [26, 26], iconAnchor: [13, 24] }),
+      }).addTo(map) : null;
+    }
+
+    function updateSaved(position) {
+      saved = position;
+      try {
+        if (position) localStorage.setItem(config.storageKey, JSON.stringify(position));
+        else localStorage.removeItem(config.storageKey);
+      } catch {}
+      drawSaved();
+      refresh();
+    }
+
+    function stop() {
+      userRequest++;
+      if (watch !== null) geo.clearWatch(watch);
+      watch = null;
+      following = false;
+      message = '';
+      user = null;
+      userMarker?.remove();
+      userMarker = null;
+      if (activeStop === stop) activeStop = null;
+      config.onPosition?.(null);
+      updateMetrics();
+      syncControls();
+    }
+
+    function start() {
+      if (!geo) {
+        message = 11;
+        syncControls();
+        return;
+      }
+      activeStop?.();
+      activeStop = stop;
+      following = true;
+      message = 13;
+      const request = ++userRequest;
+      watch = geo.watchPosition(position => {
+        if (request !== userRequest) return;
+        const first = !user;
+        user = [position.coords.latitude, position.coords.longitude];
+        message = '';
+        if (userMarker) userMarker.setLatLng(user);
+        else userMarker = L.marker(user, {
+          icon: L.divIcon({ className: '', html: '<div class="standard-user-halo"></div>', iconSize: [38, 38], iconAnchor: [19, 19] }),
+          zIndexOffset: 1000, interactive: false,
+        }).addTo(map);
+        // Initial fit and subsequent pan are adapted from the Rhine watch handler.
+        if (first && service) focusNearestService();
+        else if (following) {
+          const match = first && nearest(config.items());
+          if (match && match.distance > 2000) {
+            // A distant first fix must not take the route out of view.
+            leaveFollow();
+          } else if (match) {
+            move(() => map.fitBounds([user, match.item.ll], { padding: [28, 28], maxZoom: 15, animate: false }));
+          } else {
+            parkAtUser();
+          }
+        }
+        config.onPosition?.(user);
+        updateMetrics();
+        syncControls();
+      }, error => {
+        if (request !== userRequest) return;
+        if (error.code === 1 || !user) stop();
+        message = 11;
+        syncControls();
+      }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 });
+      syncControls();
+    }
+
+    try {
+      const position = JSON.parse(localStorage.getItem(config.storageKey));
+      if (Number.isFinite(position?.lat) && Number.isFinite(position?.lng)) saved = position;
+    } catch {}
+    drawSaved();
+    config.view();
+    refresh();
+    return { refresh, stop };
+  };
+})();

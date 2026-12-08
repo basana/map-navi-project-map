@@ -1,0 +1,86 @@
+/* STANDARD NAVI uses a 62dvh map viewport and lower-left Leaflet zoom controls.
+   The regional tools and information stay in normal document flow. */
+.standard-map.leaflet-container {
+  width: 100%;
+  height: 62vh !important;
+  height: 62dvh !important;
+  min-height: 380px !important;
+  box-sizing: border-box;
+}
+.standard-search, .standard-map-controls, .standard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-block: .4rem;
+}
+.standard-map-controls { justify-content: space-between; }
+.standard-follow, .standard-services { display: flex; flex-wrap: wrap; gap: .35rem; }
+.standard-search input {
+  flex: 1;
+  min-width: 6rem;
+  max-width: 100%;
+  font-size: 16px;
+}
+.standard-search input, .standard-search button, .standard-map-controls button,
+.standard-actions button, .standard-poi-rail button {
+  min-height: 44px;
+  padding: .3rem .6rem;
+  border: 1px solid var(--gold);
+  border-radius: .65rem;
+  background: var(--paper, #F6EEDD);
+  color: var(--ink, #5A4327);
+  font-family: var(--sans, system-ui);
+}
+.standard-map-controls button, .standard-actions button, .standard-poi-rail button, .standard-search button { cursor: pointer; }
+.standard-services button { width: 44px; padding: 0; font-size: 1.15rem; }
+.standard-services .standard-pharmacy { background: #e8f5e9; color: #233d2c; }
+.standard-services .standard-toilets { background: #e3f2fd; color: #12355a; }
+.standard-map-controls button[aria-pressed=true], .standard-poi-rail button[aria-pressed=true] {
+  background: #7A1026;
+  color: #fff;
+}
+.standard-poi-rail {
+  display: flex;
+  gap: .35rem;
+  max-width: 100%;
+  margin: .4rem 0;
+  padding: 3px 3px .4rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+.standard-poi-rail li { flex: 0 0 auto; max-width: 85%; scroll-snap-align: start; }
+.standard-poi-rail button { text-align: start; }
+.standard-poi-rail span { display: block; font-size: .82em; }
+.standard-status { margin-block: .35rem; font-size: .9rem; }
+.standard-actions[hidden], .standard-map-controls button[hidden], .standard-poi-rail span[hidden] { display: none; }
+.standard-map .poi-marker {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 22px;
+}
+.standard-map .poi-apotheke { background: #e8f5e9; border: 2px solid #4caf50; }
+.standard-map .poi-wc { background: #e3f2fd; border: 2px solid #2196f3; }
+.standard-user-halo {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(22,119,210,.24);
+}
+.standard-user-halo::after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #1677D2;
+}
+.standard-saved { font-size: 24px; }
+@media (max-height: 500px) and (orientation: landscape) {
+  .standard-map.leaflet-container { min-height: 240px !important; }
+}
