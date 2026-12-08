@@ -836,7 +836,7 @@
       "subtitle": "Общие элементы STANDARD NAVI и региональные карты в отдельном Preview",
       "status": "done",
       "summary": "Три региональные страницы в изолированном Preview. Поиск и кнопки над картой, горизонтальные карточки POI под ней.",
-      "details": "Проверен опубликованный STANDARD NAVI basana/turret-tales-preview@595f8df38df4e36db2f61e3002aed0528803b0ad (index.html совпал побайтово). Региональные страницы и ассеты: basana/turret-tales-christmas@a1ffe60c6b515a744df64415fc3389c73cc206f3. Коммит Preview 1aa51ebc74c61510075cd2af7b33cd53a413becd. Перенесены функции расстояний, компаса и слоя POI; адаптированы Follow/Free View, масштабирование, сброс и меню на существующих региональных Leaflet-картах. Chrome Mac 1440 px, iPhone 13 в эмуляции 390 px, GPS имитирован. При удалённой первой позиции маршрут остаётся видим в Free View. Маршрут Winningen сохраняет исходную пометку о схематичности.",
+      "details": "Проверен опубликованный STANDARD NAVI basana/turret-tales-preview@595f8df38df4e36db2f61e3002aed0528803b0ad (index.html совпал побайтово). Региональные страницы и ассеты: basana/turret-tales-christmas@a1ffe60c6b515a744df64415fc3389c73cc206f3. Коммит Preview 1aa51ebc74c61510075cd2af7b33cd53a413becd. Перенесены функции расстояний, компаса и слоя POI; адаптированы Follow/Free View, масштабирование, сброс и меню на существующих региональных Leaflet-картах. Chrome Mac 1440 px, iPhone 13 в эмуляции 390 px, GPS имитирован. При удалённой первой позиции маршрут остаётся видим в Free View. Маршрут Winningen сохраняет исходную пометку о схематичности. Во время публичной проверки выявлен поздний вызов Leaflet при смене вкладки Winningen. На пересоздаваемых картах отключена анимация масштаба, масштабирование сохранено. Коммит исправления: c04d6632fed797590859ebd2c21962608d60f67d.",
       "where": "basana/map-navi-project-map · feature/unified-regional-navigation · GitHub Pages /unified-navigation-preview/",
       "next": "Проверить в Safari на физическом iPhone и согласовать использование Preview в презентации.",
       "links": [
@@ -859,6 +859,10 @@
         {
           "label": "Эталон STANDARD NAVI",
           "url": "https://github.com/basana/turret-tales-preview/blob/595f8df38df4e36db2f61e3002aed0528803b0ad/index.html"
+        },
+        {
+          "label": "Исправление переключения вкладок Winningen",
+          "url": "https://github.com/basana/map-navi-project-map/commit/c04d6632fed797590859ebd2c21962608d60f67d"
         }
       ]
     }

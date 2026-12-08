@@ -907,7 +907,7 @@ function drawWalkMap(w) {
   if (!el || typeof L === 'undefined') return;
   if (walkMapObjs[w.slug]) { walkMapObjs[w.slug].remove(); }
   el.classList.add('standard-map');
-  const map = L.map(el, { scrollWheelZoom: false, zoomControl: false, zoomSnap: 0.25, zoomDelta: 0.5 });
+  const map = L.map(el, { scrollWheelZoom: false, zoomControl: false, zoomAnimation: false, zoomSnap: 0.25, zoomDelta: 0.5 });
   walkMapObjs[w.slug] = map;
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(map);
   const t = T[lang];
@@ -1069,7 +1069,7 @@ function render() {
       const wl = WINERIES.filter(w => w.ll);
       const go = slug => () => { const c = document.getElementById('winery-' + slug); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
       document.getElementById('wine-map').classList.add('standard-map');
-      window.wineLeaf = L.map('wine-map', { scrollWheelZoom: false, zoomControl: false, zoomSnap: 0.25, zoomDelta: 0.5 });
+      window.wineLeaf = L.map('wine-map', { scrollWheelZoom: false, zoomControl: false, zoomAnimation: false, zoomSnap: 0.25, zoomDelta: 0.5 });
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(window.wineLeaf);
       wl.forEach(p => {
         const html = p.icon ? `<div class="pin"><img src="${p.icon}" alt="${p.name}"></div>` : `<div class="pin"><span>${p.name.charAt(0)}</span></div>`;
