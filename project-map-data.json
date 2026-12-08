@@ -15,7 +15,7 @@
     },
     "dashboard": "Панель показывает состояние карты и журнал изменений с точным местным временем (Europe/Berlin).",
     "currentFocus": "X-MAP+Card: isolated Christmas branch and empty original-only postcard catalog; next branch-specific Preview and device tests. Main / Netlify remain protected.",
-    "updatedAt": "2026-12-08T13:06:11+01:00",
+    "updatedAt": "2026-12-08T13:22:34+01:00",
     "timeZone": "Europe/Berlin"
   },
   "groups": [
@@ -828,6 +828,39 @@
           "url": "https://github.com/basana/map-navi-project-map/commit/65dbb68bcb05eb550045725b8e0409200ac4e64e"
         }
       ]
+    },
+    {
+      "id": "unified-regional-navigation",
+      "group": "navigation",
+      "title": "Unified Navigation — Mosel & Winningen",
+      "subtitle": "Общие элементы STANDARD NAVI и региональные карты в отдельном Preview",
+      "status": "done",
+      "summary": "Три региональные страницы в изолированном Preview. Поиск и кнопки над картой, горизонтальные карточки POI под ней.",
+      "details": "Проверен опубликованный STANDARD NAVI basana/turret-tales-preview@595f8df38df4e36db2f61e3002aed0528803b0ad (index.html совпал побайтово). Региональные страницы и ассеты: basana/turret-tales-christmas@a1ffe60c6b515a744df64415fc3389c73cc206f3. Коммит Preview 1aa51ebc74c61510075cd2af7b33cd53a413becd. Перенесены функции расстояний, компаса и слоя POI; адаптированы Follow/Free View, масштабирование, сброс и меню на существующих региональных Leaflet-картах. Chrome Mac 1440 px, iPhone 13 в эмуляции 390 px, GPS имитирован. При удалённой первой позиции маршрут остаётся видим в Free View. Маршрут Winningen сохраняет исходную пометку о схематичности.",
+      "where": "basana/map-navi-project-map · feature/unified-regional-navigation · GitHub Pages /unified-navigation-preview/",
+      "next": "Проверить в Safari на физическом iPhone и согласовать использование Preview в презентации.",
+      "links": [
+        {
+          "label": "Mosel",
+          "url": "https://basana.github.io/map-navi-project-map/unified-navigation-preview/mosel.html#mapPanel"
+        },
+        {
+          "label": "Winningen Light",
+          "url": "https://basana.github.io/map-navi-project-map/unified-navigation-preview/walks.html"
+        },
+        {
+          "label": "Winningen Dark",
+          "url": "https://basana.github.io/map-navi-project-map/unified-navigation-preview/walks-prospekt.html"
+        },
+        {
+          "label": "Коммит регионального Preview",
+          "url": "https://github.com/basana/map-navi-project-map/commit/1aa51ebc74c61510075cd2af7b33cd53a413becd"
+        },
+        {
+          "label": "Эталон STANDARD NAVI",
+          "url": "https://github.com/basana/turret-tales-preview/blob/595f8df38df4e36db2f61e3002aed0528803b0ad/index.html"
+        }
+      ]
     }
   ],
   "edges": [
@@ -994,6 +1027,10 @@
     [
       "partner-model",
       "mosel-cycling-partners"
+    ],
+    [
+      "mosel-cycling-tourism",
+      "unified-regional-navigation"
     ]
   ],
   "views": [
@@ -1486,6 +1523,15 @@
       "title": "Wine Tourism Navigator — авторское дополнение",
       "summary": "Добавлены два авторских блока. Live Private Video Tours обозначены как планируемая платная услуга.",
       "nodeId": "wine-tourism-presentation"
+    },
+    {
+      "date": "2026-12-08",
+      "timestamp": "2026-12-08T13:22:34+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "decision",
+      "title": "STANDARD NAVI — региональные карты в отдельном Preview",
+      "summary": "Три региональные страницы в изолированном Preview. Поиск и кнопки над картой, горизонтальные карточки POI под ней.",
+      "nodeId": "unified-regional-navigation"
     }
   ],
   "decisions": [
