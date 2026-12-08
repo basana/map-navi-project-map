@@ -11,10 +11,17 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'regional-map-shortcut';
+    const icon = document.createElement('span');
+    icon.className = 'regional-map-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = '🗺';
+    const caption = document.createElement('span');
+    button.append(icon, caption);
     document.body.append(button);
 
     function refresh() {
-      button.textContent = window.regionalPageLabels(language())[1];
+      caption.textContent = window.regionalPageLabels(language())[1];
+      button.setAttribute('aria-label', caption.textContent);
       const map = visibleMap();
       const bounds = map?.getBoundingClientRect();
       const visibleHeight = bounds ? Math.min(bounds.bottom, innerHeight) - Math.max(bounds.top, 0) : 0;

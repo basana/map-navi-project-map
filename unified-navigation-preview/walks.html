@@ -326,6 +326,7 @@
 
 <script src="leaflet/leaflet.js"></script>
 <script src="standard-map-math.js"></script>
+<script src="regional-services.js"></script>
 <script src="standard-navigation.js"></script>
 <script src="regional-page-navigation.js"></script>
 <script>
@@ -830,7 +831,7 @@ const XMAS = {
 
 // Spracherkennung anhand der Gerätesprache (navigator.language/.languages),
 // wie im Hauptnavigator (index.html) — konsistenter Schlüssel 'partnerLang'.
-const SUPPORTED_LANGS = ['de', 'fr', 'nl', 'en', 'ru', 'zh', 'he'];
+const SUPPORTED_LANGS = ['de', 'fr', 'nl', 'en', 'ru', 'sv', 'zh', 'he'];
 function detectBrowserLang(supported, fallback) {
   try {
     const cands = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || navigator.userLanguage || ''];
@@ -971,21 +972,13 @@ const WINE_VIKING_LL = [50.31138325323096, 7.518923406620906];
 // Global GPS manager: only one map can have GPS active at a time
 
 function wineMapTools(map, items) {
-  const WINNINGEN_APO = [
-    { name: 'Kastor-Apotheke', lat: 50.3090, lng: 7.4600, city: 'Kobern-Gondorf' },
-    { name: 'Schloss-Apotheke', lat: 50.3530, lng: 7.5890, city: 'Koblenz' },
-  ];
-  const WINNINGEN_WC = [
-    { name: 'Nette Toilette · Rathaus', lat: 50.3138, lng: 7.5218, city: 'Winningen' },
-    { name: 'Nette Toilette · Weinhof', lat: 50.3130, lng: 7.5232, city: 'Winningen' },
-  ];
   L.marker(WINE_VIKING_LL, { icon: L.divIcon({ className: '', html: '<div style="background:#E30613;color:#fff;font:bold 13px sans-serif;width:22px;height:22px;border:2px solid #fff;border-radius:50%;text-align:center;line-height:18px">V</div>', iconSize: [22, 22], iconAnchor: [11, 11] }) })
     .addTo(map).bindTooltip('Anleger Viking');
   const center = map.getCenter();
   const zoom = map.getZoom();
   mountStandardNavigation(map, {
     items: () => items,
-    pharmacies: WINNINGEN_APO, toilets: WINNINGEN_WC,
+    pharmacies: RegionalServices.pharmacies, toilets: RegionalServices.toilets,
     view: () => map.setView(center, zoom, { animate: false }),
     language: () => lang, storageKey: 'rhineGuideSavedSpot',
   });

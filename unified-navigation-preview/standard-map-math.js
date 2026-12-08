@@ -33,7 +33,7 @@ function buildPoiLayer(mapObj, data, emoji, cssClass, select) {
   const lg = L.layerGroup();
   data.forEach(p => {
     const ic = L.divIcon({ className: '', html: `<div class="poi-marker ${cssClass}">${emoji}</div>`, iconSize: [40, 40], iconAnchor: [20, 20] });
-    const m = L.marker([p.lat, p.lng], { icon: ic, zIndexOffset: 500 }).bindTooltip(`${p.name} · ${p.city}`).addTo(lg);
+    const m = L.marker([p.lat, p.lng], { icon: ic, zIndexOffset: 500 }).bindTooltip(p.city ? `${p.name} · ${p.city}` : p.name).addTo(lg);
     m.on('click', () => {
       select(p);
     });

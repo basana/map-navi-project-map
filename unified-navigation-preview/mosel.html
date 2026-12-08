@@ -223,6 +223,7 @@ body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);pad
     <span class="splash-lang-btn" data-lang="de">DE</span>
     <span class="splash-lang-btn" data-lang="en">EN</span>
     <span class="splash-lang-btn" data-lang="ru">RU</span>
+    <span class="splash-lang-btn" data-lang="sv">SV</span>
   </div>
 
   <div class="splash-content">
@@ -242,6 +243,7 @@ body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);pad
     <option value="de">DE</option>
     <option value="en">EN</option>
     <option value="ru">RU</option>
+    <option value="sv">SV</option>
   </select>
 </div>
 
@@ -296,8 +298,8 @@ body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);pad
     <h2 id="infoTitle">Über den Mosel Navigator</h2>
     <p id="infoText1"></p>
     <p id="infoText2"></p>
-    <a class="info-link" href="walks.html">🥾 Wanderungen bei Winningen<span>Hexenpfad, Weinberge, Weingüter</span></a>
-    <a class="info-link" href="https://turrettales.de/">🏰 Rhein-Navigator<span>Koblenz — Bingen, 16 Stationen</span></a>
+    <a class="info-link" href="walks.html">🥾 <strong id="info-walks"></strong><span id="info-walks-description"></span></a>
+    <a class="info-link" href="https://turrettales.de/">🏰 <strong id="info-rhine"></strong><span id="info-rhine-description"></span></a>
     <div class="owner" id="ownerInfo"></div>
   </div>
 </div>
@@ -315,6 +317,7 @@ body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);pad
 
 <script src="leaflet/leaflet.js"></script>
 <script src="standard-map-math.js"></script>
+<script src="regional-services.js"></script>
 <script src="standard-navigation.js"></script>
 <script src="regional-page-navigation.js"></script>
 <script>
@@ -323,115 +326,118 @@ body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);pad
 // ═══════════════════════════════════════
 const STATIONS = [
   {id:'deutsches-eck',num:'01',section:'day1',
-    name:{de:'Koblenz, Deutsches Eck',en:'Koblenz, Deutsches Eck',ru:'Кобленц, Немецкий угол'},
+    name:{de:'Koblenz, Deutsches Eck',en:'Koblenz, Deutsches Eck',ru:'Кобленц, Немецкий угол',sv:"Deutsches Eck · Koblenz"},
     lat:50.3647,lng:7.6056,img:'deutsches-eck-sunset.webp',
-    desc:{de:'<em><strong>Die einzige Stadt am Zusammenfluss zweier Flüsse<br>und zweier weltberühmter Regionen.</strong></em><br>Am Zusammenfluss von Rhein und Mosel steht das monumentale Kaiser-Wilhelm-Denkmal. Das Deutsche Eck erhielt seinen Namen 1216 vom hier angesiedelten Deutschen Orden. Ausgangspunkt für Mosel-Kreuzfahrten und Fahrten flussaufwärts.',en:'<em><strong>The only city at the confluence of two rivers<br>and two world-famous regions.</strong></em><br>At the confluence of Rhine and Moselle stands the monumental Kaiser Wilhelm memorial. The Deutsches Eck got its name in 1216 from the Teutonic Order settled here. Starting point for Moselle cruises upstream.',ru:'<em><strong>Единственный город у слияния двух рек<br>и двух всемирно известных регионов.</strong></em><br>У слияния Рейна и Мозеля стоит монументальный памятник кайзеру Вильгельму I. Немецкий угол получил имя в 1216 году от обосновавшегося здесь Тевтонского ордена. Отправная точка для круизов вверх по Мозелю.'},
-    tips:{de:'Seilbahn zur Festung Ehrenbreitstein gegenüber.',en:'Cable car to Ehrenbreitstein Fortress opposite.',ru:'Канатная дорога к крепости Эренбрайтштайн напротив.'},
-    legend:{de:'Der Deutsche Orden errichtete 1216 sein Ordenshaus an dieser Landzunge — seitdem trägt sie den Namen „Deutsches Eck". Als im 19. Jahrhundert ein Standort für das Kaiser-Wilhelm-Denkmal gesucht wurde, fiel die Wahl auf diesen symbolträchtigen Ort am Zusammenfluss zweier großer Ströme.',en:'The Teutonic Order established their house on this headland in 1216 — hence the name "German Corner". When a site was sought for the Kaiser Wilhelm monument in the 19th century, this symbolic confluence of two great rivers was chosen.',ru:'Тевтонский орден основал своё подворье на этой косе в 1216 году — с тех пор она носит имя «Немецкий угол». Когда в XIX веке искали место для памятника кайзеру Вильгельму, выбрали это символическое место у слияния двух великих рек.'},
-    legendTitle:{de:'Der Deutsche Orden am Zusammenfluss',en:'The Teutonic Order at the Confluence',ru:'Тевтонский орден у слияния рек'},
-    driveNext:{de:'→ 12 Min. / 10 km nach Winningen',en:'→ 12 min / 10 km to Winningen',ru:'→ 12 мин / 10 км до Виннингена'}},
+    desc:{de:'<em><strong>Die einzige Stadt am Zusammenfluss zweier Flüsse<br>und zweier weltberühmter Regionen.</strong></em><br>Am Zusammenfluss von Rhein und Mosel steht das monumentale Kaiser-Wilhelm-Denkmal. Das Deutsche Eck erhielt seinen Namen 1216 vom hier angesiedelten Deutschen Orden. Ausgangspunkt für Mosel-Kreuzfahrten und Fahrten flussaufwärts.',en:'<em><strong>The only city at the confluence of two rivers<br>and two world-famous regions.</strong></em><br>At the confluence of Rhine and Moselle stands the monumental Kaiser Wilhelm memorial. The Deutsches Eck got its name in 1216 from the Teutonic Order settled here. Starting point for Moselle cruises upstream.',ru:'<em><strong>Единственный город у слияния двух рек<br>и двух всемирно известных регионов.</strong></em><br>У слияния Рейна и Мозеля стоит монументальный памятник кайзеру Вильгельму I. Немецкий угол получил имя в 1216 году от обосновавшегося здесь Тевтонского ордена. Отправная точка для круизов вверх по Мозелю.',sv:"Vid Deutsches Eck möts Mosel och Rhen. Här står ryttarstatyn av kejsar Vilhelm I. Linbanan över Rhen går till fästningen Ehrenbreitstein."},
+    tips:{de:'Seilbahn zur Festung Ehrenbreitstein gegenüber.',en:'Cable car to Ehrenbreitstein Fortress opposite.',ru:'Канатная дорога к крепости Эренбрайтштайн напротив.',sv:"Tips",sv:"Promenera längs floderna eller ta linbanan till fästningen."},
+    legend:{de:'Der Deutsche Orden errichtete 1216 sein Ordenshaus an dieser Landzunge — seitdem trägt sie den Namen „Deutsches Eck". Als im 19. Jahrhundert ein Standort für das Kaiser-Wilhelm-Denkmal gesucht wurde, fiel die Wahl auf diesen symbolträchtigen Ort am Zusammenfluss zweier großer Ströme.',en:'The Teutonic Order established their house on this headland in 1216 — hence the name "German Corner". When a site was sought for the Kaiser Wilhelm monument in the 19th century, this symbolic confluence of two great rivers was chosen.',ru:'Тевтонский орден основал своё подворье на этой косе в 1216 году — с тех пор она носит имя «Немецкий угол». Когда в XIX веке искали место для памятника кайзеру Вильгельму, выбрали это символическое место у слияния двух великих рек.',sv:"Tyska orden slog sig ned på udden 1216 och gav den dess namn. På 1800-talet valdes platsen där floderna möts för monumentet över kejsar Vilhelm."},
+    legendTitle:{de:'Der Deutsche Orden am Zusammenfluss',en:'The Teutonic Order at the Confluence',ru:'Тевтонский орден у слияния рек',sv:"Tyska orden vid flodernas möte"},
+    driveNext:{de:'→ 12 Min. / 10 km nach Winningen',en:'→ 12 min / 10 km to Winningen',ru:'→ 12 мин / 10 км до Виннингена'},sv:"→ 12 min / 10 km till Winningen"},
   {id:'winningen',num:'02',section:'day1',
-    name:{de:'Winningen',en:'Winningen',ru:'Виннинген'},
+    name:{de:'Winningen',en:'Winningen',ru:'Виннинген',sv:"Winningen"},
     lat:50.3122,lng:7.5206,img:'winningen-landscape.webp',
-    desc:{de:'Einer der ältesten Weinorte an der Mosel mit steilen Weinbergterrassen und historischen Fachwerkhäusern. Hier findet das älteste Weinfest Deutschlands statt. Wanderweg Hexenpfad durch die Weinberge. Geburtsort von August Horch, dem Gründer von Audi.',en:'One of the oldest wine villages on the Moselle with steep vineyard terraces and historic half-timbered houses. Home to Germany\'s oldest wine festival. Hexenpfad hiking trail through vineyards. Birthplace of August Horch, founder of Audi.',ru:'Один из старейших винодельческих посёлков на Мозеле с крутыми виноградными террасами. Здесь проходит старейший винный фестиваль Германии. Тропа ведьм через виноградники. Родина Августа Хорьха, основателя Audi.'},
-    tips:{de:'Anlegestelle K-D Landungsbrücke. Hexenpfad: 4,4 km, ca. 1:15 Std.',en:'K-D landing pier. Hexenpfad: 4.4 km, ~1:15 hrs.',ru:'Причал K-D. Тропа ведьм: 4,4 км, ~1:15 ч.'},
+    desc:{de:'Einer der ältesten Weinorte an der Mosel mit steilen Weinbergterrassen und historischen Fachwerkhäusern. Hier findet das älteste Weinfest Deutschlands statt. Wanderweg Hexenpfad durch die Weinberge. Geburtsort von August Horch, dem Gründer von Audi.',en:'One of the oldest wine villages on the Moselle with steep vineyard terraces and historic half-timbered houses. Home to Germany\'s oldest wine festival. Hexenpfad hiking trail through vineyards. Birthplace of August Horch, founder of Audi.',ru:'Один из старейших винодельческих посёлков на Мозеле с крутыми виноградными террасами. Здесь проходит старейший винный фестиваль Германии. Тропа ведьм через виноградники. Родина Августа Хорьха, основателя Audi.',sv:"En vinby med korsvirkeshus och branta terrasser för riesling. Från stigarna runt byn har du utsikt över Mosel."},
+    tips:{de:'Anlegestelle K-D Landungsbrücke. Hexenpfad: 4,4 km, ca. 1:15 Std.',en:'K-D landing pier. Hexenpfad: 4.4 km, ~1:15 hrs.',ru:'Причал K-D. Тропа ведьм: 4,4 км, ~1:15 ч.',sv:"Läs mer under Vandringar vid Winningen."},
     pier:{lat:50.312216,lng:7.520550},
-    legend:{de:'Der Name „Hexenpfad" erinnert an die „weisen Frauen" des Weinbauortes, die Kräuter in den steilen Weinbergen sammelten. Im Mittelalter wurden sie der Hexerei bezichtigt. Der Pfad durch die Steillagen gilt als einer der schönsten Weinbergswanderwege Deutschlands.',en:'The name "Hexenpfad" (Witches\' Path) recalls the "wise women" of the wine village who gathered herbs in the steep vineyards. In the Middle Ages they were accused of witchcraft. The path through the steep slopes is one of Germany\'s most beautiful vineyard trails.',ru:'Название «Тропа ведьм» напоминает о «мудрых женщинах» этого виноградарского посёлка, которые собирали травы на крутых склонах. В средние века их обвиняли в колдовстве. Тропа через крутые виноградники — одна из красивейших в Германии.'},
-    legendTitle:{de:'Die weisen Frauen vom Hexenpfad',en:'The Wise Women of Hexenpfad',ru:'Мудрые женщины с Тропы ведьм'},
-    driveNext:{de:'→ 8 Min. / 7 km nach Kobern-Gondorf',en:'→ 8 min / 7 km to Kobern-Gondorf',ru:'→ 8 мин / 7 км до Коберн-Гондорфа'}},
+    legend:{de:'Der Name „Hexenpfad" erinnert an die „weisen Frauen" des Weinbauortes, die Kräuter in den steilen Weinbergen sammelten. Im Mittelalter wurden sie der Hexerei bezichtigt. Der Pfad durch die Steillagen gilt als einer der schönsten Weinbergswanderwege Deutschlands.',en:'The name "Hexenpfad" (Witches\' Path) recalls the "wise women" of the wine village who gathered herbs in the steep vineyards. In the Middle Ages they were accused of witchcraft. The path through the steep slopes is one of Germany\'s most beautiful vineyard trails.',ru:'Название «Тропа ведьм» напоминает о «мудрых женщинах» этого виноградарского посёлка, которые собирали травы на крутых склонах. В средние века их обвиняли в колдовстве. Тропа через крутые виноградники — одна из красивейших в Германии.',sv:"Namnet Hexenpfad påminner om byns visa kvinnor. Enligt berättelsen samlade de örter i vinbergen och anklagades för häxeri."},
+    legendTitle:{de:'Die weisen Frauen vom Hexenpfad',en:'The Wise Women of Hexenpfad',ru:'Мудрые женщины с Тропы ведьм',sv:"De visa kvinnorna vid Hexenpfad"},
+    driveNext:{de:'→ 8 Min. / 7 km nach Kobern-Gondorf',en:'→ 8 min / 7 km to Kobern-Gondorf',ru:'→ 8 мин / 7 км до Коберн-Гондорфа'},sv:"→ 8 min / 7 km till Kobern-Gondorf"},
   {id:'kobern-gondorf',num:'03',section:'day1',
-    name:{de:'Kobern-Gondorf',en:'Kobern-Gondorf',ru:'Коберн-Гондорф'},
+    name:{de:'Kobern-Gondorf',en:'Kobern-Gondorf',ru:'Коберн-Гондорф',sv:"Kobern-Gondorf · Matthiaskapellet"},
     lat:50.2945,lng:7.4630,img:'kobern-gondorf-matthiaskapelle.webp',
-    desc:{de:'Doppelort an der Mosel mit der romanischen Matthiaskapelle auf dem Burgberg — einem der bedeutendsten romanischen Kleinbauten am Rhein. Zwei Burgruinen und historische Fachwerkhäuser prägen den Ort. Bekannt für den Uhlen-Riesling aus den Steillagen.',en:'Twin village on the Moselle with the Romanesque Matthias Chapel on the castle hill — one of the most important small Romanesque buildings on the Rhine. Two castle ruins and historic half-timbered houses. Known for Uhlen Riesling.',ru:'Двойной посёлок на Мозеле с романской капеллой Святого Матфия на замковом холме. Две замковые руины и фахверковые дома. Известен рислингом Uhlen.'},
-    tips:{de:'Matthiaskapelle: Aufstieg ca. 15 Min. vom Ort.',en:'Matthias Chapel: ~15 min walk up.',ru:'Капелла Св. Матфия: подъём ~15 мин.'},
-    legend:{de:'Die Matthiaskapelle soll eine Reliquie des Apostels Matthias beherbergt haben, die ein Kreuzfahrer aus dem Heiligen Land mitbrachte. Die sechseckige Kapelle wurde um 1220 als Grablege erbaut und ist ein einzigartiges Beispiel romanischer Zentralbaukunst.',en:'The Matthias Chapel is said to have housed a relic of the Apostle Matthias, brought by a crusader from the Holy Land. The hexagonal chapel was built around 1220 as a burial site and is a unique example of Romanesque central architecture.',ru:'Считается, что капелла Св. Матфия хранила реликвию апостола Матфия, привезённую крестоносцем из Святой земли. Шестиугольная капелла построена около 1220 года и является уникальным образцом романского центрического зодчества.'},
-    legendTitle:{de:'Die Reliquie des Apostels Matthias',en:'The Relic of Apostle Matthias',ru:'Реликвия апостола Матфия'},
-    driveNext:{de:'→ 10 Min. / 9 km nach Alken',en:'→ 10 min / 9 km to Alken',ru:'→ 10 мин / 9 км до Алькена'}},
+    desc:{de:'Doppelort an der Mosel mit der romanischen Matthiaskapelle auf dem Burgberg — einem der bedeutendsten romanischen Kleinbauten am Rhein. Zwei Burgruinen und historische Fachwerkhäuser prägen den Ort. Bekannt für den Uhlen-Riesling aus den Steillagen.',en:'Twin village on the Moselle with the Romanesque Matthias Chapel on the castle hill — one of the most important small Romanesque buildings on the Rhine. Two castle ruins and historic half-timbered houses. Known for Uhlen Riesling.',ru:'Двойной посёлок на Мозеле с романской капеллой Святого Матфия на замковом холме. Две замковые руины и фахверковые дома. Известен рислингом Uhlen.',sv:"I Kobern-Gondorf finns korsvirkeshus, vinodlingar och borgruiner. Matthiaskapellet ligger högt ovanför byn."},
+    tips:{de:'Matthiaskapelle: Aufstieg ca. 15 Min. vom Ort.',en:'Matthias Chapel: ~15 min walk up.',ru:'Капелла Св. Матфия: подъём ~15 мин.',sv:"Vägen upp till kapellet är brant."},
+    legend:{de:'Die Matthiaskapelle soll eine Reliquie des Apostels Matthias beherbergt haben, die ein Kreuzfahrer aus dem Heiligen Land mitbrachte. Die sechseckige Kapelle wurde um 1220 als Grablege erbaut und ist ein einzigartiges Beispiel romanischer Zentralbaukunst.',en:'The Matthias Chapel is said to have housed a relic of the Apostle Matthias, brought by a crusader from the Holy Land. The hexagonal chapel was built around 1220 as a burial site and is a unique example of Romanesque central architecture.',ru:'Считается, что капелла Св. Матфия хранила реликвию апостола Матфия, привезённую крестоносцем из Святой земли. Шестиугольная капелла построена около 1220 года и является уникальным образцом романского центрического зодчества.',sv:"Sägnen berättar att en relik av aposteln Mattias fördes till Kobern och förvarades i kapellet."},
+    legendTitle:{de:'Die Reliquie des Apostels Matthias',en:'The Relic of Apostle Matthias',ru:'Реликвия апостола Матфия',sv:"Aposteln Mattias relik"},
+    driveNext:{de:'→ 10 Min. / 9 km nach Alken',en:'→ 10 min / 9 km to Alken',ru:'→ 10 мин / 9 км до Алькена'},sv:"→ 10 min / 9 km till Alken"},
   {id:'alken',num:'04',section:'day1',
-    name:{de:'Alken · Burg Thurant',en:'Alken · Thurant Castle',ru:'Алькен · Замок Турант'},
+    name:{de:'Alken · Burg Thurant',en:'Alken · Thurant Castle',ru:'Алькен · Замок Турант',sv:"Alken · Burg Thurant"},
     lat:50.2486,lng:7.4531,img:'alken-burg-thurant.webp',
-    desc:{de:'Über dem Weinort Alken thront Burg Thurant — die einzige Doppelturmburg an der Mosel, erbaut um 1200. Pfalzgraf Heinrich der Lange benannte sie nach der syrischen Festung Thuron. Die Erzbischöfe von Köln und Trier teilten die Burg — daher die zwei Türme.',en:'Above the wine village of Alken stands Thurant Castle — the only twin-towered castle on the Moselle, built around 1200. Count Palatine Henry the Long named it after the Syrian fortress of Thuron. The Archbishops of Cologne and Trier divided the castle — hence the two towers.',ru:'Над Алькеном возвышается замок Турант — единственный двубашенный замок на Мозеле, построенный около 1200 года. Пфальцграф Генрих Длинный назвал его в честь сирийской крепости Тюрон. Архиепископы Кёльна и Трира разделили замок — отсюда две башни.'},
-    tips:{de:'Eintritt €5. Geschlossen Mitte Nov. – Feb.',en:'Admission €5. Closed mid-Nov to Feb.',ru:'Вход €5. Закрыт с сер. ноября по февраль.'},
-    legend:{de:'Pfalzgraf Heinrich „der Lange" nahm am Kreuzzug von 1197 teil und belagerte die Festung Toron (Thuron) in Syrien. So beeindruckt war er von der uneinnehmbaren Burg, dass er seine neue Burg an der Mosel nach ihr benannte. Nach seinem Tod stritten die Erzbischöfe von Köln und Trier so heftig um den Besitz, dass sie die Burg schließlich teilten — jeder bekam seinen eigenen Turm.',en:'Count Palatine Henry "the Long" took part in the Crusade of 1197 and besieged the fortress of Toron in Syria. So impressed was he by the impregnable castle that he named his new Moselle castle after it. After his death, the Archbishops of Cologne and Trier fought so fiercely over possession that they finally divided the castle — each got their own tower.',ru:'Пфальцграф Генрих «Длинный» участвовал в крестовом походе 1197 года и осаждал крепость Торон в Сирии. Он был так впечатлён неприступным замком, что назвал свой новый замок на Мозеле в его честь. После его смерти архиепископы Кёльна и Трира так яростно спорили за владение, что разделили замок — каждый получил свою башню.'},
-    legendTitle:{de:'Der Kreuzfahrer und die zwei Türme',en:'The Crusader and the Two Towers',ru:'Крестоносец и две башни'},
-    driveNext:{de:'→ 18 Min. / 15 km nach Burg Eltz',en:'→ 18 min / 15 km to Eltz Castle',ru:'→ 18 мин / 15 км до замка Эльц'}},
+    desc:{de:'Über dem Weinort Alken thront Burg Thurant — die einzige Doppelturmburg an der Mosel, erbaut um 1200. Pfalzgraf Heinrich der Lange benannte sie nach der syrischen Festung Thuron. Die Erzbischöfe von Köln und Trier teilten die Burg — daher die zwei Türme.',en:'Above the wine village of Alken stands Thurant Castle — the only twin-towered castle on the Moselle, built around 1200. Count Palatine Henry the Long named it after the Syrian fortress of Thuron. The Archbishops of Cologne and Trier divided the castle — hence the two towers.',ru:'Над Алькеном возвышается замок Турант — единственный двубашенный замок на Мозеле, построенный около 1200 года. Пфальцграф Генрих Длинный назвал его в честь сирийской крепости Тюрон. Архиепископы Кёльна и Трира разделили замок — отсюда две башни.',sv:"Burg Thurant reser sig över vinbyn Alken. Borgen byggdes omkring år 1200 och har två torn."},
+    tips:{de:'Eintritt €5. Geschlossen Mitte Nov. – Feb.',en:'Admission €5. Closed mid-Nov to Feb.',ru:'Вход €5. Закрыт с сер. ноября по февраль.',sv:"Kontrollera aktuella öppettider inför besöket."},
+    legend:{de:'Pfalzgraf Heinrich „der Lange" nahm am Kreuzzug von 1197 teil und belagerte die Festung Toron (Thuron) in Syrien. So beeindruckt war er von der uneinnehmbaren Burg, dass er seine neue Burg an der Mosel nach ihr benannte. Nach seinem Tod stritten die Erzbischöfe von Köln und Trier so heftig um den Besitz, dass sie die Burg schließlich teilten — jeder bekam seinen eigenen Turm.',en:'Count Palatine Henry "the Long" took part in the Crusade of 1197 and besieged the fortress of Toron in Syria. So impressed was he by the impregnable castle that he named his new Moselle castle after it. After his death, the Archbishops of Cologne and Trier fought so fiercely over possession that they finally divided the castle — each got their own tower.',ru:'Пфальцграф Генрих «Длинный» участвовал в крестовом походе 1197 года и осаждал крепость Торон в Сирии. Он был так впечатлён неприступным замком, что назвал свой новый замок на Мозеле в его честь. После его смерти архиепископы Кёльна и Трира так яростно спорили за владение, что разделили замок — каждый получил свою башню.',sv:"Enligt sägnen tog pfalzgreven Henrik den långe med sig namnet från fästningen Toron. Ärkebiskoparna i Köln och Trier delade senare borgen."},
+    legendTitle:{de:'Der Kreuzfahrer und die zwei Türme',en:'The Crusader and the Two Towers',ru:'Крестоносец и две башни',sv:"Korsfararen och de två tornen"},
+    driveNext:{de:'→ 18 Min. / 15 km nach Burg Eltz',en:'→ 18 min / 15 km to Eltz Castle',ru:'→ 18 мин / 15 км до замка Эльц'},sv:"→ 18 min / 15 km till Burg Eltz"},
   {id:'burg-eltz',num:'05',section:'day1',
-    name:{de:'Burg Eltz',en:'Eltz Castle',ru:'Замок Эльц'},
+    name:{de:'Burg Eltz',en:'Eltz Castle',ru:'Замок Эльц',sv:"Burg Eltz"},
     lat:50.2049,lng:7.3368,img:'mosel-eltz.jpg',
-    desc:{de:'Eine der berühmtesten Burgen Deutschlands, versteckt in einem Seitental der Mosel. Nie zerstört, seit über 850 Jahren im Besitz derselben Familie. Die Schatzkammer zeigt Kunstwerke aus acht Jahrhunderten. Auf dem 500-DM-Schein abgebildet.',en:'One of Germany\'s most famous castles, hidden in a side valley. Never destroyed, owned by the same family for over 850 years. The treasury displays art from eight centuries. Depicted on the 500 DM banknote.',ru:'Один из знаменитейших замков Германии, спрятанный в боковой долине. Никогда не разрушался, более 850 лет принадлежит одной семье. Сокровищница хранит произведения восьми столетий. Был на банкноте 500 немецких марок.'},
-    tips:{de:'Zufahrt über Münstermaifeld oder Wierschem. Fußweg ca. 15 Min.',en:'Access via Münstermaifeld or Wierschem. Walk ~15 min.',ru:'Подъезд через Мюнстермайфельд. Пешком ~15 мин.'},
-    legend:{de:'Als der kriegerische Erzbischof Balduin von Trier im 14. Jahrhundert alle Burgen der Umgebung unterwarf, trotzte Burg Eltz als einzige seiner Belagerung. Zwei Jahre lang hielten die Ritter der drei Familien Eltz stand. Schließlich schloss man Frieden — und die Burg blieb unbesiegt, die einzige an der Mosel, die nie zerstört wurde.',en:'When the warlike Archbishop Baldwin of Trier subjugated all surrounding castles in the 14th century, Eltz Castle alone defied his siege. For two years the knights of the three Eltz families held out. Finally peace was made — and the castle remained undefeated, the only one on the Moselle never destroyed.',ru:'Когда воинственный архиепископ Балдуин Трирский в XIV веке подчинил все замки округи, замок Эльц единственный противостоял его осаде. Два года рыцари трёх семей Эльц держали оборону. В конце концов заключили мир — и замок остался непобеждённым, единственным на Мозеле, который никогда не был разрушен.'},
-    legendTitle:{de:'Die unbesiegte Burg',en:'The Unconquered Castle',ru:'Непобеждённый замок'},
-    driveNext:{de:'→ 25 Min. / 22 km nach Cochem',en:'→ 25 min / 22 km to Cochem',ru:'→ 25 мин / 22 км до Кохема'}},
+    desc:{de:'Eine der berühmtesten Burgen Deutschlands, versteckt in einem Seitental der Mosel. Nie zerstört, seit über 850 Jahren im Besitz derselben Familie. Die Schatzkammer zeigt Kunstwerke aus acht Jahrhunderten. Auf dem 500-DM-Schein abgebildet.',en:'One of Germany\'s most famous castles, hidden in a side valley. Never destroyed, owned by the same family for over 850 years. The treasury displays art from eight centuries. Depicted on the 500 DM banknote.',ru:'Один из знаменитейших замков Германии, спрятанный в боковой долине. Никогда не разрушался, более 850 лет принадлежит одной семье. Сокровищница хранит произведения восьми столетий. Был на банкноте 500 немецких марок.',sv:"En av Tysklands mest kända borgar, gömd i en sidodal till Mosel. Samma familj har ägt borgen i över 850 år. Skattkammaren visar konst från flera århundraden."},
+    tips:{de:'Zufahrt über Münstermaifeld oder Wierschem. Fußweg ca. 15 Min.',en:'Access via Münstermaifeld or Wierschem. Walk ~15 min.',ru:'Подъезд через Мюнстермайфельд. Пешком ~15 мин.',sv:"Tillfart via Münstermaifeld eller Wierschem. Promenaden tar omkring 15 minuter."},
+    legend:{de:'Als der kriegerische Erzbischof Balduin von Trier im 14. Jahrhundert alle Burgen der Umgebung unterwarf, trotzte Burg Eltz als einzige seiner Belagerung. Zwei Jahre lang hielten die Ritter der drei Familien Eltz stand. Schließlich schloss man Frieden — und die Burg blieb unbesiegt, die einzige an der Mosel, die nie zerstört wurde.',en:'When the warlike Archbishop Baldwin of Trier subjugated all surrounding castles in the 14th century, Eltz Castle alone defied his siege. For two years the knights of the three Eltz families held out. Finally peace was made — and the castle remained undefeated, the only one on the Moselle never destroyed.',ru:'Когда воинственный архиепископ Балдуин Трирский в XIV веке подчинил все замки округи, замок Эльц единственный противостоял его осаде. Два года рыцари трёх семей Эльц держали оборону. В конце концов заключили мир — и замок остался непобеждённым, единственным на Мозеле, который никогда не был разрушен.',sv:"Enligt sägnen höll riddarna i Burg Eltz stånd när ärkebiskop Balduin av Trier belägrade borgen på 1300-talet."},
+    legendTitle:{de:'Die unbesiegte Burg',en:'The Unconquered Castle',ru:'Непобеждённый замок',sv:"Borgen som stod emot"},
+    driveNext:{de:'→ 25 Min. / 22 km nach Cochem',en:'→ 25 min / 22 km to Cochem',ru:'→ 25 мин / 22 км до Кохема'},sv:"→ 25 min / 22 km till Cochem"},
   {id:'cochem',num:'06',section:'day2',
-    name:{de:'Cochem',en:'Cochem',ru:'Кохем'},
+    name:{de:'Cochem',en:'Cochem',ru:'Кохем',sv:"Cochem"},
     lat:50.1469,lng:7.1665,img:'mosel-cochem-reichsburg.jpg',
-    desc:{de:'Die kleinste Kreisstadt Deutschlands mit der Reichsburg als Wahrzeichen — über 100 Meter über der Mosel. Die historische Altstadt mit Fachwerkhäusern und dem Martinsbrunnen. Sesselbahn zum Pinnerkreuz.',en:'Germany\'s smallest county seat with the Reichsburg as landmark — over 100m above the Moselle. Historic old town with half-timbered houses and St. Martin\'s fountain. Cable car to Pinnerkreuz.',ru:'Самый маленький районный центр Германии с Райхсбургом — более 100 м над Мозелем. Исторический старый город с фахверковыми домами и фонтаном Св. Мартина. Кресельная дорога к Пиннеркройц.'},
-    tips:{de:'Reichsburg: Führungen täglich in der Saison. Burgweihnacht am 2. Adventswochenende.',en:'Reichsburg: guided tours daily in season. Castle Christmas on 2nd Advent weekend.',ru:'Райхсбург: экскурсии ежедневно в сезон. Замковое Рождество во 2-е адвентские выходные.'},
-    legend:{de:'1689 zerstörten französische Truppen die Reichsburg Cochem. Über 200 Jahre lag sie in Trümmern, bis der Berliner Kaufmann Louis Ravené sie 1868 erwarb und im neugotischen Stil wieder aufbauen ließ — als romantisches Märchenschloss, das heute das Wahrzeichen der Mosel ist.',en:'In 1689, French troops destroyed the Reichsburg. For over 200 years it lay in ruins until Berlin merchant Louis Ravené acquired it in 1868 and had it rebuilt in neo-Gothic style — as a romantic fairy-tale castle that is now the Moselle\'s landmark.',ru:'В 1689 году французские войска разрушили Райхсбург. Более 200 лет он лежал в руинах, пока берлинский купец Луи Равене не приобрёл его в 1868 году и не восстановил в неоготическом стиле — как романтический сказочный замок, ставший символом Мозеля.'},
-    legendTitle:{de:'Der Berliner Kaufmann und das Märchenschloss',en:'The Berlin Merchant and the Fairy-Tale Castle',ru:'Берлинский купец и сказочный замок'},
-    driveNext:{de:'→ 10 Min. / 9 km nach Beilstein',en:'→ 10 min / 9 km to Beilstein',ru:'→ 10 мин / 9 км до Байльштайна'}},
+    desc:{de:'Die kleinste Kreisstadt Deutschlands mit der Reichsburg als Wahrzeichen — über 100 Meter über der Mosel. Die historische Altstadt mit Fachwerkhäusern und dem Martinsbrunnen. Sesselbahn zum Pinnerkreuz.',en:'Germany\'s smallest county seat with the Reichsburg as landmark — over 100m above the Moselle. Historic old town with half-timbered houses and St. Martin\'s fountain. Cable car to Pinnerkreuz.',ru:'Самый маленький районный центр Германии с Райхсбургом — более 100 м над Мозелем. Исторический старый город с фахверковыми домами и фонтаном Св. Мартина. Кресельная дорога к Пиннеркройц.',sv:"Borgen Reichsburg tornar upp sig över Mosel och Cochems gamla stad, där det finns korsvirkeshus och Martinsbrunnen. En stollift går till Pinnerkreuz."},
+    tips:{de:'Reichsburg: Führungen täglich in der Saison. Burgweihnacht am 2. Adventswochenende.',en:'Reichsburg: guided tours daily in season. Castle Christmas on 2nd Advent weekend.',ru:'Райхсбург: экскурсии ежедневно в сезон. Замковое Рождество во 2-е адвентские выходные.',sv:"Kontrollera tiderna för guidade visningar på Reichsburg."},
+    legend:{de:'1689 zerstörten französische Truppen die Reichsburg Cochem. Über 200 Jahre lag sie in Trümmern, bis der Berliner Kaufmann Louis Ravené sie 1868 erwarb und im neugotischen Stil wieder aufbauen ließ — als romantisches Märchenschloss, das heute das Wahrzeichen der Mosel ist.',en:'In 1689, French troops destroyed the Reichsburg. For over 200 years it lay in ruins until Berlin merchant Louis Ravené acquired it in 1868 and had it rebuilt in neo-Gothic style — as a romantic fairy-tale castle that is now the Moselle\'s landmark.',ru:'В 1689 году французские войска разрушили Райхсбург. Более 200 лет он лежал в руинах, пока берлинский купец Луи Равене не приобрёл его в 1868 году и не восстановил в неоготическом стиле — как романтический сказочный замок, ставший символом Мозеля.',sv:"Franska trupper förstörde Reichsburg 1689. På 1800-talet lät köpmannen Louis Ravené bygga upp borgen i nygotisk stil."},
+    legendTitle:{de:'Der Berliner Kaufmann und das Märchenschloss',en:'The Berlin Merchant and the Fairy-Tale Castle',ru:'Берлинский купец и сказочный замок',sv:"Köpmannen och sagoslottet"},
+    driveNext:{de:'→ 10 Min. / 9 km nach Beilstein',en:'→ 10 min / 9 km to Beilstein',ru:'→ 10 мин / 9 км до Байльштайна'},sv:"→ 10 min / 9 km till Beilstein"},
   {id:'beilstein',num:'07',section:'day2',
-    name:{de:'Beilstein · „Dornröschen der Mosel"',en:'Beilstein · "Sleeping Beauty of the Moselle"',ru:'Байльштайн · «Спящая красавица Мозеля»'},
+    name:{de:'Beilstein · „Dornröschen der Mosel"',en:'Beilstein · "Sleeping Beauty of the Moselle"',ru:'Байльштайн · «Спящая красавица Мозеля»',sv:"Beilstein · Mosels törnrosa"},
     lat:50.1097,lng:7.2369,img:'mosel-beilstein.jpg',imgPos:'top',
-    desc:{de:'Nur rund 140 Einwohner, aber einer der romantischsten Orte an der Mosel. Unter Denkmalschutz. Ruine der Burg Metternich. „Wunderbare Schwarze Madonna" in der Klosterkirche St. Joseph.',en:'Only about 140 residents, one of the most romantic places on the Moselle. Protected monument. Metternich Castle ruins. "Miraculous Black Madonna" in St. Joseph monastery church.',ru:'Всего 140 жителей, но одно из романтичнейших мест на Мозеле. Памятник архитектуры. Руины замка Меттерних. «Чудотворная Чёрная Мадонна» в церкви Св. Иосифа.'},
-    tips:{de:'Fähre von Ellenz-Poltersdorf. Burg Metternich: Eintritt frei.',en:'Ferry from Ellenz-Poltersdorf. Metternich Castle: free admission.',ru:'Паром из Элленц-Полтерсдорфа. Замок Меттерних: вход свободный.'},
-    legend:{de:'Die „Wunderbare Schwarze Madonna" in der Klosterkirche wurde der Legende nach im 12. Jahrhundert von einem spanischen Karmelitermönch nach Beilstein gebracht. Das Bildnis soll Wunderheilungen bewirkt haben. Bis heute ist Beilstein ein Wallfahrtsort, und die kleine Kirche birgt das einzige gotische Chorgestühl an der Mosel.',en:'The "Miraculous Black Madonna" in the monastery church was, according to legend, brought to Beilstein in the 12th century by a Spanish Carmelite monk. The image is said to have performed miraculous healings. To this day Beilstein is a pilgrimage site, and the small church holds the only Gothic choir stalls on the Moselle.',ru:'«Чудотворная Чёрная Мадонна» в монастырской церкви, по легенде, была привезена в Байльштайн в XII веке испанским монахом-кармелитом. Говорят, образ совершал чудесные исцеления. До сих пор Байльштайн — место паломничества, а маленькая церковь хранит единственные готические хоры на Мозеле.'},
-    legendTitle:{de:'Die Schwarze Madonna von Beilstein',en:'The Black Madonna of Beilstein',ru:'Чёрная Мадонна Байльштайна'},
-    driveNext:{de:'→ 8 Min. / 7 km nach Calmont',en:'→ 8 min / 7 km to Calmont',ru:'→ 8 мин / 7 км до Кальмонта'}},
+    desc:{de:'Nur rund 140 Einwohner, aber einer der romantischsten Orte an der Mosel. Unter Denkmalschutz. Ruine der Burg Metternich. „Wunderbare Schwarze Madonna" in der Klosterkirche St. Joseph.',en:'Only about 140 residents, one of the most romantic places on the Moselle. Protected monument. Metternich Castle ruins. "Miraculous Black Madonna" in St. Joseph monastery church.',ru:'Всего 140 жителей, но одно из романтичнейших мест на Мозеле. Памятник архитектуры. Руины замка Меттерних. «Чудотворная Чёрная Мадонна» в церкви Св. Иосифа.',sv:"En liten vinby med skyddad historisk bebyggelse, ruinen Burg Metternich och klosterkyrkan Sankt Josef."},
+    tips:{de:'Fähre von Ellenz-Poltersdorf. Burg Metternich: Eintritt frei.',en:'Ferry from Ellenz-Poltersdorf. Metternich Castle: free admission.',ru:'Паром из Элленц-Полтерсдорфа. Замок Меттерних: вход свободный.',sv:"Det finns en färja från Ellenz-Poltersdorf."},
+    legend:{de:'Die „Wunderbare Schwarze Madonna" in der Klosterkirche wurde der Legende nach im 12. Jahrhundert von einem spanischen Karmelitermönch nach Beilstein gebracht. Das Bildnis soll Wunderheilungen bewirkt haben. Bis heute ist Beilstein ein Wallfahrtsort, und die kleine Kirche birgt das einzige gotische Chorgestühl an der Mosel.',en:'The "Miraculous Black Madonna" in the monastery church was, according to legend, brought to Beilstein in the 12th century by a Spanish Carmelite monk. The image is said to have performed miraculous healings. To this day Beilstein is a pilgrimage site, and the small church holds the only Gothic choir stalls on the Moselle.',ru:'«Чудотворная Чёрная Мадонна» в монастырской церкви, по легенде, была привезена в Байльштайн в XII веке испанским монахом-кармелитом. Говорят, образ совершал чудесные исцеления. До сих пор Байльштайн — место паломничества, а маленькая церковь хранит единственные готические хоры на Мозеле.',sv:"Enligt sägnen förde en spansk karmelitmunk den svarta madonnan till Beilstein. Statyn sägs ha åstadkommit helanden."},
+    legendTitle:{de:'Die Schwarze Madonna von Beilstein',en:'The Black Madonna of Beilstein',ru:'Чёрная Мадонна Байльштайна',sv:"Den svarta madonnan i Beilstein"},
+    driveNext:{de:'→ 8 Min. / 7 km nach Calmont',en:'→ 8 min / 7 km to Calmont',ru:'→ 8 мин / 7 км до Кальмонта'},sv:"→ 8 min / 7 km till Calmont"},
   {id:'calmont',num:'08',section:'day2',
-    name:{de:'Calmont · Steilster Weinberg Europas',en:'Calmont · Europe\'s Steepest Vineyard',ru:'Кальмонт · Самый крутой виноградник Европы'},
+    name:{de:'Calmont · Steilster Weinberg Europas',en:'Calmont · Europe\'s Steepest Vineyard',ru:'Кальмонт · Самый крутой виноградник Европы',sv:"Calmont · En av Europas brantaste vingårdar"},
     lat:50.1063,lng:7.1430,img:'mosel-calmont.jpg',
-    desc:{de:'Der Calmont zwischen Bremm und Ediger-Eller — mit bis zu 65° Neigung steilster Weinberg Europas. Klettersteig mit Blick auf die Moselschleife. Schieferterrassen geben dem Riesling mineralischen Charakter.',en:'The Calmont between Bremm and Ediger-Eller — at up to 65° incline, Europe\'s steepest vineyard. Via Ferrata with views of the Moselle loop. Slate terraces give the Riesling a mineral character.',ru:'Кальмонт между Бреммом и Эдигер-Эллером — с уклоном до 65° самый крутой виноградник Европы. Виа феррата с видом на излучину Мозеля. Сланцевые террасы придают рислингу минеральность.'},
-    tips:{de:'Klettersteig: festes Schuhwerk, Schwindelfreiheit. Stufen und Leitern.',en:'Via Ferrata: sturdy shoes, head for heights. Steps and ladders.',ru:'Виа феррата: крепкая обувь, без боязни высоты. Ступени и лестницы.'},
-    legend:{de:'Der Legende nach wollte der Teufel den steilen Hang hinunterrutschen und hinterließ dabei die Furchen, die heute als Weinbergterrassen genutzt werden. Die Winzer von Bremm sagen, nur wer so verrückt sei wie der Teufel, baue an einem so steilen Hang Wein an — aber genau das mache den Calmont-Riesling einzigartig.',en:'Legend has it the Devil tried to slide down the steep slope and left behind the furrows that are now used as vineyard terraces. The winemakers of Bremm say only someone as crazy as the Devil would grow wine on such a steep slope — but that\'s exactly what makes Calmont Riesling unique.',ru:'По легенде, дьявол попытался съехать с крутого склона и оставил борозды, которые теперь служат виноградными террасами. Виноделы Бремма говорят, что только сумасшедший вроде дьявола стал бы выращивать виноград на таком склоне — но именно это делает рислинг Кальмонта уникальным.'},
-    legendTitle:{de:'Des Teufels Weinberg',en:'The Devil\'s Vineyard',ru:'Виноградник дьявола'},
-    driveNext:{de:'→ 35 Min. / 40 km nach Bernkastel-Kues',en:'→ 35 min / 40 km to Bernkastel-Kues',ru:'→ 35 мин / 40 км до Бернкастель-Кюса'}},
+    desc:{de:'Der Calmont zwischen Bremm und Ediger-Eller — mit bis zu 65° Neigung steilster Weinberg Europas. Klettersteig mit Blick auf die Moselschleife. Schieferterrassen geben dem Riesling mineralischen Charakter.',en:'The Calmont between Bremm and Ediger-Eller — at up to 65° incline, Europe\'s steepest vineyard. Via Ferrata with views of the Moselle loop. Slate terraces give the Riesling a mineral character.',ru:'Кальмонт между Бреммом и Эдигер-Эллером — с уклоном до 65° самый крутой виноградник Европы. Виа феррата с видом на излучину Мозеля. Сланцевые террасы придают рислингу минеральность.',sv:"Calmont mellan Bremm och Ediger-Eller har skifferterrasser, mycket branta sluttningar och utsikt över Mosels stora krök."},
+    tips:{de:'Klettersteig: festes Schuhwerk, Schwindelfreiheit. Stufen und Leitern.',en:'Via Ferrata: sturdy shoes, head for heights. Steps and ladders.',ru:'Виа феррата: крепкая обувь, без боязни высоты. Ступени и лестницы.',sv:"Vandringsleden har trappsteg och stegar. Använd stadiga skor och tänk på att leden är exponerad."},
+    legend:{de:'Der Legende nach wollte der Teufel den steilen Hang hinunterrutschen und hinterließ dabei die Furchen, die heute als Weinbergterrassen genutzt werden. Die Winzer von Bremm sagen, nur wer so verrückt sei wie der Teufel, baue an einem so steilen Hang Wein an — aber genau das mache den Calmont-Riesling einzigartig.',en:'Legend has it the Devil tried to slide down the steep slope and left behind the furrows that are now used as vineyard terraces. The winemakers of Bremm say only someone as crazy as the Devil would grow wine on such a steep slope — but that\'s exactly what makes Calmont Riesling unique.',ru:'По легенде, дьявол попытался съехать с крутого склона и оставил борозды, которые теперь служат виноградными террасами. Виноделы Бремма говорят, что только сумасшедший вроде дьявола стал бы выращивать виноград на таком склоне — но именно это делает рислинг Кальмонта уникальным.',sv:"Enligt sägnen lämnade djävulen fåror i den branta sluttningen. Vinodlarna använder terrasserna i dag."},
+    legendTitle:{de:'Des Teufels Weinberg',en:'The Devil\'s Vineyard',ru:'Виноградник дьявола',sv:"Djävulens vingård"},
+    driveNext:{de:'→ 35 Min. / 40 km nach Bernkastel-Kues',en:'→ 35 min / 40 km to Bernkastel-Kues',ru:'→ 35 мин / 40 км до Бернкастель-Кюса'},sv:"→ 35 min / 40 km till Bernkastel-Kues"},
   {id:'bernkastel',num:'09',section:'day2',
-    name:{de:'Bernkastel-Kues',en:'Bernkastel-Kues',ru:'Бернкастель-Кюс'},
+    name:{de:'Bernkastel-Kues',en:'Bernkastel-Kues',ru:'Бернкастель-Кюс',sv:"Bernkastel-Kues"},
     lat:49.9150,lng:7.0750,img:'',
-    desc:{de:'Doppelstadt mit berühmtem mittelalterlichem Marktplatz und dem Spitzhäuschen. Ruine der Burg Landshut. Weinlage „Bernkasteler Doctor" — eine der besten Riesling-Lagen weltweit.',en:'Twin town with famous medieval market square and Spitzhäuschen. Landshut Castle ruins. "Bernkasteler Doctor" vineyard — one of the world\'s finest Riesling sites.',ru:'Двойной город со знаменитой средневековой площадью и Шпитцхойсхен. Руины замка Ландсхут. Виноградник «Bernkasteler Doctor» — один из лучших рислинговых участков в мире.'},
-    tips:{de:'Weinfest der Mittelmosel: Anfang September.',en:'Middle Moselle Wine Festival: early September.',ru:'Винный фестиваль: начало сентября.'},
-    legend:{de:'Im 14. Jahrhundert lag der Trierer Erzbischof Boemund II. todkrank auf Burg Landshut. Kein Arzt konnte helfen. Da brachte ein Winzer ihm einen Krug seines besten Weins. Der Erzbischof trank — und wurde gesund. Seitdem heißt die Weinlage „Bernkasteler Doctor", und der Wein gilt bis heute als einer der edelsten Deutschlands.',en:'In the 14th century, Archbishop Boemund II of Trier lay deathly ill at Landshut Castle. No doctor could help. Then a winemaker brought him a jug of his best wine. The Archbishop drank — and recovered. Since then the vineyard has been called "Bernkasteler Doctor", and the wine remains one of Germany\'s noblest.',ru:'В XIV веке архиепископ Трирский Боэмунд II лежал при смерти в замке Ландсхут. Ни один врач не мог помочь. Тогда винодел принёс ему кувшин лучшего вина. Архиепископ выпил — и выздоровел. С тех пор виноградник зовётся «Bernkasteler Doctor», а вино считается одним из благороднейших в Германии.'},
-    legendTitle:{de:'Der Wein, der den Bischof heilte',en:'The Wine That Healed the Bishop',ru:'Вино, исцелившее епископа'},
-    driveNext:{de:'→ 12 Min. / 12 km nach Traben-Trarbach',en:'→ 12 min / 12 km to Traben-Trarbach',ru:'→ 12 мин / 12 км до Трабен-Трарбаха'}},
+    desc:{de:'Doppelstadt mit berühmtem mittelalterlichem Marktplatz und dem Spitzhäuschen. Ruine der Burg Landshut. Weinlage „Bernkasteler Doctor" — eine der besten Riesling-Lagen weltweit.',en:'Twin town with famous medieval market square and Spitzhäuschen. Landshut Castle ruins. "Bernkasteler Doctor" vineyard — one of the world\'s finest Riesling sites.',ru:'Двойной город со знаменитой средневековой площадью и Шпитцхойсхен. Руины замка Ландсхут. Виноградник «Bernkasteler Doctor» — один из лучших рислинговых участков в мире.',sv:"En stad på båda sidor om Mosel, känd för det medeltida torget, Spitzhäuschen, ruinen Burg Landshut och riesling från vinläget Bernkasteler Doctor."},
+    tips:{de:'Weinfest der Mittelmosel: Anfang September.',en:'Middle Moselle Wine Festival: early September.',ru:'Винный фестиваль: начало сентября.',sv:"Vinträffen vid mellersta Mosel brukar hållas i början av september."},
+    legend:{de:'Im 14. Jahrhundert lag der Trierer Erzbischof Boemund II. todkrank auf Burg Landshut. Kein Arzt konnte helfen. Da brachte ein Winzer ihm einen Krug seines besten Weins. Der Erzbischof trank — und wurde gesund. Seitdem heißt die Weinlage „Bernkasteler Doctor", und der Wein gilt bis heute als einer der edelsten Deutschlands.',en:'In the 14th century, Archbishop Boemund II of Trier lay deathly ill at Landshut Castle. No doctor could help. Then a winemaker brought him a jug of his best wine. The Archbishop drank — and recovered. Since then the vineyard has been called "Bernkasteler Doctor", and the wine remains one of Germany\'s noblest.',ru:'В XIV веке архиепископ Трирский Боэмунд II лежал при смерти в замке Ландсхут. Ни один врач не мог помочь. Тогда винодел принёс ему кувшин лучшего вина. Архиепископ выпил — и выздоровел. С тех пор виноградник зовётся «Bernkasteler Doctor», а вино считается одним из благороднейших в Германии.',sv:"Enligt sägnen tillfrisknade ärkebiskopen Boemund II efter att en vinodlare gett honom vin. Därifrån sägs namnet Bernkasteler Doctor komma."},
+    legendTitle:{de:'Der Wein, der den Bischof heilte',en:'The Wine That Healed the Bishop',ru:'Вино, исцелившее епископа',sv:"Vinet som botade biskopen"},
+    driveNext:{de:'→ 12 Min. / 12 km nach Traben-Trarbach',en:'→ 12 min / 12 km to Traben-Trarbach',ru:'→ 12 мин / 12 км до Трабен-Трарбаха'},sv:"→ 12 min / 12 km till Traben-Trarbach"},
   {id:'traben-trarbach',num:'10',section:'day2',
-    name:{de:'Traben-Trarbach',en:'Traben-Trarbach',ru:'Трабен-Трарбах'},
+    name:{de:'Traben-Trarbach',en:'Traben-Trarbach',ru:'Трабен-Трарбах',sv:"Traben-Trarbach"},
     lat:49.9487,lng:7.1198,img:'',
-    desc:{de:'Jugendstil-Perle an der Mosel. Um 1900 zweitgrößter Weinhandelsplatz der Welt. Prächtige Jugendstil-Villen und historische Weinkeller. „Mosel Wein Nachts Markt" — Deutschlands einziger unterirdischer Weihnachtsmarkt.',en:'Art Nouveau gem on the Moselle. Around 1900, the world\'s second-largest wine trading center. Magnificent Art Nouveau villas and historic wine cellars. "Mosel Wein Nachts Markt" — Germany\'s only underground Christmas market.',ru:'Жемчужина югендштиля на Мозеле. Около 1900 года — второй в мире центр виноторговли. Великолепные виллы модерна и исторические погреба. «Mosel Wein Nachts Markt» — единственный подземный рождественский рынок Германии.'},
-    tips:{de:'Weihnachtsmarkt: 20.11.–02.01., Fr–So.',en:'Christmas market: Nov 20–Jan 2, Fri–Sun.',ru:'Рождественский рынок: 20.11–02.01, Пт–Вс.'},
-    legend:{de:'Unter den Straßen von Traben-Trarbach verbirgt sich ein labyrinthartiges Netz von Weinkellern. In der Blütezeit der Weinstadt lagerten hier Millionen Liter Wein. Nach dem Niedergang des Weinhandels verfielen die Keller — bis sie in den 2000er Jahren zum einzigen unterirdischen Weihnachtsmarkt Deutschlands umfunktioniert wurden.',en:'Beneath the streets of Traben-Trarbach lies a labyrinthine network of wine cellars. During the town\'s heyday, millions of liters of wine were stored here. After the wine trade declined, the cellars fell into disuse — until in the 2000s they were repurposed as Germany\'s only underground Christmas market.',ru:'Под улицами Трабен-Трарбаха скрывается лабиринт винных погребов. В расцвет города здесь хранились миллионы литров вина. После упадка виноторговли погреба пришли в запустение — пока в 2000-х их не превратили в единственный подземный рождественский рынок Германии.'},
-    legendTitle:{de:'Das Labyrinth unter der Stadt',en:'The Labyrinth Beneath the Town',ru:'Лабиринт под городом'},
-    driveNext:{de:'→ 15 Min. / 14 km nach Zell',en:'→ 15 min / 14 km to Zell',ru:'→ 15 мин / 14 км до Целля'}},
+    desc:{de:'Jugendstil-Perle an der Mosel. Um 1900 zweitgrößter Weinhandelsplatz der Welt. Prächtige Jugendstil-Villen und historische Weinkeller. „Mosel Wein Nachts Markt" — Deutschlands einziger unterirdischer Weihnachtsmarkt.',en:'Art Nouveau gem on the Moselle. Around 1900, the world\'s second-largest wine trading center. Magnificent Art Nouveau villas and historic wine cellars. "Mosel Wein Nachts Markt" — Germany\'s only underground Christmas market.',ru:'Жемчужина югендштиля на Мозеле. Около 1900 года — второй в мире центр виноторговли. Великолепные виллы модерна и исторические погреба. «Mosel Wein Nachts Markt» — единственный подземный рождественский рынок Германии.',sv:"En jugendstad med praktfulla villor och historiska vinkällare. Vid sekelskiftet 1900 var staden ett viktigt centrum för vinhandeln."},
+    tips:{de:'Weihnachtsmarkt: 20.11.–02.01., Fr–So.',en:'Christmas market: Nov 20–Jan 2, Fri–Sun.',ru:'Рождественский рынок: 20.11–02.01, Пт–Вс.',sv:"Den underjordiska julmarknaden hålls i gamla vinkällare. Kontrollera aktuella datum."},
+    legend:{de:'Unter den Straßen von Traben-Trarbach verbirgt sich ein labyrinthartiges Netz von Weinkellern. In der Blütezeit der Weinstadt lagerten hier Millionen Liter Wein. Nach dem Niedergang des Weinhandels verfielen die Keller — bis sie in den 2000er Jahren zum einzigen unterirdischen Weihnachtsmarkt Deutschlands umfunktioniert wurden.',en:'Beneath the streets of Traben-Trarbach lies a labyrinthine network of wine cellars. During the town\'s heyday, millions of liters of wine were stored here. After the wine trade declined, the cellars fell into disuse — until in the 2000s they were repurposed as Germany\'s only underground Christmas market.',ru:'Под улицами Трабен-Трарбаха скрывается лабиринт винных погребов. В расцвет города здесь хранились миллионы литров вина. После упадка виноторговли погреба пришли в запустение — пока в 2000-х их не превратили в единственный подземный рождественский рынок Германии.',sv:"Nätet av vinkällare under gatorna rymde miljontals liter vin när handeln stod på sin höjd. I dag används vissa källare åter för evenemang."},
+    legendTitle:{de:'Das Labyrinth unter der Stadt',en:'The Labyrinth Beneath the Town',ru:'Лабиринт под городом',sv:"Labyrinten under staden"},
+    driveNext:{de:'→ 15 Min. / 14 km nach Zell',en:'→ 15 min / 14 km to Zell',ru:'→ 15 мин / 14 км до Целля'},sv:"→ 15 min / 14 km till Zell"},
   {id:'zell',num:'11',section:'day2',
-    name:{de:'Zell (Mosel)',en:'Zell (Moselle)',ru:'Целль (Мозель)'},
+    name:{de:'Zell (Mosel)',en:'Zell (Moselle)',ru:'Целль (Мозель)',sv:"Zell vid Mosel"},
     lat:50.0284,lng:7.1850,img:'',
-    desc:{de:'Weinstadt an der Mosel, berühmt für die Weinlage „Zeller Schwarze Katz". Runder Turm und Reste der mittelalterlichen Stadtmauer. Zeller Adventsmarkt am 1. Advent mit Märchenumzug.',en:'Wine town famous for the "Zeller Schwarze Katz" vineyard. Round tower and medieval town wall remains. Advent market on 1st Advent with fairy tale parade.',ru:'Винный городок, знаменитый виноградником «Чёрная кошка из Целля». Круглая башня и средневековые стены. Адвентский рынок в 1-й Адвент со сказочным шествием.'},
-    tips:{de:'Adventsmarkt 2026: 28. November.',en:'Advent market 2026: November 28.',ru:'Адвентский рынок 2026: 28 ноября.'},
-    legend:{de:'Drei Weinhändler aus Aachen konnten sich nicht einigen, welches Fass den besten Wein enthielt. Da sprang eine schwarze Katze auf eines der Fässer, fauchte und weigerte sich herunterzusteigen. Die Händler erkannten darin ein Zeichen und kauften den Wein dieses Fasses — der tatsächlich der beste war. Seitdem heißt die berühmteste Weinlage des Ortes „Schwarze Katz".',en:'Three wine merchants from Aachen couldn\'t agree which barrel held the best wine. Then a black cat jumped onto one of the barrels, hissed and refused to climb down. The merchants took it as a sign and bought that barrel\'s wine — which indeed was the finest. Since then the town\'s most famous vineyard has been called "Schwarze Katz" (Black Cat).',ru:'Три виноторговца из Аахена не могли решить, в какой бочке лучшее вино. Тогда на одну из бочек запрыгнула чёрная кошка, зашипела и отказалась спускаться. Торговцы сочли это знаком и купили вино из этой бочки — оно и правда оказалось лучшим. С тех пор знаменитейший виноградник городка зовётся «Чёрная кошка».'},
-    legendTitle:{de:'Die Schwarze Katz von Zell',en:'The Black Cat of Zell',ru:'Чёрная кошка из Целля'}}
+    desc:{de:'Weinstadt an der Mosel, berühmt für die Weinlage „Zeller Schwarze Katz". Runder Turm und Reste der mittelalterlichen Stadtmauer. Zeller Adventsmarkt am 1. Advent mit Märchenumzug.',en:'Wine town famous for the "Zeller Schwarze Katz" vineyard. Round tower and medieval town wall remains. Advent market on 1st Advent with fairy tale parade.',ru:'Винный городок, знаменитый виноградником «Чёрная кошка из Целля». Круглая башня и средневековые стены. Адвентский рынок в 1-й Адвент со сказочным шествием.',sv:"En vinstad känd för vinläget Zeller Schwarze Katz. Här finns Rundturm och rester av den medeltida stadsmuren."},
+    tips:{de:'Adventsmarkt 2026: 28. November.',en:'Advent market 2026: November 28.',ru:'Адвентский рынок 2026: 28 ноября.',sv:"Adventsmarknaden 2026 hålls den 28 november."},
+    legend:{de:'Drei Weinhändler aus Aachen konnten sich nicht einigen, welches Fass den besten Wein enthielt. Da sprang eine schwarze Katze auf eines der Fässer, fauchte und weigerte sich herunterzusteigen. Die Händler erkannten darin ein Zeichen und kauften den Wein dieses Fasses — der tatsächlich der beste war. Seitdem heißt die berühmteste Weinlage des Ortes „Schwarze Katz".',en:'Three wine merchants from Aachen couldn\'t agree which barrel held the best wine. Then a black cat jumped onto one of the barrels, hissed and refused to climb down. The merchants took it as a sign and bought that barrel\'s wine — which indeed was the finest. Since then the town\'s most famous vineyard has been called "Schwarze Katz" (Black Cat).',ru:'Три виноторговца из Аахена не могли решить, в какой бочке лучшее вино. Тогда на одну из бочек запрыгнула чёрная кошка, зашипела и отказалась спускаться. Торговцы сочли это знаком и купили вино из этой бочки — оно и правда оказалось лучшим. С тех пор знаменитейший виноградник городка зовётся «Чёрная кошка».',sv:"Tre vinhandlare från Aachen kunde inte välja fat. När en svart katt hoppade upp på ett av dem tog handlarna det som ett tecken."},
+    legendTitle:{de:'Die Schwarze Katz von Zell',en:'The Black Cat of Zell',ru:'Чёрная кошка из Целля',sv:"Den svarta katten i Zell"}}
 ];
 
 const SECTION_NAMES = {
-  day1:{de:'Untere Mosel',en:'Lower Moselle',ru:'Нижний Мозель'},
-  day2:{de:'Mittelmosel',en:'Middle Moselle',ru:'Средний Мозель'}
+  day1:{de:'Untere Mosel',en:'Lower Moselle',ru:'Нижний Мозель',sv:"Nedre Mosel"},
+  day2:{de:'Mittelmosel',en:'Middle Moselle',ru:'Средний Мозель',sv:"Mellersta Mosel"}
 };
 
 const UI = {
-  searchPh:{de:'Stadt oder Burg suchen …',en:'Search town or castle …',ru:'Найти город или замок …'},
-  pillStations:{de:'Stationen',en:'Stations',ru:'Станции'},
-  pillMap:{de:'Karte',en:'Map',ru:'Карта'},
-  pillSagen:{de:'Sagen',en:'Legends',ru:'Сказания'},
-  pillRoute:{de:'Route',en:'Route',ru:'Маршрут'},
-  pillInfo:{de:'Info',en:'Info',ru:'Инфо'},
-  navigate:{de:'Navigation starten',en:'Start navigation',ru:'Начать навигацию'},
-  walks:{de:'Wanderungen bei Winningen',en:'Walks near Winningen',ru:'Прогулки у Виннингена'},
+  walksDescription:{de:'Hexenpfad, Weinberge, Weingüter',en:'Hexenpfad, vineyards and wineries',ru:'Тропа ведьм, виноградники и винодельни',sv:'Hexenpfad, vingårdar och vinproducenter'},
+  rhine:{de:'Rhein-Navigator',en:'Rhine navigator',ru:'Навигатор по Рейну',sv:'Rhen-navigatorn'},
+  rhineDescription:{de:'Koblenz — Bingen, 16 Stationen',en:'Koblenz to Bingen, 16 stops',ru:'Кобленц — Бинген, 16 остановок',sv:'Koblenz till Bingen, 16 stopp'},
+  searchPh:{de:'Stadt oder Burg suchen …',en:'Search town or castle …',ru:'Найти город или замок …',sv:"Sök efter en stad eller ett slott …"},
+  pillStations:{de:'Stationen',en:'Stations',ru:'Станции',sv:"Platser"},
+  pillMap:{de:'Karte',en:'Map',ru:'Карта',sv:"Karta"},
+  pillSagen:{de:'Sagen',en:'Legends',ru:'Сказания',sv:"Sägner"},
+  pillRoute:{de:'Route',en:'Route',ru:'Маршрут',sv:"Rutt"},
+  pillInfo:{de:'Info',en:'Info',ru:'Инфо',sv:"Info"},
+  navigate:{de:'Navigation starten',en:'Start navigation',ru:'Начать навигацию',sv:"Starta navigering"},
+  walks:{de:'Wanderungen bei Winningen',en:'Walks near Winningen',ru:'Прогулки у Виннингена',sv:"Vandringar vid Winningen"},
   tips:{de:'Hinweis',en:'Tip',ru:'Совет'},
-  sageLbl:{de:'Sage',en:'Legend',ru:'Сказание'},
-  back:{de:'← Zurück zur Liste',en:'← Back to list',ru:'← Назад к списку'},
-  infoTitle:{de:'Über den Mosel Navigator',en:'About the Mosel Navigator',ru:'О навигаторе по Мозелю'},
-  infoT1:{de:'Dieser Navigator begleitet Sie entlang der Mosel — von Koblenz über Cochem bis Traben-Trarbach. Jede Station bietet Informationen zu Sehenswürdigkeiten, Weingütern und Wanderwegen.',en:'This navigator accompanies you along the Moselle — from Koblenz via Cochem to Traben-Trarbach. Each station provides information about sights, wineries and hiking trails.',ru:'Этот навигатор сопровождает вас вдоль Мозеля — от Кобленца через Кохем до Трабен-Трарбаха. Каждая станция — достопримечательности, виноделы и пешие маршруты.'},
-  infoT2:{de:'GPS zeigt Ihren Standort und die Entfernung zur nächsten Station. Mit „Meinen Ort merken" speichern Sie Ihren aktuellen Standort.',en:'GPS shows your location and distance to the nearest station. Use "Save my location" to store your current position.',ru:'GPS показывает ваше местоположение и расстояние до ближайшей станции. Кнопка «Запомнить место» сохраняет вашу позицию.'},
+  sageLbl:{de:'Sage',en:'Legend',ru:'Сказание',sv:"Sägen"},
+  back:{de:'← Zurück zur Liste',en:'← Back to list',ru:'← Назад к списку',sv:"← Tillbaka till listan"},
+  infoTitle:{de:'Über den Mosel Navigator',en:'About the Mosel Navigator',ru:'О навигаторе по Мозелю',sv:"Om Mosel-navigatorn"},
+  infoT1:{de:'Dieser Navigator begleitet Sie entlang der Mosel — von Koblenz über Cochem bis Traben-Trarbach. Jede Station bietet Informationen zu Sehenswürdigkeiten, Weingütern und Wanderwegen.',en:'This navigator accompanies you along the Moselle — from Koblenz via Cochem to Traben-Trarbach. Each station provides information about sights, wineries and hiking trails.',ru:'Этот навигатор сопровождает вас вдоль Мозеля — от Кобленца через Кохем до Трабен-Трарбаха. Каждая станция — достопримечательности, виноделы и пешие маршруты.',sv:"Navigatorn följer Mosel från Koblenz via Cochem till Traben-Trarbach. Vid varje stopp finns information om sevärdheter, vingårdar och vandringsleder."},
+  infoT2:{de:'GPS zeigt Ihren Standort und die Entfernung zur nächsten Station. Mit „Meinen Ort merken" speichern Sie Ihren aktuellen Standort.',en:'GPS shows your location and distance to the nearest station. Use "Save my location" to store your current position.',ru:'GPS показывает ваше местоположение и расстояние до ближайшей станции. Кнопка «Запомнить место» сохраняет вашу позицию.',sv:"Aktivera GPS för att se din position och avstånden till platser på kartan. Tryck på ”Spara position” för att spara platsen där du befinner dig."},
   gpsToggle:{de:'GPS',en:'GPS',ru:'GPS'},
   gpsOn:{de:'GPS EIN',en:'GPS ON',ru:'GPS ВКЛ'},
   gpsLocating:{de:'Suche…',en:'Locating…',ru:'Поиск…'},
@@ -440,14 +446,14 @@ const UI = {
   gpsSaved:{de:'📌 Ort gespeichert!',en:'📌 Location saved!',ru:'📌 Место сохранено!'},
   gpsDistanceTo:{de:n=>'bis '+n,en:n=>'to '+n,ru:n=>'до '+n},
   gpsArrived:{de:'Angekommen!',en:'Arrived!',ru:'Вы на месте!'},
-  splashTitle:{de:'Ihr Mosel-<br>Navigator.',en:'Your Moselle<br>Navigator.',ru:'Ваш навигатор<br>по Мозелю.'},
-  splashTagline:{de:'Von Koblenz bis Traben-Trarbach —<br>Burgen, Weingüter &amp; Flusslandschaft.',en:'From Koblenz to Traben-Trarbach —<br>castles, wineries &amp; river scenery.',ru:'От Кобленца до Трабен-Трарбаха —<br>замки, виноделы и речной ландшафт.'},
-  splashFind:{de:'Entdecken Sie die Mosel.',en:'Discover the Moselle.',ru:'Откройте для себя Мозель.'},
-  splashBtn:{de:'Starten',en:'Start',ru:'Начать'},
-  headerTitle:{de:'Mosel Navigator',en:'Moselle Navigator',ru:'Мозель-навигатор'},
-  sagenTitle:{de:'Sagen & Legenden der Mosel',en:'Legends of the Moselle',ru:'Сказания и легенды Мозеля'},
-  routeTitle:{de:'Route entlang der Mosel',en:'Route Along the Moselle',ru:'Маршрут вдоль Мозеля'},
-  routeIntro:{de:'Von Koblenz flussaufwärts bis Zell — 11 Stationen, ca. 130 km, reine Fahrzeit ca. 2 Stunden.',en:'From Koblenz upstream to Zell — 11 stations, approx. 130 km, driving time approx. 2 hours.',ru:'От Кобленца вверх по реке до Целля — 11 станций, ок. 130 км, время в пути ок. 2 часов.'}
+  splashTitle:{de:'Ihr Mosel-<br>Navigator.',en:'Your Moselle<br>Navigator.',ru:'Ваш навигатор<br>по Мозелю.',sv:"Din Mosel-<br>navigator."},
+  splashTagline:{de:'Von Koblenz bis Traben-Trarbach —<br>Burgen, Weingüter &amp; Flusslandschaft.',en:'From Koblenz to Traben-Trarbach —<br>castles, wineries &amp; river scenery.',ru:'От Кобленца до Трабен-Трарбаха —<br>замки, виноделы и речной ландшафт.',sv:"Från Koblenz till Traben-Trarbach –<br>borgar, vingårdar och flodlandskap."},
+  splashFind:{de:'Entdecken Sie die Mosel.',en:'Discover the Moselle.',ru:'Откройте для себя Мозель.',sv:"Upptäck Mosel."},
+  splashBtn:{de:'Starten',en:'Start',ru:'Начать',sv:"Starta"},
+  headerTitle:{de:'Mosel Navigator',en:'Moselle Navigator',ru:'Мозель-навигатор',sv:"Mosel-navigatorn"},
+  sagenTitle:{de:'Sagen & Legenden der Mosel',en:'Legends of the Moselle',ru:'Сказания и легенды Мозеля',sv:"Sägner och legender kring Mosel"},
+  routeTitle:{de:'Route entlang der Mosel',en:'Route Along the Moselle',ru:'Маршрут вдоль Мозеля',sv:"Rutten längs Mosel"},
+  routeIntro:{de:'Von Koblenz flussaufwärts bis Zell — 11 Stationen, ca. 130 km, reine Fahrzeit ca. 2 Stunden.',en:'From Koblenz upstream to Zell — 11 stations, approx. 130 km, driving time approx. 2 hours.',ru:'От Кобленца вверх по реке до Целля — 11 станций, ок. 130 км, время в пути ок. 2 часов.',sv:"Från Koblenz uppströms till Zell – elva stopp, cirka 130 km och ungefär två timmars körtid."}
 };
 
 // ═══════════════════════════════════════
@@ -509,15 +515,21 @@ splashEl.addEventListener('click',e=>{
 // ═══════════════════════════════════════
 // LANGUAGE
 // ═══════════════════════════════════════
-function t(obj){if(!obj)return '';return obj[lang]||obj.de||''}
+function t(obj){if(!obj)return '';return obj[lang]||(lang==='sv'&&obj.en)||obj.de||''}
 function setLang(l){
   lang=l;
+  document.documentElement.lang=l;
+  try { localStorage.setItem('moselLang',l); } catch {}
   document.getElementById('langSel').value=l;
   document.getElementById('headerTitle').textContent=UI.headerTitle[l];
   document.getElementById('searchInput').placeholder=UI.searchPh[l];
   document.getElementById('infoTitle').textContent=UI.infoTitle[l];
   document.getElementById('infoText1').textContent=UI.infoT1[l];
   document.getElementById('infoText2').textContent=UI.infoT2[l];
+  document.getElementById('info-walks').textContent=UI.walks[l];
+  document.getElementById('info-walks-description').textContent=UI.walksDescription[l];
+  document.getElementById('info-rhine').textContent=UI.rhine[l];
+  document.getElementById('info-rhine-description').textContent=UI.rhineDescription[l];
   document.getElementById('sagenTitle').textContent=UI.sagenTitle[l];
   document.getElementById('routeTitle').textContent=UI.routeTitle[l];
   document.getElementById('routeIntro').textContent=UI.routeIntro[l];
@@ -531,6 +543,7 @@ function setLang(l){
   document.getElementById('about-bio').textContent = {
     de: 'Zertifizierter Gästeführer (BVGD) mit Sitz in Koblenz. Ich spreche Deutsch, Englisch und Russisch und arbeite mit Reiseveranstaltern und privaten Gruppen.',
     en: 'I am a certified tour guide (BVGD) based in Koblenz. I speak German, English and Russian and work with tour operators and private groups.',
+    sv: 'Jag är certifierad turistguide (BVGD) och bor i Koblenz. Jag talar tyska, engelska och ryska och arbetar med researrangörer och privata grupper.',
     ru: 'Я сертифицированный гид (BVGD), живу в Кобленце. Говорю по-немецки, по-английски и по-русски, работаю с туроператорами и частными группами.',
   }[l];
   refreshMapShortcut?.();
@@ -616,7 +629,7 @@ function showDetail(id){
     ?`<div class="detail-hero-wrap"><img class="detail-hero" src="${st.img}" alt="${t(st.name)}"${st.imgPos?' style="object-position:'+st.imgPos+'"':''} onerror="this.outerHTML='<div class=\\'detail-hero-empty\\'>🏰</div>'"></div>`
     :`<div class="detail-hero-wrap"><div class="detail-hero-empty">🏰</div></div>`;
   let extras='';
-  if(st.id==='winningen') extras=`<a class="info-link" href="walks.html" style="margin-top:10px">🥾 ${UI.walks[lang]}<span>Hexenpfad, Weinberge</span></a>`;
+  if(st.id==='winningen') extras=`<a class="info-link" href="walks.html" style="margin-top:10px">🥾 ${UI.walks[lang]}<span>${UI.walksDescription[lang]}</span></a>`;
 
   const legendHtml=st.legend?`<div class="detail-legend"><h4>📜 ${t(st.legendTitle)}</h4><p>${t(st.legend)}</p></div>`:'';
 
@@ -817,7 +830,7 @@ function initMap(){
   updateMarkers();
   regionalNavigation = mountStandardNavigation(map, {
     items: () => STATIONS.map(st => ({ name: t(st.name), ll: [st.lat, st.lng], details: () => showDetail(st.id) })),
-    pharmacies: MOSEL_APOTHEKEN, toilets: MOSEL_TOILETTEN,
+    pharmacies: RegionalServices.pharmacies, toilets: RegionalServices.toilets,
     view: () => map.fitBounds(STATIONS.map(st => [st.lat, st.lng]), { padding: [28, 28] }),
     language: () => lang, storageKey: 'moselSaved',
     onPosition: pos => {
@@ -842,26 +855,6 @@ function updateMarkers(){
     markers.push(m);
   });
 }
-// Apotheken + Toiletten along the Mosel
-const MOSEL_APOTHEKEN=[
-  {name:'Kastor-Apotheke',lat:50.3090,lng:7.4600,city:'Kobern-Gondorf'},
-  {name:'Linden-Apotheke',lat:50.2945,lng:7.4630,city:'Kobern-Gondorf'},
-  {name:'Löwen-Apotheke',lat:50.2049,lng:7.3368,city:'Treis-Karden'},
-  {name:'Cochemer Apotheke',lat:50.1469,lng:7.1665,city:'Cochem'},
-  {name:'Burg-Apotheke',lat:50.1097,lng:7.2369,city:'Cochem'},
-  {name:'Mosel-Apotheke Zell',lat:50.0284,lng:7.1850,city:'Zell'},
-  {name:'Bernkastel-Apotheke',lat:49.9150,lng:7.0750,city:'Bernkastel-Kues'},
-];
-const MOSEL_TOILETTEN=[
-  {name:'Nette Toilette · Rathaus',lat:50.3138,lng:7.5218,city:'Winningen'},
-  {name:'Nette Toilette · Weinhof',lat:50.3130,lng:7.5232,city:'Winningen'},
-  {name:'WC Fähranleger Kobern',lat:50.2950,lng:7.4620,city:'Kobern-Gondorf'},
-  {name:'WC Marktplatz Cochem',lat:50.1463,lng:7.1678,city:'Cochem'},
-  {name:'WC Reichsburg Cochem',lat:50.1440,lng:7.1670,city:'Cochem'},
-  {name:'WC Endertplatz Cochem',lat:50.1475,lng:7.1695,city:'Cochem'},
-  {name:'WC Marktplatz Zell',lat:50.0280,lng:7.1840,city:'Zell'},
-  {name:'WC Bernkastel Altstadt',lat:49.9155,lng:7.0740,city:'Bernkastel-Kues'},
-];
 // SEARCH
 // ═══════════════════════════════════════
 (function(){
@@ -891,6 +884,7 @@ const MOSEL_TOILETTEN=[
     const hints={
       de:['Stadt oder Burg suchen…','Wo ist Cochem?','Apotheke · WC finden','Route zur Reichsburg?'],
       en:['Search town or castle…','Where is Cochem?','Find pharmacy · WC','Route to Reichsburg?'],
+      sv:['Sök efter en stad eller ett slott…','Var ligger Cochem?','Hitta apotek eller toalett','Vägen till Reichsburg?'],
       ru:['Найти город или замок…','Где Кохем?','Аптека · WC','Маршрут к Райхсбург?']
     };
     let hIdx=0;
