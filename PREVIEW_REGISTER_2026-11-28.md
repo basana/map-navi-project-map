@@ -1,6 +1,6 @@
 # MAP NAVI — Preview Register
 
-**Updated:** 2026-11-30  
+**Updated:** 2026-12-08  
 **Purpose:** Permanent handoff record. This file is the canonical place to recover Preview addresses, source branches, and the distinction between published standard builds and suspended design experiments.
 
 ## A. Published standard MAP NAVI Preview — 28 Nov
@@ -74,3 +74,15 @@ A source branch is not a published Preview. A URL is not proof of which source i
 - Never conflate the published standard MAP NAVI website-style interface with the suspended Apple-style Full Bottom Panel experiment.
 - Never treat `basana/turret-tales-experimental-preview` as the current Apple-style Preview: its URL was switched back to the ordinary interface on 26 Nov.
 - Never use `full-panel-preview/` as the Apple-style test URL without a fresh source-to-deployment verification.
+
+## F. Digital Wine Tourism Navigator — Rhine & Mosel
+
+- **Verified at:** 2026-12-08T11:45:25+01:00 (Europe/Berlin).
+- **Status:** Local QA passed. Public Pages deployment pending.
+- **Preview:** https://basana.github.io/map-navi-project-map/wine-tourism-preview/
+- **Repository and branch:** `basana/map-navi-project-map` · `feature/wine-tourism-presentation`
+- **Presentation source commit:** https://github.com/basana/map-navi-project-map/commit/cf97d1f0292935cef4380132ec67dcefb5c814b8
+- **Original artwork source:** `basana/turret-tales-christmas` @ `a1ffe60c6b515a744df64415fc3389c73cc206f3`.
+- **Deployment:** Project Map GitHub Pages workflow on main.
+- **Testing:** Chrome on Mac at 1440 px, iPhone 13 emulation at 390 px and compact 320 px. Both photo galleries passed button and keyboard checks, and touch swipes passed at the emulated iPhone size. All image elements and both font files loaded. Four navigator links returned HTTP 200. Physical iPhone and Safari checks remain open.
+- **Next:** Verify the public URL and record the Pages deployment SHA.
