@@ -90,17 +90,34 @@
   inset-inline-end: max(14px, env(safe-area-inset-right));
   bottom: calc(12px + env(safe-area-inset-bottom));
   z-index: 3100;
-  min-height: 46px;
-  padding: .5rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 54px;
+  padding: .45rem 1.15rem .45rem .55rem;
   border: 2px solid #C9A05C;
-  border-radius: 999px;
+  border-radius: 14px 28px 28px 14px;
   background: #7A1026;
   color: #fff;
   box-shadow: 0 3px 14px #0006;
-  font: 700 16px system-ui, sans-serif;
+  font: 700 18px system-ui, sans-serif;
   cursor: pointer;
 }
 .regional-map-shortcut:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .regional-about { margin-block: 1rem; }
 .regional-about h2 { margin-block: .5rem 1rem; }
 .regional-about-photo { width: 96px; border-radius: 12px; }
+
+.regional-map-shortcut[hidden] { display: none; }
+.regional-map-icon {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 9px;
+  background: #F6EEDD;
+  color: #7A1026;
+  font-size: 24px;
+}
+#pillMenu, #ptabs { flex-wrap: wrap; }
+.standard-service-direction { filter: drop-shadow(0 0 1px white); }
