@@ -12,6 +12,16 @@
     zh: ['搜索地点', '搜索', '跟随', '自由浏览', '药店', '洗手间', '重置地图', '地点', '详情', '保存位置', '删除位置', '无法获取位置', '未找到地点', '定位中…'],
     he: ['חיפוש מקום', 'חיפוש', 'מעקב', 'תצוגה חופשית', 'בתי מרקחת', 'שירותים', 'איפוס מפה', 'מקומות', 'פרטים', 'שמירת מיקום', 'מחיקת מיקום', 'המיקום לא זמין', 'לא נמצא מקום', 'איתור מיקום…'],
   };
+  const gpsLabels = {
+    en: ['Enable GPS', 'Allow location access to see your position and distances.', 'GPS on', 'Location access is blocked. Allow it in your browser settings, then try again.'],
+    de: ['GPS aktivieren', 'Erlauben Sie den Standortzugriff, um Ihre Position und Entfernungen zu sehen.', 'GPS an', 'Der Standortzugriff ist gesperrt. Erlauben Sie ihn in den Browsereinstellungen und versuchen Sie es erneut.'],
+    ru: ['Включить GPS', 'Разрешите доступ к геопозиции, чтобы видеть своё местоположение и расстояния.', 'GPS включён', 'Доступ к геопозиции заблокирован. Разрешите его в настройках браузера и повторите попытку.'],
+    fr: ['Activer le GPS', 'Autorisez la localisation pour voir votre position et les distances.', 'GPS actif', 'Autorisez la localisation dans les réglages du navigateur, puis réessayez.'],
+    nl: ['GPS inschakelen', 'Sta locatie toe om je positie en afstanden te zien.', 'GPS aan', 'Sta locatie toe in de browserinstellingen en probeer het opnieuw.'],
+    sv: ['Aktivera GPS', 'Tillåt platsåtkomst för att se din position och avstånden.', 'GPS på', 'Tillåt platsåtkomst i webbläsarens inställningar och försök igen.'],
+    zh: ['开启 GPS', '允许定位以查看您的位置和距离。', 'GPS 已开启', '请在浏览器设置中允许定位，然后重试。'],
+    he: ['הפעלת GPS', 'אפשרו גישה למיקום כדי לראות את המיקום והמרחקים.', 'GPS מופעל', 'אפשרו גישה למיקום בהגדרות הדפדפן ונסו שוב.'],
+  };
   let activeStop;
   let nextId = 0;
   window.stopStandardNavigation = () => activeStop?.();
@@ -46,7 +56,10 @@
     const serviceGroup = document.createElement('div');
     serviceGroup.className = 'standard-services';
     toolbar.append(followGroup, serviceGroup);
-    box.before(search, toolbar);
+    const gpsHint = document.createElement('p');
+    gpsHint.id = 'standard-gps-hint-' + nextId;
+    gpsHint.className = 'standard-gps-hint';
+    box.before(search, gpsHint, toolbar);
     box.after(status, rail, actions);
 
     const makeButton = (parent, text, click) => {
@@ -66,7 +79,8 @@
     let userRequest = 0, service = null, serviceLayer = null, selected = null, target = null;
     let saved = null, savedMarker = null, cards = [];
     let message = '';
-    const buttonGps = makeButton(followGroup, 'GPS', () => watch === null ? start() : stop());
+    const buttonGps = makeButton(followGroup, '', () => watch === null ? start() : stop());
+    buttonGps.setAttribute('aria-describedby', gpsHint.id);
     const buttonFollow = makeButton(followGroup, '', () => {
       if (following) {
         leaveFollow();
@@ -102,7 +116,7 @@
     map.on('dragstart zoomstart', leaveFollow);
     map.on('unload', () => {
       stop();
-      [search, toolbar, status, rail, actions].forEach(el => el.remove());
+      [search, gpsHint, toolbar, status, rail, actions].forEach(el => el.remove());
     });
     // The STANDARD NAVI suppresses Follow changes during its own camera moves.
     // These regional camera updates are synchronous, so the guard ends with the move.
@@ -132,7 +146,11 @@
       input.setAttribute('aria-label', words[0]);
       search.setAttribute('aria-label', words[0]);
       submit.textContent = words[1];
+      const gpsWords = gpsLabels[config.language()] || gpsLabels.en;
+      buttonGps.textContent = watch === null ? gpsWords[0] : gpsWords[2];
       buttonGps.setAttribute('aria-pressed', String(watch !== null));
+      gpsHint.textContent = gpsWords[1];
+      gpsHint.hidden = watch !== null || message === 14;
       buttonFollow.hidden = watch === null;
       buttonFollow.textContent = following ? words[2] : words[3] + ' · ' + words[2];
       buttonFollow.setAttribute('aria-pressed', String(following));
@@ -148,7 +166,7 @@
       save.hidden = !user;
       remove.textContent = words[10];
       remove.hidden = !saved;
-      status.textContent = message ? words[message] : '';
+      status.textContent = message === 14 ? gpsWords[3] : (words[message] || '');
       status.hidden = !status.textContent;
       actions.hidden = details.hidden && save.hidden && remove.hidden;
     }
@@ -344,7 +362,7 @@
       }, error => {
         if (request !== userRequest) return;
         if (error.code === 1 || !user) stop();
-        message = 11;
+        message = error.code === 1 ? 14 : 11;
         syncControls();
       }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 });
       syncControls();
