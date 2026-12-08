@@ -98,3 +98,4 @@ A source branch is not a published Preview. A URL is not proof of which source i
 - **Deployment:** Existing Project Map GitHub Pages workflow on `main`.
 - **Tests:** Mac Chrome at 1440 px and iPhone 13 emulation at 390 px. Tested real map tiles, route layers, POI search, focus, Pharmacy/Toilets, Reset, simulated GPS updates, directions and Follow/Free View. Tested both Winningen winery maps. With a distant first fix, the walking route stays visible and the distance rail is below the map.
 - **Limits:** Physical iPhone and Safari checks remain open. Winningen route is still a schematic line. OSM tiles require a network connection.
+- **Winningen follow-up:** Prevented a late Leaflet zoom callback during tab switching by disabling animated zoom on maps that are recreated. Zoom controls remain available. [Fix commit](https://github.com/basana/map-navi-project-map/commit/c04d6632fed797590859ebd2c21962608d60f67d).
