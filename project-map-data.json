@@ -2,7 +2,7 @@
   "meta": {
     "title": "Map Navi — совместная карта проекта",
     "subtitle": "Рабочая карта решений и реализации ChatGPT + Anatoly",
-    "updated": "2026-12-02",
+    "updated": "2026-12-08",
     "scope": "Project Map — единый журнал решений, реализации и релизного контроля. Текущий план переноса и сроки первой экскурсии вынесены в IMPLEMENTATION_RELEASE_TRACKER_2026-11-15.md.",
     "branch": "Application main 212334d45 (index blob 59e4db3c, sw blob e2ea1a5f unchanged). Application candidate feature/map-navi-poi-pulse-states-2026-11-19 remains exact HEAD 80f542b3 (37 ahead / 1 behind main; 33 ahead integration f29ad217; 20 ahead PR #6 4c0d6d28); index blob 43cc9949, sw blob 5fdf2b83. Separate Preview interaction branch map-navi-interaction-build-2026-11-25 is exact HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059 (43 ahead / 1 behind Preview main 41d2f051), index blob 46d13413, module blob fb82b733; source contains full-screen map, dynamic Places/My Ship/Toilets/Pharmacy rail and POI cards, but Pages deployment, runtime/device tests and user approval are unverified. Its base href still points to production. No Netlify deployed commit confirmed. Full Panel Preview restoration: source 65facc6fa1f5150deb174d4fab816e3be4ae8059 copied to Project Map Pages /full-panel-preview/; external module path repaired; quarter/half snap states restored in both state helpers and drag snap points. Pages deployment succeeded; desktop browser test passed for the Full Panel Preview, with iPhone/iPad checks still pending.",
     "mainProtected": true,
@@ -761,6 +761,44 @@
           "url": "https://basana.github.io/map-navi-project-map/platform-adaptive-ui.html"
         }
       ]
+    },
+    {
+      "id": "mosel-cycling-tourism",
+      "group": "navigation",
+      "title": "MOSEL — Cycling Tourism",
+      "subtitle": "Международный веломаршрут и региональная навигация",
+      "status": "agreed",
+      "summary": "Отдельное перспективное направление 2027: велотуризм вдоль Мозеля от Deutsches Eck в Кобленце в сторону Люксембурга и Франции.",
+      "details": "Интеграция веломаршрутов и этапов, GPS, расстояний, мест отдыха, виноделен, гастрономии, проката и ремонта велосипедов, E-Bike и размещения. Проверить официальную трассу, длину, GPX и лицензии. Учитывать международных туристов, включая нидерландский рынок и пожилых велосипедистов. Не считать функции реализованными; не задерживать текущую презентацию Калле.",
+      "where": "MAP NAVI / Mosel — перспективное направление 2027",
+      "next": "Исследовать официальные данные маршрута и подготовить отдельный план реализации после стабилизации текущей версии.",
+      "links": [
+        {
+          "label": "VisitMosel",
+          "url": "https://www.visitmosel.de/en"
+        }
+      ]
+    },
+    {
+      "id": "mosel-cycling-partners",
+      "group": "partners",
+      "title": "MOSEL — Cycling & Dutch Holiday Partners",
+      "subtitle": "Велотуроператоры, Holiday Parks и региональные организации",
+      "status": "todo",
+      "summary": "Отдельный поиск потенциальных партнёров велосипедного и нидерландского туристического рынка.",
+      "details": "Кандидаты для проверки: VisitMosel, Landal Mont Royal (Kröv), Landal Sonnenberg (Leiwen), Ferienresort Cochem (Ediger-Eller), велотуроператоры, прокат и ремонт, E-Bike, перевозка багажа, гостиницы и кемпинги. WineTourism.com — возможное пересечение винного и велосипедного туризма. Проверить владельцев, контакты, интерес и коммерческие модели. Никаких договорённостей или отправленных предложений не подтверждено.",
+      "where": "MAP NAVI / партнёрская сеть",
+      "next": "Составить отдельный проверенный реестр контактов и предложения на английском/немецком/нидерландском; согласовать перед рассылкой.",
+      "links": [
+        {
+          "label": "VisitMosel",
+          "url": "https://www.visitmosel.de/en"
+        },
+        {
+          "label": "Landal — Mosel",
+          "url": "https://www.landal.nl/bestemmingen/duitsland/moezel"
+        }
+      ]
     }
   ],
   "edges": [
@@ -915,6 +953,18 @@
     [
       "apple-sheet-style",
       "platform-adaptive-ui"
+    ],
+    [
+      "core",
+      "mosel-cycling-tourism"
+    ],
+    [
+      "mosel-cycling-tourism",
+      "mosel-cycling-partners"
+    ],
+    [
+      "partner-model",
+      "mosel-cycling-partners"
     ]
   ],
   "views": [
@@ -1373,6 +1423,13 @@
       "title": "Platform Adaptive UI — архитектурная концепция",
       "summary": "Одна ссылка/QR, автоматическое определение iOS/iPadOS или Android, универсальный fallback и ручной выбор. Apple Maps Style и Google Maps / Material Style: отдельные CSS, символы, визуальные компоненты и параметры анимации. Единое ядро Leaflet, GPS, My Ship, POI, маршруты, фото, уведомления, Offline/PWA; не дублировать бизнес-логику. Сохранить независимость жестов шторки и каруселей, Peek/Nudge, верхние уведомления и доступность помощи. Apple/Google Maps API не нужны для оформления. Сначала стабилизировать независимую Apple Sheet, затем Material Style. Концепция, не реализация; тесты не проводились.",
       "nodeId": "platform-adaptive-ui"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "decision",
+      "title": "Выделено направление Mosel Cycling Tourism & Partnerships",
+      "summary": "По запросу пользователя добавлены отдельные узлы навигации и поиска партнёров. Реализация и рассылка не начаты.",
+      "nodeId": "mosel-cycling-tourism"
     }
   ],
   "decisions": [
