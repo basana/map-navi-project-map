@@ -300,21 +300,24 @@
 
 <nav class="ptabs" id="ptabs"></nav>
 
-<div class="editorial" id="t-editorial"></div>
-
 <div id="view-walks"></div>
 <div id="view-wine" hidden><div id="wine-map"></div><div id="wine-cards"></div></div>
 <div id="view-sights" hidden><div id="sights-cards"></div></div>
 <div id="view-food" hidden><div id="food-cards"></div></div>
 <div id="view-xmas" hidden><div id="xmas-card"></div></div>
 
-<div class="contact" id="t-contact"></div>
+<section class="regional-about" id="view-about" aria-labelledby="about-title" hidden>
+  <h2 id="about-title">About me</h2>
+  <div class="editorial" id="t-editorial"></div>
+  <div class="contact" id="t-contact"></div>
+</section>
 
 <div class="legal">© 2026 Anatoly Basin &amp; Team TAYR · Fotos, Texte &amp; Illustrationen</div>
 
 <script src="leaflet/leaflet.js"></script>
 <script src="standard-map-math.js"></script>
 <script src="standard-navigation.js"></script>
+<script src="regional-page-navigation.js"></script>
 <script>
 const TABS = {
   de: { walks: 'Wanderungen', wine: 'Weingüter & Weinproben', sights: 'Sehenswürdigkeiten & Geschichte', food: 'Restaurants', xmas: 'Weihnachtsmarkt' },
@@ -1010,28 +1013,25 @@ function xmasCard() {
     <div class="gallery">${XMAS.photos.map(src => `<img src="${src}" alt="${XMAS.title.en}" loading="lazy">`).join('')}</div></div>`;
 }
 
+let refreshMapShortcut;
 function render() {
   stopStandardNavigation();
   const t = T[lang];
-  const tt = TABS[lang] || TABS.en;
+  const [aboutTitle] = regionalPageLabels(lang);
+  const tt = { ...(TABS[lang] || TABS.en), about: aboutTitle };
+  document.getElementById('about-title').textContent = aboutTitle;
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === 'he') ? 'rtl' : 'ltr';
   document.getElementById('t-brand').textContent = t.brand;
   document.getElementById('t-title').textContent = t.title;
   document.getElementById('t-sub').textContent = t.sub;
-  // «Слово от гида» с фото — только на вкладке Walks (2-й экран после заставки),
-  // на остальных вкладках (Wine/Sights/Food/Xmas) не повторяется.
-  const editorialEl = document.getElementById('t-editorial');
-  editorialEl.hidden = view !== 'walks';
-  if (view === 'walks') {
-    editorialEl.innerHTML = `<img class="editorial-photo" src="guide-photo.webp" alt="Anatoly Basin">${t.letter}<span class="sig">— Anatoly Basin, Team TAYR</span>`;
-  }
+  document.getElementById('t-editorial').innerHTML = `<img class="editorial-photo" src="guide-photo.webp" alt="Anatoly Basin">${t.letter}<span class="sig">— Anatoly Basin, Team TAYR</span>`;
   document.getElementById('t-contact').innerHTML = t.contact;
   document.title = t.title + ' · Turret Tales';
 
   document.getElementById('ptabs').innerHTML = Object.keys(tt).map(k =>
     `<button data-v="${k}" class="${view === k ? 'active' : ''}">${tt[k]}</button>`).join('');
-  ['walks', 'wine', 'sights', 'food', 'xmas'].forEach(k => {
+  ['walks', 'wine', 'sights', 'food', 'xmas', 'about'].forEach(k => {
     document.getElementById('view-' + k).hidden = view !== k;
   });
 
@@ -1087,6 +1087,7 @@ function render() {
     document.getElementById('xmas-card').innerHTML = xmasCard();
   }
   document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('active', b.dataset.l === lang));
+  refreshMapShortcut?.();
 }
 document.getElementById('ptabs').addEventListener('click', e => {
   const b = e.target.closest('button[data-v]');
@@ -1117,6 +1118,20 @@ walksSplashEl.addEventListener('click', e => {
     markWalksSplashLang();
   }
   walksSplashEl.hidden = true;
+  refreshMapShortcut?.();
+});
+
+refreshMapShortcut = installRegionalMapShortcut({
+  language: () => lang,
+  splash: walksSplashEl,
+  visibleMap: () => document.querySelector('#view-' + view + ' .standard-map'),
+  openMap: () => {
+    if (view !== 'wine' && view !== 'walks') {
+      view = 'walks';
+      render();
+    }
+    return document.querySelector('#view-' + view + ' .standard-map');
+  },
 });
 
 // Карусель фото заставки: по очереди проявляем следующее фото поверх

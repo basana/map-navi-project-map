@@ -252,6 +252,7 @@ body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);pad
   <div class="pill-btn" data-tab="sagen" data-color="purple" onclick="showTab('sagen')">Sagen</div>
   <div class="pill-btn" data-tab="route" data-color="green" onclick="showTab('route')">Route</div>
   <div class="pill-btn" data-tab="info" data-color="olive" onclick="showTab('info')">Info</div>
+  <button type="button" class="pill-btn" data-tab="about" data-color="gold" onclick="showTab('about')">Über mich</button>
 </div>
 
 <div class="panel active" id="list">
@@ -301,9 +302,21 @@ body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);pad
   </div>
 </div>
 
+<div class="panel" id="about">
+  <section class="info-tab regional-about" aria-labelledby="about-title">
+    <h2 id="about-title">Über mich</h2>
+    <img class="regional-about-photo" src="guide-photo.webp" alt="Anatoly Basin" width="96" loading="lazy">
+    <p><strong>Anatoly Basin · Team TAYR</strong></p>
+    <p id="about-bio"></p>
+    <div><a href="mailto:allyearoundtour@gmail.com">allyearoundtour@gmail.com</a></div>
+    <div><a href="tel:+491772850207">+49 177 285 0207</a> · <a href="https://wa.me/491772850207">WhatsApp</a> · <a href="https://t.me/+491772850207">Telegram</a></div>
+  </section>
+</div>
+
 <script src="leaflet/leaflet.js"></script>
 <script src="standard-map-math.js"></script>
 <script src="standard-navigation.js"></script>
+<script src="regional-page-navigation.js"></script>
 <script>
 // ═══════════════════════════════════════
 // DATA — Cochem moves to Mittelmosel per user request
@@ -445,6 +458,7 @@ let myPos = null;
 let map = null;
 let markers = [];
 let regionalNavigation;
+let refreshMapShortcut;
 
 // ═══════════════════════════════════════
 // SPLASH
@@ -471,6 +485,7 @@ splashEl.addEventListener('click',e=>{
   }
   if(e.target.closest('.splash-enter') || !e.target.closest('.splash-lang')){
     splashEl.hidden = true;
+    refreshMapShortcut?.();
     renderList();
     renderSagen();
     renderRoute();renderRouteMap();
@@ -510,6 +525,15 @@ function setLang(l){
   const pills=document.querySelectorAll('.pill-btn');
   const pillLabels=['pillStations','pillMap','pillSagen','pillRoute','pillInfo'];
   pills.forEach((p,i)=>{if(UI[pillLabels[i]])p.textContent=UI[pillLabels[i]][l]});
+  const [aboutTitle] = regionalPageLabels(l);
+  document.querySelector('[data-tab="about"]').textContent = aboutTitle;
+  document.getElementById('about-title').textContent = aboutTitle;
+  document.getElementById('about-bio').textContent = {
+    de: 'Zertifizierter Gästeführer (BVGD) mit Sitz in Koblenz. Ich spreche Deutsch, Englisch und Russisch und arbeite mit Reiseveranstaltern und privaten Gruppen.',
+    en: 'I am a certified tour guide (BVGD) based in Koblenz. I speak German, English and Russian and work with tour operators and private groups.',
+    ru: 'Я сертифицированный гид (BVGD), живу в Кобленце. Говорю по-немецки, по-английски и по-русски, работаю с туроператорами и частными группами.',
+  }[l];
+  refreshMapShortcut?.();
   renderList();
   renderSagen();
   renderRoute();
@@ -530,6 +554,7 @@ function showTab(id, skipHistory){
   if(id==='mapPanel'&&map)map.invalidateSize();
   if(id!=='mapPanel')regionalNavigation?.stop();
   if(!skipHistory) history.pushState({tab:id},'','#'+id);
+  refreshMapShortcut?.();
 }
 
 // ═══════════════════════════════════════
@@ -908,6 +933,15 @@ window.addEventListener('popstate', function(e){
   if(h.startsWith('detail-')){ const id=h.replace('detail-',''); const st=STATIONS.find(s=>s.id===id); if(st) showDetail(id); }
   else if(h && document.getElementById(h)){ showTab(h, true); }
 })();
+refreshMapShortcut = installRegionalMapShortcut({
+  language: () => lang,
+  splash: splashEl,
+  visibleMap: () => document.querySelector('#mapPanel.active #map'),
+  openMap: () => {
+    if (!document.getElementById('mapPanel').classList.contains('active')) showTab('mapPanel');
+    return document.getElementById('map');
+  },
+});
 </script>
 </body>
 </html>

@@ -84,3 +84,23 @@
 @media (max-height: 500px) and (orientation: landscape) {
   .standard-map.leaflet-container { min-height: 240px !important; }
 }
+
+.regional-map-shortcut {
+  position: fixed;
+  inset-inline-end: max(14px, env(safe-area-inset-right));
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 3100;
+  min-height: 46px;
+  padding: .5rem 1rem;
+  border: 2px solid #C9A05C;
+  border-radius: 999px;
+  background: #7A1026;
+  color: #fff;
+  box-shadow: 0 3px 14px #0006;
+  font: 700 16px system-ui, sans-serif;
+  cursor: pointer;
+}
+.regional-map-shortcut:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.regional-about { margin-block: 1rem; }
+.regional-about h2 { margin-block: .5rem 1rem; }
+.regional-about-photo { width: 96px; border-radius: 12px; }
