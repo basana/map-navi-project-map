@@ -52,7 +52,7 @@
 .standard-poi-rail li { flex: 0 0 auto; max-width: 85%; scroll-snap-align: start; }
 .standard-poi-rail button { text-align: start; }
 .standard-poi-rail span { display: block; font-size: .82em; }
-.standard-status { margin-block: .35rem; font-size: .9rem; }
+.standard-status, .standard-gps-hint { margin-block: .35rem; font-size: .9rem; }
 .standard-actions[hidden], .standard-map-controls button[hidden], .standard-poi-rail span[hidden] { display: none; }
 .standard-map .poi-marker {
   display: grid;
