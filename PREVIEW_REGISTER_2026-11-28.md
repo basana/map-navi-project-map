@@ -86,3 +86,5 @@ A source branch is not a published Preview. A URL is not proof of which source i
 - **Deployment:** Project Map main @ bc80b4b98baf5a6d182869127ad5dc23d8e3d94c · https://github.com/basana/map-navi-project-map/actions/runs/48043058005
 - **Testing:** Chrome on Mac at 1440 px, iPhone 13 emulation at 390 px and compact 320 px. Both photo galleries passed button and keyboard checks, and touch swipes passed at the emulated iPhone size. All image elements and both font files loaded. Four navigator links returned HTTP 200. Physical iPhone and Safari checks remain open.
 - **Next:** Project lead review.
+
+- **Content update (2026-12-08T13:06:11+01:00):** Added “A distinctive approach to travel” and “Personal experiences beyond physical travel”. Live private video tours are presented as a planned paid service. Source branch: `feature/wine-tourism-author-statement`. Source commit: https://github.com/basana/map-navi-project-map/commit/65dbb68bcb05eb550045725b8e0409200ac4e64e.
