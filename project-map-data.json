@@ -2,7 +2,7 @@
   "meta": {
     "title": "Map Navi — совместная карта проекта",
     "subtitle": "Рабочая карта решений и реализации ChatGPT + Anatoly",
-    "updated": "2026-12-08",
+    "updated": "2026-12-09",
     "scope": "Project Map — единый журнал решений, реализации и релизного контроля. Текущий план переноса и сроки первой экскурсии вынесены в IMPLEMENTATION_RELEASE_TRACKER_2026-11-15.md.",
     "branch": "Application main 212334d45 (index blob 59e4db3c, sw blob e2ea1a5f unchanged). Application candidate feature/map-navi-poi-pulse-states-2026-11-19 remains exact HEAD 80f542b3 (37 ahead / 1 behind main; 33 ahead integration f29ad217; 20 ahead PR #6 4c0d6d28); index blob 43cc9949, sw blob 5fdf2b83. Separate Preview interaction branch map-navi-interaction-build-2026-11-25 is exact HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059 (43 ahead / 1 behind Preview main 41d2f051), index blob 46d13413, module blob fb82b733; source contains full-screen map, dynamic Places/My Ship/Toilets/Pharmacy rail and POI cards, but Pages deployment, runtime/device tests and user approval are unverified. Its base href still points to production. No Netlify deployed commit confirmed. Full Panel Preview restoration: source 65facc6fa1f5150deb174d4fab816e3be4ae8059 copied to Project Map Pages /full-panel-preview/; external module path repaired; quarter/half snap states restored in both state helpers and drag snap points. Pages deployment succeeded; desktop browser test passed for the Full Panel Preview, with iPhone/iPad checks still pending.",
     "mainProtected": true,
@@ -14,8 +14,7 @@
       "todo": "Запланировано"
     },
     "dashboard": "Панель показывает состояние карты и журнал изменений с точным местным временем (Europe/Berlin).",
-    "currentFocus": "X-MAP+Card: isolated Christmas branch and empty original-only postcard catalog; next branch-specific Preview and device tests. Main / Netlify remain protected.",
-    "updatedAt": "2026-12-08T23:27:45+01:00",
+    "currentFocus": "Apple Sheet Modular Architecture 2027: приоритет — изолированный рабочий Core и Connected Sheets, затем независимые модули. Standard NAVI / Production / Netlify не изменять. X-MAP+Card остаётся отдельным проектом.",
     "timeZone": "Europe/Berlin"
   },
   "groups": [
@@ -877,6 +876,66 @@
           "url": "https://github.com/basana/map-navi-project-map/commit/be69bbdf1614a4fb1e4c515011f07d958267d5cc"
         }
       ]
+    },
+    {
+      "id": "apple-modular-2027",
+      "group": "technical",
+      "title": "Apple Sheet — Modular Architecture 2027",
+      "subtitle": "Единое ядро и независимые модули",
+      "status": "agreed",
+      "summary": "Единое ядро и независимые модули",
+      "details": "Одна полноэкранная карта Leaflet; верхняя и нижняя шторки поверх карты, без второго главного экрана. Общие шаблоны, отдельные данные и медиабиблиотека. Модули Koblenz, Mosel, Castles, Walks, Wine, Food, Special Experiences, Ships, Shopping. Разработка и наполнение параллельно.",
+      "where": "Согласование 9 декабря 2026 — Apple Sheet Modular Architecture",
+      "next": "Сначала рабочий Core в изолированном Preview; затем подключение модулей без изменения ядра.",
+      "links": []
+    },
+    {
+      "id": "apple-connected-sheets",
+      "group": "navigation",
+      "title": "Apple Sheet Core — Connected Sheets",
+      "subtitle": "Жесты и взаимодействие",
+      "status": "agreed",
+      "summary": "Жесты и взаимодействие",
+      "details": "Верхняя шторка: тест 33/38/42% высоты, вертикальное раскрытие и горизонтальный свайп. Нижняя: навигационные карточки, независимая карусель. Выбор интересного пункта раскрывает соответствующий модуль сверху; закрытие сохраняет позицию нижней карусели. GPS, POI, Follow, Reset, туалеты и аптеки доступны; жесты не двигают карту случайно. Lazy loading и виртуализация больших коллекций.",
+      "where": "Согласование 9 декабря 2026 — Apple Sheet Modular Architecture",
+      "next": "Проверить реальные жесты, перекрытия, GPS и производительность на iPhone.",
+      "links": []
+    },
+    {
+      "id": "apple-highlight-engine",
+      "group": "commerce",
+      "title": "Highlight Engine",
+      "subtitle": "Верхняя шторка — витрина впечатлений",
+      "status": "agreed",
+      "summary": "Верхняя шторка — витрина впечатлений",
+      "details": "Автоматические контекстные предложения кафе, сувениров, услуг гида; видеоэкскурсии, дроны, Green Hell, специальные дегустации. Режим по запросу из нижней шторки приостанавливает рекламу. Навигационные сообщения приоритетны. Отбор по месту, контексту, времени, доступности и интересу. Обычная информация о винодельне остаётся снизу; специальные предложения выделяются сверху. Платные размещения обозначать прозрачно.",
+      "where": "Согласование 9 декабря 2026 — Apple Sheet Modular Architecture",
+      "next": "Реализовать типы карточек и кнопки запроса; не усложнять бронирование до договорённостей.",
+      "links": []
+    },
+    {
+      "id": "apple-partner-modules",
+      "group": "partners",
+      "title": "Partner Module System",
+      "subtitle": "Индивидуальные модули и Preview",
+      "status": "agreed",
+      "summary": "Индивидуальные модули и Preview",
+      "details": "Общий дизайн Apple Sheet; отдельный модуль для клиента, персональная демонстрационная ссылка, проверка и согласие партнёра, подключение в общий навигатор. Статусы Draft / Preview / Review / Approved / Live / Paused. Модели: обычная информация, платное размещение, referral, комиссия за организацию, собственные услуги. Weingut Kröber — гипотетический пример дегустации за комиссию, не договорённость. Если бронирование у партнёра — направлять к нему. Персональный QR и аналитика — перспективные возможности.",
+      "where": "Согласование 9 декабря 2026 — Apple Sheet Modular Architecture",
+      "next": "Подготовить шаблон партнёрского модуля; согласовать контент и коммерческие условия до публикации.",
+      "links": []
+    },
+    {
+      "id": "green-hell-2027",
+      "group": "partners",
+      "title": "Special Experiences — GREEN HELL 2027",
+      "subtitle": "Nürburgring · юбилей",
+      "status": "agreed",
+      "summary": "Nürburgring · юбилей",
+      "details": "Тизер 25–30 секунд, From Romantic Rhine to the Green Hell; отдельная карта Nordschleife в стиле навигатора с поворотами, зрительскими местами, парковками, туалетами, Storymarks, Ring-Taxi и прокатом. Первоначально Information on request. Права на фото/видео и сотрудничество требуют согласования; немецкий проект письма подготовлен, не отправлен.",
+      "where": "Согласование 9 декабря 2026 — Apple Sheet Modular Architecture",
+      "next": "Создать независимый демонстрационный модуль после Core; согласовать материалы и партнёрство.",
+      "links": []
     }
   ],
   "edges": [
@@ -1047,6 +1106,34 @@
     [
       "mosel-cycling-tourism",
       "unified-regional-navigation"
+    ],
+    [
+      "apple-sheet-style",
+      "apple-modular-2027"
+    ],
+    [
+      "apple-modular-2027",
+      "apple-connected-sheets"
+    ],
+    [
+      "apple-connected-sheets",
+      "apple-highlight-engine"
+    ],
+    [
+      "apple-modular-2027",
+      "apple-partner-modules"
+    ],
+    [
+      "apple-partner-modules",
+      "green-hell-2027"
+    ],
+    [
+      "apple-highlight-engine",
+      "green-hell-2027"
+    ],
+    [
+      "apple-partner-modules",
+      "partner-model"
     ]
   ],
   "views": [
@@ -1548,6 +1635,13 @@
       "title": "STANDARD NAVI — региональные карты в отдельном Preview",
       "summary": "Три региональные страницы в изолированном Preview. Поиск и кнопки над картой, горизонтальные карточки POI под ней.",
       "nodeId": "unified-regional-navigation"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "decision",
+      "title": "Apple Sheet — Modular Architecture 2027",
+      "summary": "Согласованы единое ядро, связанные шторки, независимые партнёрские модули, Highlight Engine и Special Experiences. Реализация и тестирование предстоят.",
+      "nodeId": "apple-modular-2027"
     }
   ],
   "decisions": [
@@ -1668,6 +1762,13 @@
       "title": "X-MAP+Card: утверждён дизайн магазина",
       "summary": "8 оригиналов, наборы 3 и 4, поштучная продажа, рекламные композиции. Цены и Stripe ожидаются.",
       "nodeId": "x-map-card-christmas-2026"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "decision",
+      "title": "Apple Sheet — Modular Architecture 2027",
+      "summary": "Согласованы единое ядро, связанные шторки, независимые партнёрские модули, Highlight Engine и Special Experiences. Реализация и тестирование предстоят.",
+      "nodeId": "apple-modular-2027"
     }
   ],
   "releaseSchedule": [
