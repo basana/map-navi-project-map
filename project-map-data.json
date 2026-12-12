@@ -2,7 +2,7 @@
   "meta": {
     "title": "Map Navi — совместная карта проекта",
     "subtitle": "Рабочая карта решений и реализации ChatGPT + Anatoly",
-    "updated": "2026-12-09",
+    "updated": "2026-12-12",
     "scope": "Project Map — единый журнал решений, реализации и релизного контроля. Текущий план переноса и сроки первой экскурсии вынесены в IMPLEMENTATION_RELEASE_TRACKER_2026-11-15.md.",
     "branch": "Application main 212334d45 (index blob 59e4db3c, sw blob e2ea1a5f unchanged). Application candidate feature/map-navi-poi-pulse-states-2026-11-19 remains exact HEAD 80f542b3 (37 ahead / 1 behind main; 33 ahead integration f29ad217; 20 ahead PR #6 4c0d6d28); index blob 43cc9949, sw blob 5fdf2b83. Separate Preview interaction branch map-navi-interaction-build-2026-11-25 is exact HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059 (43 ahead / 1 behind Preview main 41d2f051), index blob 46d13413, module blob fb82b733; source contains full-screen map, dynamic Places/My Ship/Toilets/Pharmacy rail and POI cards, but Pages deployment, runtime/device tests and user approval are unverified. Its base href still points to production. No Netlify deployed commit confirmed. Full Panel Preview restoration: source 65facc6fa1f5150deb174d4fab816e3be4ae8059 copied to Project Map Pages /full-panel-preview/; external module path repaired; quarter/half snap states restored in both state helpers and drag snap points. Pages deployment succeeded; desktop browser test passed for the Full Panel Preview, with iPhone/iPad checks still pending.",
     "mainProtected": true,
@@ -940,6 +940,23 @@
       "where": "Согласование 9 декабря 2026 — Apple Sheet Modular Architecture",
       "next": "Создать независимый демонстрационный модуль после Core; согласовать материалы и партнёрство.",
       "links": []
+    },
+    {
+      "id": "paper-edition",
+      "group": "partners",
+      "title": "MAP NAVI — Paper Edition / City Flyers",
+      "subtitle": "Koblenz Christmas Markets — бумажная карта + цифровой гид",
+      "status": "agreed",
+      "summary": "Согласован самостоятельный печатный продукт для туристов, которым сложно пользоваться навигатором. Первый тираж 200, розничная цена 2 €.",
+      "details": "Первый выпуск: Koblenz Christmas Markets 2026 — Pocket Map & Digital Guide. DIN A6 148×105 мм горизонтальный, двусторонняя цветная печать 4/4, ориентир 170 г/м² матовая бумага, 200 экземпляров. Лицевая сторона: реальная карта из Navigator, семь пронумерованных рынков, улицы, Рейн/Мозель, достопримечательности, причалы, туалеты, аптеки, легенда, рабочий QR навигатора turrettales.de. Оборот: те же номера, оригинальные фотографии из Navigator и краткие английские описания: Willi-Hörter-Platz (Schängelbar — LOCAL GUIDE’S TIP: местные виноделы продают Glühwein из собственного вина), Jesuitenplatz, Am Plan, Münzplatz, Liebfrauenkirche, Josef-Görres-Platz, Zentralplatz. Список и особенности проверить перед печатью. Отдельный блок TAKE A PIECE OF KOBLENZ HOME с QR магазина авторских открыток; адрес магазина ещё не подтверждён, предпочтительна постоянная переадресация на собственном домене. Стиль: EB Garamond, пергамент #F6EEDD, бордо #7A1026, золото #C9A05C, тёмный текст #5A4327, оригинальные Cut Paper и фотографии; читаемость важнее декора. Девиз NEVER GET LOST IN KOBLENZ / Find the Christmas markets. Find your way back to your ship. Подпись Anatoly Basin, Certified Tour Guide · BVGD. Не печатать цену и по возможности сезонные даты/расписание; актуальные сведения через QR. Коммерческая модель согласована: 2 € обычная цена, 1 € для участников экскурсий, бесплатно для рекламных экземпляров и партнёров; цифровой доступ не объявлять платным или эксклюзивным без отдельного решения. Целевой бюджет печати 20–25 € за 200, срочная местная печать оценочно 40–90 € (не подтверждено); при 2 € и бюджете 25 € окупаемость печати 13 продаж. Сравнить местную экспресс-печать и онлайн, запросить цену и срок; ориентир 14 декабря не гарантирован. Эскизы обеих сторон и англоязычный промпт созданы в чате 12.12.2026, но география, QR, фото и горизонтальные пропорции требуют исправления. Подготовить PDF 300 dpi для растровых элементов, вылеты 3 мм по требованиям типографии, проверить пробный отпечаток A6. Будущая коллекция: Winningen Wine Edition, Boppard, Bacharach, Rüdesheim, Cochem. Самостоятельный печатный продукт и канал продвижения экскурсий, навигатора, открыток и партнёров; Production/Netlify не менять.",
+      "where": "Project Map; обсуждение 12.12.2026",
+      "next": "Извлечь географию и оригинальные фотографии, подтвердить QR магазина, сверстать обе стороны A6, проверить тексты и пробный отпечаток, получить предложения типографий.",
+      "links": [
+        {
+          "label": "Digital Navigator",
+          "url": "https://turrettales.de/"
+        }
+      ]
     }
   ],
   "edges": [
@@ -1138,6 +1155,22 @@
     [
       "apple-partner-modules",
       "partner-model"
+    ],
+    [
+      "partner-model",
+      "paper-edition"
+    ],
+    [
+      "qr-nfc",
+      "paper-edition"
+    ],
+    [
+      "postcard-catalog",
+      "paper-edition"
+    ],
+    [
+      "x-map-card-christmas-2026",
+      "paper-edition"
     ]
   ],
   "views": [
@@ -1646,6 +1679,14 @@
       "title": "Apple Sheet — Modular Architecture 2027",
       "summary": "Согласованы единое ядро, связанные шторки, независимые партнёрские модули, Highlight Engine и Special Experiences. Реализация и тестирование предстоят.",
       "nodeId": "apple-modular-2027"
+    },
+    {
+      "date": "2026-12-12",
+      "timeZone": "Europe/Berlin",
+      "title": "Согласована MAP NAVI — Paper Edition",
+      "summary": "Двусторонняя карта A6, 200 экземпляров, 2 € розница / 1 € экскурсанты / бесплатные рекламные экземпляры; два QR, авторские фото, Schängelbar как совет гида. Эскизы не готовы к печати. Целевой бюджет 20–25 €.",
+      "nodeId": "paper-edition",
+      "type": "decision"
     }
   ],
   "decisions": [
@@ -1773,6 +1814,13 @@
       "title": "Apple Sheet — Modular Architecture 2027",
       "summary": "Согласованы единое ядро, связанные шторки, независимые партнёрские модули, Highlight Engine и Special Experiences. Реализация и тестирование предстоят.",
       "nodeId": "apple-modular-2027"
+    },
+    {
+      "date": "2026-12-12",
+      "timeZone": "Europe/Berlin",
+      "title": "Согласована MAP NAVI — Paper Edition",
+      "summary": "Двусторонняя карта A6, 200 экземпляров, 2 € розница / 1 € экскурсанты / бесплатные рекламные экземпляры; два QR, авторские фото, Schängelbar как совет гида. Эскизы не готовы к печати. Целевой бюджет 20–25 €.",
+      "nodeId": "paper-edition"
     }
   ],
   "releaseSchedule": [
