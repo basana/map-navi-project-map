@@ -1,0 +1,1937 @@
+{
+  "meta": {
+    "title": "Map Navi — совместная карта проекта",
+    "subtitle": "Рабочая карта решений и реализации ChatGPT + Anatoly",
+    "updated": "2026-12-13",
+    "scope": "Project Map — единый журнал решений, реализации и релизного контроля. Текущий план переноса и сроки первой экскурсии вынесены в IMPLEMENTATION_RELEASE_TRACKER_2026-11-15.md.",
+    "branch": "Application main 212334d45 (index blob 59e4db3c, sw blob e2ea1a5f unchanged). Application candidate feature/map-navi-poi-pulse-states-2026-11-19 remains exact HEAD 80f542b3 (37 ahead / 1 behind main; 33 ahead integration f29ad217; 20 ahead PR #6 4c0d6d28); index blob 43cc9949, sw blob 5fdf2b83. Separate Preview interaction branch map-navi-interaction-build-2026-11-25 is exact HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059 (43 ahead / 1 behind Preview main 41d2f051), index blob 46d13413, module blob fb82b733; source contains full-screen map, dynamic Places/My Ship/Toilets/Pharmacy rail and POI cards, but Pages deployment, runtime/device tests and user approval are unverified. Its base href still points to production. No Netlify deployed commit confirmed. Full Panel Preview restoration: source 65facc6fa1f5150deb174d4fab816e3be4ae8059 copied to Project Map Pages /full-panel-preview/; external module path repaired; quarter/half snap states restored in both state helpers and drag snap points. Pages deployment succeeded; desktop browser test passed for the Full Panel Preview, with iPhone/iPad checks still pending.",
+    "mainProtected": true,
+    "legend": {
+      "done": "Сделано / зафиксировано",
+      "agreed": "Согласовано, не реализовано",
+      "progress": "В работе",
+      "verify": "Требует проверки",
+      "todo": "Запланировано"
+    },
+    "dashboard": "Панель показывает состояние карты и журнал изменений с точным местным временем (Europe/Berlin).",
+    "currentFocus": "Apple Sheet Modular Architecture 2027: приоритет — изолированный рабочий Core и Connected Sheets, затем независимые модули. Standard NAVI / Production / Netlify не изменять. X-MAP+Card остаётся отдельным проектом.",
+    "timeZone": "Europe/Berlin"
+  },
+  "groups": [
+    {
+      "id": "navigation",
+      "title": "Карта и навигация",
+      "color": "#3b82f6",
+      "description": "Общее ядро Map Navi, карта, GPS, POI и поведение интерфейса"
+    },
+    {
+      "id": "access",
+      "title": "Free и Premium",
+      "color": "#8b5cf6",
+      "description": "Уровни контента и права доступа"
+    },
+    {
+      "id": "commerce",
+      "title": "Оплата и абонементы",
+      "color": "#d97706",
+      "description": "Stripe, Pass, подписки, активация и баланс"
+    },
+    {
+      "id": "partners",
+      "title": "Партнёры и распространение",
+      "color": "#0d9488",
+      "description": "QR, NFC, карточки, купоны, продажи и аналитика"
+    },
+    {
+      "id": "live",
+      "title": "Live Video Tours",
+      "color": "#db2777",
+      "description": "Запрос, подтверждение, оплата и проведение онлайн-экскурсий"
+    },
+    {
+      "id": "postcards",
+      "title": "Каталог открыток",
+      "color": "#ea580c",
+      "description": "Физические товары, галерея, заказы и доставка"
+    },
+    {
+      "id": "technical",
+      "title": "Техническая архитектура",
+      "color": "#64748b",
+      "description": "GitHub, ветки, версии, безопасность и публикация"
+    },
+    {
+      "id": "governance",
+      "title": "Управление проектом",
+      "color": "#475569",
+      "description": "Решения, статусы, история и перенос контекста между чатами"
+    },
+    {
+      "id": "spatial",
+      "title": "Пространственная карта",
+      "color": "#527d91",
+      "description": "Изометрическая архитектура, иерархия объектов и исторические визуальные детали"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "core",
+      "group": "navigation",
+      "title": "Map Navi Core",
+      "subtitle": "Единое ядро и профили карт",
+      "status": "agreed",
+      "summary": "Map Navi рассматривается как общее навигационное ядро с подключаемыми профилями территорий и тематик.",
+      "details": "Согласован принцип: общее поведение карты и интерфейса отделяется от данных конкретного профиля. Примеры профилей: Средний Рейн, Мозель, города, замки и тематические маршруты. Это целевая архитектура, а не утверждение, что ядро уже реализовано.",
+      "where": "MAP_STANDARD.md, разделы 1–2",
+      "next": "Продолжить детализацию архитектуры до начала рефакторинга.",
+      "links": [
+        {
+          "label": "Стандарт Map Navi",
+          "url": "https://github.com/basana/rhein-guide-publicD_A/blob/feature/map-navi-standard/MAP_STANDARD.md"
+        }
+      ]
+    },
+    {
+      "id": "gps",
+      "group": "navigation",
+      "title": "GPS и позиционирование",
+      "subtitle": "GPS не выбирает цель",
+      "status": "progress",
+      "summary": "GPS сообщает местоположение пользователя, но сам по себе не выбирает объект или категорию.",
+      "details": "Зафиксировано: GPS, активная цель и режим камеры — независимые состояния. Включение GPS не должно сбрасывать категорию POI или менять выбранный объект.",
+      "where": "MAP_STANDARD.md, раздел 17; MAP_NAVI_AUDIT.md",
+      "next": "Проверить на устройстве первый GPS fix, непрерывное обновление маркера, Free View и возврат Follow.",
+      "links": [
+        {
+          "label": "Стандарт Map Navi",
+          "url": "https://github.com/basana/rhein-guide-publicD_A/blob/feature/map-navi-standard/MAP_STANDARD.md"
+        },
+        {
+          "label": "Аудит",
+          "url": "https://github.com/basana/rhein-guide-publicD_A/blob/feature/map-navi-standard/MAP_NAVI_AUDIT.md"
+        }
+      ]
+    },
+    {
+      "id": "poi",
+      "group": "navigation",
+      "title": "POI и активная цель",
+      "subtitle": "Категория, поиск, выбранный объект",
+      "status": "progress",
+      "summary": "Application candidate 80f542b3 содержит shared focus intent и pending POI до первого GPS fix. Отдельный Preview interaction build 65facc6 добавляет POI cards, динамическое переключение Pharmacy/Toilets и focus/highlight, но не проверен и не перенесён в приложение.",
+      "details": "На 26 Nov: application candidate остаётся exact HEAD 80f542b3; browser/device test отсутствует. В отдельном Preview branch 65facc6 `renderPoiCards()` создаёт карточки для Pharmacy/Toilets; swipe выбирает ближайшую карточку, tap выбирает POI, вызывает `_focusPoiOnMap` и `_showPoiToast`, добавляет pulse/highlight. Top categories переключают Places/My Ship/Toilets/Pharmacy. Это source-level факт отдельной ветки, не подтверждение runtime. Side branch `map-navi-poi-persistence-and-focus` остаётся отдельной от application candidate.",
+      "where": "application main + feature/map-navi-integration-2026-11-15, index.html; commit f29ad2179d2449a7b7f8e3ec622021556b3c8dcb; Preview repo commits 57408be / a1ea99e",
+      "next": "Не переносить экспериментальный код автоматически. Проверить на реальном Preview: переключение Pharmacy↔Toilets без наложения слоёв, первый GPS fix, удержание активной цели при GPS updates, swipe/tap card, Reset и возврат к Places.",
+      "links": [
+        {
+          "label": "Стандарт Map Navi",
+          "url": "https://github.com/basana/rhein-guide-publicD_A/blob/feature/map-navi-standard/MAP_STANDARD.md"
+        }
+      ]
+    },
+    {
+      "id": "camera",
+      "group": "navigation",
+      "title": "Tourist Follow и Free View",
+      "subtitle": "GPS Follow / Free View — первая реализация",
+      "status": "progress",
+      "summary": "Application candidate 80f542b3 содержит Follow / Free View / manual recenter на main, Christmas и wine maps. Отдельный interaction build 65facc6 перестраивает основную карту в полноэкранный режим с верхними категориями и нижним rail, но не является проверенной сборкой.",
+      "details": "На 26 Nov: app candidate source unchanged; index blob 43cc9949, sw blob 5fdf2b83. Preview interaction branch 65facc6 содержит fullscreen `#view-map`, top category rail и bottom card rail; GPS toggle/Follow controls перемещаются в search/header rail. Прямой Pages deployment не подтверждён, `base href` остаётся на production. Runtime, GPS permission/first fix, Free View, `↻ Follow`, iPhone/iPad и user approval не подтверждены. 29 Nov: source branch 65facc6 is now copied into isolated Project Map Pages path /full-panel-preview/ with a repaired module URL; runtime GPS/Free View and device tests are still pending.",
+      "where": "basana/turret-tales-christmas: PR #3 integration commit e094b25; draft PR #6 stabilized integration head 8beefce",
+      "next": "Проверить только на опубликованном и доступном Preview: GPS permission/first fix, continuous updates, manual pan/zoom → Free View, ↻ Follow, POI priority и поведение при переключении категорий; затем отдельно live Netlify.",
+      "links": [
+        {
+          "label": "Integration branch",
+          "url": "https://github.com/basana/turret-tales-christmas/tree/feature/map-navi-integration-2026-11-15"
+        },
+        {
+          "label": "PR #3 — Preview only",
+          "url": "https://github.com/basana/turret-tales-christmas/pull/3"
+        },
+        {
+          "label": "GPS implementation commit",
+          "url": "https://github.com/basana/turret-tales-christmas/commit/e094b25e8742c151f3cc5c215c221d8a91481bb9"
+        },
+        {
+          "label": "Full Panel Preview",
+          "url": "https://basana.github.io/map-navi-project-map/full-panel-preview/"
+        }
+      ]
+    },
+    {
+      "id": "map-ui",
+      "group": "navigation",
+      "title": "Управление картой",
+      "subtitle": "Три круглые кнопки в одной правой колонке",
+      "status": "progress",
+      "summary": "The separate Full Panel Preview is restored and published at https://basana.github.io/map-navi-project-map/full-panel-preview/. Desktop browser test confirmed the map, expandable panel, four categories, 12 toilet cards and 10 pharmacy cards. Places card track appeared empty in the test; device testing remains pending.",
+      "details": "29 Nov restoration: copied the source build from basana/turret-tales-preview branch map-navi-interaction-build-2026-11-25 (HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059) into Project Map Pages /full-panel-preview/. Replaced the stale experimental-preview module URL with the dedicated hosted module. Fixed both state helpers and drag snap points to support compact / quarter / third / half / full; source CSS already defined quarter and half. The source still uses <base href=\"https://turrettales.de/\"> for established public assets. Deployment and runtime/device checks remain pending; this is not Production. Published 29 Nov 2026: Project Map Pages commit 9a03f48b2dcb4d39c7a264237b25150da0359ec4; GitHub Pages workflow #91 succeeded (17s). Desktop browser test run 60ecbb6b-8d25-4dfa-979b-d2fc12776866 confirmed map/markers, panel handle and categories; Toilets=12 cards, Pharmacy=10 cards, no JS runtime errors. Follow-up: Places list was empty in test; Carto tiles show API KEY REQUIRED watermark; My Ship saved berth not tested; iPhone/iPad and smooth map shift remain unverified. Project Map repair 29 Nov: found and fixed a literal `\\\\n` sequence outside a string in `renderDashboard()` that prevented the entire inline script from parsing. After Pages workflow #95 succeeded, browser test 99811104-0b16-4081-b31d-e377ac8124ea confirmed the Dashboard and interactive graph render; 31 nodes and 32 connections are visible, both spatial nodes open their details, and no script errors were observed.",
+      "where": "basana/turret-tales-christmas: integration PR #3 commit 943801e; draft PR #6 head 8beefce; separate Preview commits db9f392, 6d6a9bf, fc0078a, b27c044",
+      "next": "Follow up on the empty Places card track in Full Panel Preview, the Carto API KEY REQUIRED tile watermark, My Ship saved-berth flow, iPhone/iPad layout and smooth map shift while panel expands.",
+      "links": [
+        {
+          "label": "Integration branch",
+          "url": "https://github.com/basana/turret-tales-christmas/tree/feature/map-navi-integration-2026-11-15"
+        },
+        {
+          "label": "PR #3 — Preview only",
+          "url": "https://github.com/basana/turret-tales-christmas/pull/3"
+        },
+        {
+          "label": "Full Panel Preview — restored isolated build",
+          "url": "https://basana.github.io/map-navi-project-map/full-panel-preview/"
+        },
+        {
+          "label": "Exact source branch — 25 Nov build",
+          "url": "https://github.com/basana/turret-tales-preview/tree/map-navi-interaction-build-2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "free-premium",
+      "group": "access",
+      "title": "Модель Free / Premium",
+      "subtitle": "Базовый слой и закрытый контент",
+      "status": "agreed",
+      "summary": "Premium — дополнительный слой возможностей внутри карточек достопримечательностей, а не отдельный изолированный раздел.",
+      "details": "Free показывает базовую информацию. Premium открывает дополнительные фотографии, видео, истории и подробные тексты. В интерфейсе нужно показывать понятное предложение Premium в подходящих местах.",
+      "where": "Коммерческое обсуждение Map Navi, 10.11.2026",
+      "next": "Описать конкретные Premium-поля и поведение карточек.",
+      "links": []
+    },
+    {
+      "id": "premium-modes",
+      "group": "access",
+      "title": "Режимы доступа Premium",
+      "subtitle": "Public · Partner Preview · Production",
+      "status": "agreed",
+      "summary": "Режимы доступа должны управляться централизованно.",
+      "details": "Public: бесплатная версия и предложение Premium. Partner Preview: Premium открыт для демонстрации партнёрам. Production: Premium открывается после подтверждения оплаты или активации. Не использовать разрозненные флаги на отдельных страницах.",
+      "where": "Коммерческое обсуждение Map Navi, 10.11.2026",
+      "next": "Включить в общую спецификацию доступа.",
+      "links": []
+    },
+    {
+      "id": "pass-products",
+      "group": "commerce",
+      "title": "Tourist Pass и подписки",
+      "subtitle": "Разовый срок и автопродление",
+      "status": "agreed",
+      "summary": "Предусмотреть разовые Pass на фиксированный срок и автоматически продлеваемую Premium-подписку.",
+      "details": "Tourist Pass не списывает деньги повторно. Premium Subscription может автоматически продлеваться и отменяться. Подписка обычно привязана к владельцу и не передаётся. Примеры сроков Pass: 24 часа, 7 дней, 30 дней — окончательный набор тарифов ещё не утверждён.",
+      "where": "Коммерческое обсуждение Map Navi, 10.11.2026",
+      "next": "Определить тарифы и правила начала срока действия.",
+      "links": []
+    },
+    {
+      "id": "pass-balance",
+      "group": "commerce",
+      "title": "Баланс Pass и подарочные периоды",
+      "subtitle": "Купить заранее, активировать позже",
+      "status": "agreed",
+      "summary": "Покупатель может иметь несколько оплаченных, но ещё не активированных периодов.",
+      "details": "Предусмотреть Pass Balance и Gift Pass. Купленный период может оставаться неактивированным, активироваться позже или передаваться другому человеку. Нужно различать покупку, владение, передачу, активацию и истечение срока.",
+      "where": "Коммерческое обсуждение Map Navi, 10.11.2026",
+      "next": "Спроектировать состояния Pass и правила передачи.",
+      "links": []
+    },
+    {
+      "id": "entitlements",
+      "group": "commerce",
+      "title": "Учёт прав доступа",
+      "subtitle": "Entitlements — источник истины",
+      "status": "agreed",
+      "summary": "Оплаченный товар и активное право доступа — разные сущности.",
+      "details": "Система должна хранить продукт/план, статус (куплен, не активирован, активирован, передан, истёк), владельца или redeem code, даты активации и окончания, а также идентификаторы Stripe payment/subscription. Именно серверная система прав доступа решает, что пользователь может открыть.",
+      "where": "Коммерческое обсуждение Map Navi, 10.11.2026",
+      "next": "Описать модель данных и серверные переходы статусов.",
+      "links": []
+    },
+    {
+      "id": "stripe",
+      "group": "commerce",
+      "title": "Stripe и подтверждение платежа",
+      "subtitle": "Платёж ≠ автоматический доступ",
+      "status": "verify",
+      "summary": "Stripe уже зарегистрирован и предназначен для оплаты абонементов; интеграция прав доступа ещё требует проверки.",
+      "details": "Существующие Payment Links нельзя считать готовой системой выдачи доступа. Нужны серверное подтверждение платежа, webhook и запись в базе прав доступа. Секретный ключ Stripe нельзя размещать в открытом JavaScript или GitHub Pages.",
+      "where": "Коммерческое обсуждение Map Navi, 10.11.2026",
+      "next": "Проверить существующие Payment Links и выбрать серверную инфраструктуру для webhook.",
+      "links": []
+    },
+    {
+      "id": "partner-model",
+      "group": "partners",
+      "title": "Партнёрская сеть",
+      "subtitle": "Кафе · рестораны · магазины",
+      "status": "agreed",
+      "summary": "Разделить партнёров как источники туристов, продавцов карточек и участников комиссионной модели.",
+      "details": "Партнёр может бесплатно рекомендовать навигацию, распространять купоны, продавать предоплаченные физические карточки с кодами или направлять на оплату онлайн. Эти сценарии должны учитываться отдельно.",
+      "where": "Коммерческое обсуждение Map Navi, 10.11.2026",
+      "next": "Описать типы партнёров и варианты договорённостей/комиссий.",
+      "links": []
+    },
+    {
+      "id": "qr-nfc",
+      "group": "partners",
+      "title": "QR и NFC каналы",
+      "subtitle": "Одна ссылка, разные источники",
+      "status": "agreed",
+      "summary": "QR-код и NFC могут вести на один URL, но передавать разные метки источника.",
+      "details": "Личная карточка пользователя, карточка в кафе, QR на телефоне и NFC могут вести на бесплатную навигацию или welcome-страницу. Параметры источника позволяют понять, откуда пришёл посетитель. Сам факт сканирования не должен автоматически означать покупку или платный доступ.",
+      "where": "Коммерческое обсуждение Map Navi, 10.11.2026",
+      "next": "Определить формат ссылок и правила учёта источников.",
+      "links": []
+    },
+    {
+      "id": "coupons",
+      "group": "partners",
+      "title": "Купоны и активация",
+      "subtitle": "Повторно использовать Good Drinks",
+      "status": "verify",
+      "summary": "Сначала изучить существующий механизм активации купона в Live Demo Good Drinks.",
+      "details": "Пользователь сообщил, что в Live Demo Good Drinks уже есть механизм активации купона. Нужно посмотреть его и по возможности повторно использовать. Ссылка на демо пока не предоставлена; механизм ещё не проверен.",
+      "where": "Обсуждение 10.11.2026",
+      "next": "Получить ссылку на Live Demo Good Drinks и изучить реализацию.",
+      "links": []
+    },
+    {
+      "id": "partner-cards",
+      "group": "partners",
+      "title": "Карточки с платным кодом",
+      "subtitle": "Партнёр продаёт физическую карточку",
+      "status": "agreed",
+      "summary": "Отличать предоплаченную карточку с уникальным кодом от карточки, которая лишь ведёт на Stripe checkout.",
+      "details": "Для предоплаченных карточек нужны уникальные коды, учёт передачи кодов партнёру, продажи/погашения и, если согласовано, расчёт комиссии. QR-код может вести на активацию, но доступ выдаётся только после серверной проверки кода.",
+      "where": "Коммерческое обсуждение Map Navi, 10.11.2026",
+      "next": "Определить жизненный цикл кода и кабинет/отчёт партнёра.",
+      "links": []
+    },
+    {
+      "id": "analytics",
+      "group": "partners",
+      "title": "Партнёрская аналитика",
+      "subtitle": "Сканирования · купоны · продажи",
+      "status": "agreed",
+      "summary": "Учитывать отдельные события воронки, чтобы видеть эффективность каждого канала и партнёра.",
+      "details": "События: сканирование, первый визит/источник, показ и применение купона, покупка, активация Pass, передача подарочного кода. Отчётность: сканы, активации, продажи, выручка, Pass по партнёрам, комиссия и конверсия. Не собирать личные данные без необходимости.",
+      "where": "Коммерческое обсуждение Map Navi, 10.11.2026",
+      "next": "Определить минимальный набор событий и метрик.",
+      "links": []
+    },
+    {
+      "id": "live-tours",
+      "group": "live",
+      "title": "Live Video Tours",
+      "subtitle": "Заказ и ручное подтверждение",
+      "status": "agreed",
+      "summary": "Первую версию сделать через запрос даты и времени с ручным подтверждением гидом.",
+      "details": "Путь клиента: выбрать экскурсию → увидеть описание, длительность и цену → отправить запрос на дату/время → гид вручную подтверждает → клиент оплачивает Stripe → получает подтверждение и инструкции подключения. На старте не нужен сложный календарь.",
+      "where": "Коммерческое обсуждение Map Navi, 10.11.2026",
+      "next": "Описать карточку экскурсии, форму запроса и статусы заказа.",
+      "links": []
+    },
+    {
+      "id": "postcard-catalog",
+      "group": "postcards",
+      "title": "Каталог винтажных открыток",
+      "subtitle": "Галерея и физические товары",
+      "status": "agreed",
+      "summary": "Каталог открыток — отдельное направление, не часть Premium и не абонемент.",
+      "details": "Нужны галерея реальных фотографий товаров, просмотр в крупном размере, перелистывание и увеличение на iPhone, описание, формат, цена и доставка. Оплата разовая. Нельзя подменять реальные товарные изображения сгенерированными.",
+      "where": "Коммерческое обсуждение Map Navi, 10.11.2026",
+      "next": "Подготовить структуру карточки товара и процесса заказа.",
+      "links": []
+    },
+    {
+      "id": "orders",
+      "group": "postcards",
+      "title": "Заказы и доставка",
+      "subtitle": "Разовая оплата и адрес получателя",
+      "status": "todo",
+      "summary": "Для физических открыток нужно хранить заказ и сведения, необходимые для доставки.",
+      "details": "Stripe может принимать оплату, но заказная система должна связать платёж с товарами, количеством, адресом доставки и статусом выполнения. Это отдельный поток от прав доступа Premium/Pass.",
+      "where": "Коммерческое обсуждение Map Navi, 10.11.2026",
+      "next": "Определить поля заказа, доставку и подтверждение покупки.",
+      "links": []
+    },
+    {
+      "id": "github-branch",
+      "group": "technical",
+      "title": "GitHub и тестовая ветка",
+      "subtitle": "Отдельная ветка в репозитории действующего приложения",
+      "status": "progress",
+      "summary": "Application main 212334d45 не менялся; application candidate 80f542b3 остаётся отдельной веткой без PR/Preview/CI. В отдельном Preview repo появился более полный interaction build 65facc6 с динамической нижней каруселью, но Pages deployment и device tests не подтверждены.",
+      "details": "На 26 Nov 2026: application main 212334d45; index blob 59e4db3c, sw blob e2ea1a5f. Candidate feature/map-navi-poi-pulse-states-2026-11-19 — exact HEAD 80f542b3, подтверждён compare identity; 37 ahead / 1 behind main, 33 ahead integration f29ad217, 20 ahead PR #6 4c0d6d28; index blob 43cc9949, sw blob 5fdf2b83. Candidate no PR; 0 combined statuses, 0 check-runs, PR-triggered runs не возвращены. PR #3 open/unmerged, PR #6 open/Draft/unmerged; reviews пусты. Separate Preview repo: branch map-navi-interaction-build-2026-11-25 exact SHA 65facc6, 43 ahead / 1 behind Preview main 41d2f051; index blob 46d13413 (+677/-1), new map-navi-full-panel.js blob fb82b733 (307 lines). It contains fullscreen main map, categories Places/My Ship/Toilets/Pharmacy, dynamic card rail and POI selection. This is not app candidate. base href still points to production. Experimental Pages workflow exists but no run/deployment confirmation; direct Preview URL unavailable.",
+      "where": "basana/turret-tales-christmas: main, candidate 80f542b3, integration PR #3, stabilized PR #6; basana/turret-tales-preview: interaction branch 65facc6; basana/turret-tales-experimental-preview: Pages workflow",
+      "next": "Do not merge or deploy automatically. Before using tomorrow, the user must verify the actual Netlify live version on iPhone/iPad and record its deployed commit. Treat 65facc6 only as an unverified experimental Preview source, not as approved release code.",
+      "links": [
+        {
+          "label": "Application main",
+          "url": "https://github.com/basana/turret-tales-christmas/tree/main"
+        },
+        {
+          "label": "Application candidate 80f542b3",
+          "url": "https://github.com/basana/turret-tales-christmas/tree/feature/map-navi-poi-pulse-states-2026-11-19"
+        },
+        {
+          "label": "PR #3",
+          "url": "https://github.com/basana/turret-tales-christmas/pull/3"
+        },
+        {
+          "label": "PR #6",
+          "url": "https://github.com/basana/turret-tales-christmas/pull/6"
+        },
+        {
+          "label": "Preview interaction branch 65facc6",
+          "url": "https://github.com/basana/turret-tales-preview/tree/map-navi-interaction-build-2026-11-25"
+        },
+        {
+          "label": "Experimental Preview workflow repo",
+          "url": "https://github.com/basana/turret-tales-experimental-preview"
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "group": "technical",
+      "title": "Аудит исходного приложения",
+      "subtitle": "Проверено по исходному коду",
+      "status": "done",
+      "summary": "Составлен первичный аудит текущей реализации Rhine Guide.",
+      "details": "Аудит описывает структуру проекта, существующие функции карты и поиска, а также ограничения текущей организации кода. Это первичный аудит, не полное браузерное тестирование.",
+      "where": "MAP_NAVI_AUDIT.md",
+      "next": "Использовать аудит перед изменениями, чтобы сохранять существующие функции и материалы.",
+      "links": [
+        {
+          "label": "Открыть аудит",
+          "url": "https://github.com/basana/rhein-guide-publicD_A/blob/feature/map-navi-standard/MAP_NAVI_AUDIT.md"
+        }
+      ]
+    },
+    {
+      "id": "project-map",
+      "group": "governance",
+      "title": "Карта совместного проекта",
+      "subtitle": "Этот инструмент",
+      "status": "progress",
+      "summary": "Project Map имеет HTML-интерфейс и JSON-данные в отдельном репозитории basana/map-navi-project-map; GitHub Pages workflow настроен на push в main. Визуальная доступность опубликованной страницы в этой проверке не подтверждена.",
+      "details": "Содержание хранится в project-map-data.json, интерфейс — в index.html (также присутствует project-map.html). Workflow .github/workflows/deploy-pages.yml публикует содержимое main в GitHub Pages. На 26 Nov файлы доступны через GitHub, но прямое открытие https://basana.github.io/map-navi-project-map/ недоступно используемому браузерному инструменту; статус последнего Pages run для текущего коммита не удалось подтвердить.",
+      "where": "basana/map-navi-project-map: index.html, project-map.html, project-map-data.json, IMPLEMENTATION_RELEASE_TRACKER_2026-11-15.md",
+      "next": "Сверить опубликованную Project Map визуально после доступного Pages run; не путать GitHub commit документации с подтверждением успешной публикации страницы.",
+      "links": [
+        {
+          "label": "Project Map page source",
+          "url": "https://github.com/basana/map-navi-project-map/blob/main/index.html"
+        },
+        {
+          "label": "Project Map data",
+          "url": "https://github.com/basana/map-navi-project-map/blob/main/project-map-data.json"
+        },
+        {
+          "label": "Release tracker",
+          "url": "https://github.com/basana/map-navi-project-map/blob/main/IMPLEMENTATION_RELEASE_TRACKER_2026-11-15.md"
+        }
+      ]
+    },
+    {
+      "id": "decision-log",
+      "group": "governance",
+      "title": "Журнал решений",
+      "subtitle": "Согласовано / сделано / проверено",
+      "status": "todo",
+      "summary": "Нужно отдельно фиксировать факт решения, факт реализации и факт проверки пользователем.",
+      "details": "Статусы не должны смешиваться: согласовано не означает реализовано; коммит не означает проверено в браузере; тест в браузере не означает, что пользователь принял результат. Для каждого существенного узла следует указывать дату обновления и подтверждающие ссылки.",
+      "where": "Правило ведения Project Map",
+      "next": "Добавить журнал решений и обновлять его при значимых изменениях.",
+      "links": []
+    },
+    {
+      "id": "claude-map",
+      "group": "governance",
+      "title": "Карта Claude",
+      "subtitle": "Пока отдельный источник",
+      "status": "todo",
+      "summary": "Существующая карта Turret Tales от Claude пока не включается в нашу карту.",
+      "details": "Карту Claude изучили как пример интерфейса и структуры: отдельные данные и визуализация, узлы, связи, группы, слои, статусы, список и открытые задачи. Объединение возможно позже, после стабилизации нашей карты и отдельного согласования.",
+      "where": "https://basana.github.io/turret-tales-christmas/map.html?v=5",
+      "next": "Не импортировать её узлы и задачи без отдельной проверки и решения.",
+      "links": [
+        {
+          "label": "Карта Claude",
+          "url": "https://basana.github.io/turret-tales-christmas/map.html?v=5"
+        }
+      ]
+    },
+    {
+      "id": "spatial-architecture",
+      "group": "spatial",
+      "title": "Изометрическая архитектурная карта",
+      "subtitle": "Современная прозрачная архитектура в стиле MAP NAVI",
+      "status": "agreed",
+      "summary": "Утверждено визуальное направление: современные прозрачные голубые архитектурные конструкции на тёплом пергаментном фоне, сдержанные бордовые акценты, охра и тёплый серый; без неонового свечения и без стилизации под старинную гравюру.",
+      "details": "Архитектурные объекты остаются современными, изометрическими и прозрачными. Общая композиция должна принадлежать визуальному миру MAP NAVI: тёплый пергаментный фон, голубовато-сине-серые здания, деликатные бордовые и охристые акценты. Глубина создаётся прозрачностью, толщиной линий, полутонами и мягкими тенями. Иерархия детализации: главный объект наиболее детальный, ближайшие связанные объекты проще, дальние — ещё лаконичнее. Пространственная иерархия отдельно от географических масштабов: выбранный объект, связанные объекты первого уровня и контекст второго уровня. При выборе узла связанные узлы/рёбра подсвечиваются, остальные приглушаются, но остаются видимыми. Предусмотрен лёгкий 2.5D-эффект и изменение детализации по LOD. Техническое направление: SVG overlay, привязанный к географической карте Leaflet, не вторая независимая карта.",
+      "where": "Обсуждение MAP NAVI, 13.11.2026",
+      "next": "После приоритета офлайн-навигации вернуться к прототипу на реальных объектах Кобленца; проверить синхронизацию SVG overlay с географическими координатами и pan/zoom.",
+      "links": [
+        {
+          "label": "Архитектурный прототип",
+          "url": "https://basana.github.io/map-navi-project-map/preview/architecture.html"
+        }
+      ]
+    },
+    {
+      "id": "architectural-storymarks",
+      "group": "spatial",
+      "title": "Architectural Storymarks",
+      "subtitle": "Исторически значимая деталь внутри архитектурной модели",
+      "status": "todo",
+      "summary": "Architectural Storymarks — включаемый и выключаемый слой небольших исторически значимых деталей зданий. В Free доступен базовый набор, в Premium — расширенный набор дополнительных Storymarks и более подробные раскрытия.",
+      "details": "Это не декоративный орнамент и не стилизация под старинную гравюру. Пользователь подготовит список конкретных деталей реальных зданий и объяснит, почему каждая важна для рассказа об объекте и месте. Storymarks должны быть отдельным управляемым слоем: пользователь может включать и выключать их, не скрывая саму архитектурную модель и обычную навигацию. В Free предусмотрен базовый набор Storymarks; Premium открывает больше деталей и, где уместно, более подробные пояснения/раскрытия. Конкретное количество и границы Free/Premium будут определены после составления списка и оценки контента. Деталь должна быть узнаваемой, занимать небольшую часть модели и получать деликатный цветовой акцент. При выборе объекта её можно увеличить или раскрыть вместе с пояснением. При уменьшении масштаба Storymarks исчезают раньше основных архитектурных контуров, чтобы не перегружать карту.",
+      "where": "Обсуждение MAP NAVI, 13.11.2026",
+      "next": "Дождаться списка от пользователя: объект, конкретная архитектурная деталь и её исторический/сюжетный смысл. Затем распределить детали между базовым Free-набором и расширенным Premium-набором, определить управление слоем и поведение при выборе/масштабировании.",
+      "links": []
+    },
+    {
+      "id": "offline-navigation",
+      "group": "navigation",
+      "title": "Offline Navigation",
+      "subtitle": "Подготовка маршрута и карты заранее",
+      "status": "progress",
+      "summary": "Offline Navigation и устойчивость при слабой сети — обязательное требование. Нужно разделять быстрый первый запуск, кэш оболочки/данных и легальное офлайн-хранение картографических тайлов.",
+      "details": "Сохранить ранее зафиксированные ограничения: текущий Service Worker не обеспечивает полноценный offline; основная и три дополнительные карты используют OSM raster tiles; публичный OSM tile-сервер запрещает bulk prefetch/offline download. Geoapify — кандидат, но письменное подтверждение bulk prefetch и PWA offline storage, коммерческих условий и RPS не получено; Thunderforest, Stadia, MapTiler и self-hosted требуют отдельного сравнения. Новый отзыв 28.11.2026: при плохой мобильной связи в центре Кобленца карта долго загружалась — это критический риск для туристов. Целевой сценарий: заранее подготовить и сохранить район/маршрут, POI и лицензированные тайлы; при потере сети уже загруженные данные остаются доступными. Не обещать offline routing без локального routing engine. До выбора поставщика не включать массовую загрузку OSM тайлов.",
+      "where": "turret-tales-christmas, feature/map-navi-gps-follow-01: sw.js, index.html; аудит 13.11.2026",
+      "next": "Сначала измерить первый запуск и выяснить, задерживают ли карту тайлы, JS/CSS, внешние данные или сторонние ресурсы. Затем выбрать разрешённый провайдер/схему тайлов, спроектировать ограниченный офлайн-пакет Koblenz и проверить на iPhone.",
+      "links": [
+        {
+          "label": "Актуальная рабочая ветка приложения",
+          "url": "https://github.com/basana/turret-tales-christmas/tree/feature/map-navi-gps-follow-01"
+        },
+        {
+          "label": "Передача контекста Claude",
+          "url": "https://github.com/basana/map-navi-project-map/blob/main/CLAUDE_HANDOFF_MAP_NAVI_2026-11-13.md"
+        },
+        {
+          "label": "Официальная политика тайлов OSM",
+          "url": "https://operations.osmfoundation.org/policies/tiles/"
+        }
+      ]
+    },
+    {
+      "id": "release-tracker",
+      "group": "technical",
+      "title": "Перенос улучшений и релиз 27 ноября",
+      "subtitle": "Существующее приложение → Preview → Deploy Netlify",
+      "status": "progress",
+      "summary": "На 26 Nov: application candidate 80f542b3 не изменился и не имеет Preview/CI/device tests. Отдельный Preview interaction build 65facc6 содержит динамический нижний rail и категории, но deployment/runtime/user approval не подтверждены. Netlify deployed commit не проверен.",
+      "details": "См. финальный аудит 26 ноября 2026, 09:37 Europe/Berlin в IMPLEMENTATION_RELEASE_TRACKER_2026-11-15.md. Application main 212334d45; candidate 80f542b3 exact HEAD, 37 ahead / 1 behind main, index blob 43cc9949, sw blob 5fdf2b83; no PR, no statuses/check-runs, no user approval. PR #3 open/unmerged, PR #6 open/Draft/unmerged, reviews пусты. Отдельный Preview interaction branch 65facc6 (43 ahead / 1 behind Preview main 41d2f051) добавляет fullscreen main map, top categories Places/My Ship/Toilets/Pharmacy, dynamic horizontal card rail, POI cards/focus; index blob 46d13413, module blob fb82b733. Это не application candidate. base href остаётся на production; experimental Pages workflow существует, но deployment/run не подтверждены. Preview/runtime/iPhone/iPad tests и current-SHA approval отсутствуют. Deadline Deploy 25 Nov прошёл, но факт/commit Netlify Deploy не удалось проверить; live check 26 Nov также не подтверждён. Экскурсия 27 Nov.\n\nPENDING CONTENT CLEANUP (user instruction, 28.11.2026): on Tuesday 01.12.2026 remove expired excursion and passenger-berth/ship-call entries dated 27, 28 and 30 November from the Netlify-hosted live content. This is a pending task, NOT completed. Prepare the content change; production publication only with explicit user approval. Netlify billing distinction: data editing itself is not a separately metered credit event; successful Production Deploy on credit-based plans costs 15 credits, while Deploy Preview/branch deploys cost 0 deploy credits. Account plan/balance not verified.",
+      "where": "basana/map-navi-project-map/IMPLEMENTATION_RELEASE_TRACKER_2026-11-15.md; basana/turret-tales-christmas candidate 80f542b3; basana/turret-tales-preview interaction branch 65facc6; PR #3/#6",
+      "next": "Перед экскурсией пользователь должен самостоятельно проверить live Netlify на iPhone/iPad и убедиться, что это именно протестированная версия; записать deployed commit. Не считать release ready без этого подтверждения. Не менять application main, не выполнять merge и не запускать Netlify Deploy.",
+      "links": [
+        {
+          "label": "Release tracker",
+          "url": "https://github.com/basana/map-navi-project-map/blob/main/IMPLEMENTATION_RELEASE_TRACKER_2026-11-15.md"
+        },
+        {
+          "label": "Candidate branch 80f542b3",
+          "url": "https://github.com/basana/turret-tales-christmas/tree/feature/map-navi-poi-pulse-states-2026-11-19"
+        },
+        {
+          "label": "POI persistence branch",
+          "url": "https://github.com/basana/turret-tales-christmas/tree/map-navi-poi-persistence-and-focus"
+        },
+        {
+          "label": "Ship controls branch",
+          "url": "https://github.com/basana/turret-tales-christmas/tree/map-navi-ship-time-and-map-controls"
+        },
+        {
+          "label": "My Ship panel branch",
+          "url": "https://github.com/basana/turret-tales-christmas/tree/map-navi-my-ship-panel-fix"
+        },
+        {
+          "label": "PR #3",
+          "url": "https://github.com/basana/turret-tales-christmas/pull/3"
+        },
+        {
+          "label": "PR #6",
+          "url": "https://github.com/basana/turret-tales-christmas/pull/6"
+        },
+        {
+          "label": "Separate Preview repo",
+          "url": "https://github.com/basana/turret-tales-preview"
+        }
+      ]
+    },
+    {
+      "id": "mobile-performance",
+      "group": "technical",
+      "title": "Mobile Performance & Weak-Network Reliability",
+      "subtitle": "Быстрый запуск · слабая сеть · офлайн-подготовка",
+      "status": "progress",
+      "summary": "При плохой мобильной связи в центре Кобленца карта долго загружалась; новое наблюдение: утром 28.11.2026 приложение открывалось, но сама карта не загрузилась. Приоритет диагностики — получение/отрисовка map tiles и внешнего tile endpoint, отдельно от загрузки оболочки приложения.",
+      "details": "ПЛАН РАБОТ:\n1) Диагностика: измерить время до первого экрана и интерактивной карты; записать network waterfall; определить вклад Leaflet/CSS/JS, картографических тайлов, внешних данных, шрифтов и изображений.\n2) First-screen: показывать оболочку, карту и основные POI максимально рано; убрать необязательные запросы из критического пути; тяжёлые фото/истории загружать после.\n3) App/data cache: кэшировать оболочку, скрипты, стили, иконки и основные данные; изолировать Service Worker cache namespace, не очищать чужие кэши на basana.github.io.\n4) Images: центральная библиотека, Thumbnail/Preview/Full, srcset/sizes, WebP/AVIF fallback, lazy/progressive loading; оригиналы сохранять.\n5) Map tiles/offline: не делать bulk prefetch публичных OSM tiles; выбрать провайдера с явным разрешением либо self-hosted; подготовить пакет Koblenz/маршрута и тестировать GPS без сети отдельно.\n6) Тесты: Wi-Fi, медленная сеть, offline после предварительной загрузки; iPhone и iPad; первый запуск, карта, POI, My Ship/причалы, GPS, аптеки и туалеты.\n\nУЖЕ СДЕЛАНО: в basana/turret-tales-preview, ветка perf/lazy-images-2026-11-27, 31 img-tag получили loading=lazy и decoding=async; всего 41/45 lazy, 4 eager. Добавлен MOBILE-IMAGE-AUDIT.md. Это source-level изменение, не измерение ускорения и не проверка на устройстве. Ветка не перенесена в main/Production.\n\nНЕ СДЕЛАНО: first-screen/network-waterfall measurement; responsive srcset/derivatives; self-contained preview без зависимости от turrettales.de base URL; полноценный offline tile cache; выбор tile provider; weak-network/device tests. Текущий Preview не является подтверждённым offline-ready приложением.\n\nREAD-ONLY SOURCE DIAGNOSTICS — 28.11.2026 (branch perf/lazy-images-2026-11-27, HEAD 0a2fea18c3ae24c4a8eb51ab8e16f33f5d45a654):\n- Current index.html blob 3813c4e6bcdd7aec8cbb852164f3009963961178; 571,240 characters / 8,730 lines. This is a large single-page document with substantial inline CSS/JS; transfer compression and parse/execute cost are not measured yet.\n- Critical-path external dependencies in HTML: Leaflet CSS + JS from cdnjs (1.9.4), EB Garamond from Google Fonts, QRCodeJS from cdnjs, GoatCounter script. These add external origins/requests; actual blocking/latency contribution requires browser waterfall.\n- Five Leaflet tileLayer initializations point to public OSM raster tiles. They are separate map instances in the app; actual simultaneous tile request count is unknown. No OSM bulk prefetch should be added.\n- index.html still has <base href=https://turrettales.de/>: relative assets can resolve against production, so Preview is not self-contained and cannot safely remove base tag before asset-path audit.\n- Current sw.js blob 17bf8b6b2ae85f8ce9c1cdd08eb371c348f80c8e, 1,543 chars. It precaches only ./index.html and ./manifest.json; same-origin non-HTML requests are cache-first but are not added to cache on miss; cross-origin assets and OSM tiles bypass this worker. It therefore does not provide offline tile/asset availability. Cache cleanup is scoped to prefix tt-gps-preview- (no deletion of unrelated origin caches in this branch).\n- Existing lazy image change remains source-only: 41/45 img lazy, four eager; no srcset. Prior image audit still applies.\n- NOT MEASURED: actual first-screen timing, network waterfall, transferred bytes after compression, tile request latency, JS parse/execute, device behavior. GitHub source inspection cannot establish those values. No runtime or iPhone/iPad test performed.\n\nREAL-WORLD FAILURE REPORT — 28.11.2026 morning: пользователь сообщил, что при плохом интернете не загружалась именно сама карта. Это уточняет симптом: вероятный участок отказа — запросы картографических тайлов/доступность tile server/очередность инициализации карты, а не обязательно загрузка HTML-оболочки. Это пользовательское наблюдение, не подтверждённая техническая причина. Следующий диагностический шаг: проверить waterfall и HTTP-статусы запросов к OSM tile endpoints, сколько тайлов запрашивается одновременно для активной карты и не блокирует ли отрисовку ожидание других слоёв; отдельно проверить сценарий «оболочка появилась, тайлы недоступны» и fallback/понятное состояние карты. Не включать запрещённую массовую предзагрузку публичных OSM tiles.\n\nNETLIFY COST NOTE — 28.11.2026: удаление/редактирование записей в исходных данных само по себе не тарифицируется отдельными Netlify credits. Если публикация обновлённого содержимого запускает успешный Production Deploy на credit-based plan, Netlify указывает 15 credits за такой deploy; Deploy Preview и branch deploys — 0 credits за deploy. Реальный тариф/остаток кредитов конкретной команды не проверен. Build minutes на credit-based pricing не являются отдельной строкой начисления.",
+      "where": "basana/turret-tales-preview: perf/lazy-images-2026-11-27; MOBILE-IMAGE-AUDIT.md; basana/map-navi-project-map: offline-navigation",
+      "next": "Next: browser/network trace with explicit focus on map tile requests and their HTTP timing/status; verify behavior when app shell loads but tiles fail. In parallel, prepare the scheduled content cleanup of expired excursion/ship-call entries for 27, 28 and 30 Nov after those dates (target Tue 01 Dec 2026), but do not publish to Netlify without explicit user approval.",
+      "links": [
+        {
+          "label": "Lazy image branch",
+          "url": "https://github.com/basana/turret-tales-preview/tree/perf/lazy-images-2026-11-27"
+        },
+        {
+          "label": "Mobile image audit",
+          "url": "https://github.com/basana/turret-tales-preview/blob/perf/lazy-images-2026-11-27/MOBILE-IMAGE-AUDIT.md"
+        },
+        {
+          "label": "Offline navigation record",
+          "url": "https://basana.github.io/map-navi-project-map/"
+        }
+      ]
+    },
+    {
+      "id": "responsive-layout",
+      "group": "navigation",
+      "title": "Responsive map layout & accessibility",
+      "subtitle": "Телефон · iPad · Desktop · читаемость",
+      "status": "agreed",
+      "summary": "Пользователь получил прямой полевой отклик: иконка расширения непонятна, карта и маркеры слишком мелкие для части пожилых посетителей, а desktop/iPad показывают неудобную композицию. Интерфейс должен автоматически адаптироваться ко всем экранам; пользователю не нужны DevTools/Responsive Design.",
+      "details": "USER FIELD FEEDBACK — 28.11.2026:\n- A visitor pressed the diagonal two-arrow control expecting the map to become full-screen. The current icon did not communicate its actual action.\n- Another visitor asked why the control showed only two arrows; they expected the familiar four-corner/four-direction expand symbol.\n- Several older visitors found map objects/markers too small to distinguish comfortably.\n- A cruise manager viewed the site on a desktop and noticed that the map presentation differs substantially from the phone: the desktop map appears squarer and shows less usable map area. The iPad's approximately 3:4 display also shows a different composition and less content.\n- Visitors must not be expected to enable browser Responsive Design/Developer Tools. Responsive behavior is an implementation responsibility and must adapt automatically.\n\nSOURCE INSPECTION — 28.11.2026:\n- In `basana/turret-tales-preview`, branch `map-navi-interaction-build-2026-11-25`, the accessible `index.html` source has a MAP NAVI fullscreen style: app fixed to viewport with `height:100dvh`, map container `width:100%; height:100%`, a top category rail and a bottom card rail.\n- The branch includes an `orientation:landscape` CSS override, but it is a partial layout rule, not evidence of correct responsive behavior on desktop/iPad. It positions rails differently in landscape; breakpoints for wide desktop, tablet portrait/landscape, map legibility, marker/card scaling and browser viewport behavior still require design and tests.\n- Source inspection is not runtime verification. No iPhone, iPad or desktop visual test was performed; Pages deployment is not confirmed.\n\nRECOMMENDED PRIORITY (not yet implemented):\n1) Continue the new full-screen map + compact bottom card carousel as the primary route. Preserve the map as dominant; selecting/swiping a card focuses the corresponding point. Category changes replace carousel contents.\n2) Define responsive layouts by available viewport width/height and orientation, not by requiring users to change browser settings. Phone portrait, phone landscape, iPad portrait, iPad landscape and desktop wide must all be explicitly tested.\n3) Do not force the map to a square aspect ratio. Let the map occupy the available viewport/container; calculate initial bounds/zoom from the actual container dimensions and visible UI overlays, then call Leaflet invalidateSize after layout/orientation changes. Ensure important POIs are not hidden behind panels.\n4) Improve legibility: establish minimum touch targets and marker/icon sizes, reduce clutter at wide zoom levels through clustering/priority/labels, and offer readable selected-place cards/details. Do not merely enlarge every marker, which would create overlap.\n5) Replace the ambiguous diagonal two-arrow action with a standard four-corner expand icon plus explicit label/accessible name such as “Full screen map”. If it only expands the map area within the page, label that behavior accurately. On mobile browsers the page can fill the browser viewport, but browser chrome itself may remain; true installed-app/PWA fullscreen has platform constraints.\n6) A temporary fullscreen toggle on the old map is technically possible, but it duplicates work. Recommendation: do not build a throwaway intermediate layout unless a minimal, isolated fix can be done without delaying the new version. Prefer fixing the new branch's responsive behavior and using that as the next Preview.\n\nSTATUS: requirements and user observations recorded; no implementation, device test, user approval or production deployment is claimed.\n\nLIVE SITE BROWSER/CSS AUDIT — 28.11.2026:\n- Inspected the currently published `https://turrettales.de/`, navigating from landing page to Map in a desktop-sized browser.\n- Map element: `#mapDiv.map.leaflet-container`.\n- Global `.map` rule: width 100%, max-width 100%, aspect-ratio 21/9; browser inspection also found a fixed/inline 400px height on the active map element. With both width and height fixed, the aspect-ratio does not make the map responsive to available height.\n- At `@media screen and (min-width:768px)`, `.map` is assigned width 900px, max-width 900px and height 600px. No separate wider desktop breakpoint was found. This is a real 900px cap on large screens and may overflow or constrain the map on some tablet widths. It explains why desktop/iPad do not use the available viewport consistently. The report describes the current live page, not the new interaction branch.\n- This confirms a source/layout cause, but exact rendered pixel dimensions for every iPad model/rotation were not measured. No code was changed and no runtime test on the user's own devices was performed.\n\nFIX DIRECTION:\n- Remove the fixed 900px desktop width and fixed 400/600px map heights from the next version's responsive layout. Size the map from its actual available container/viewport (`width:100%; height:100%` with `100dvh`/available-height layout), with explicit viewport-aware panel space.\n- On every resize/orientation/layout transition, update Leaflet's dimensions (`invalidateSize`) and recalculate initial bounds/zoom so visible area and markers remain correct around the bottom carousel/panels.\n- Keep phone portrait, phone landscape, iPad portrait, iPad landscape and wide desktop as explicit test cases. The new interaction branch already has a full-viewport map container in source, but its landscape/desktop panel arrangement and actual map fit still need testing.",
+      "where": "User field feedback 28.11.2026; source inspection basana/turret-tales-preview branch map-navi-interaction-build-2026-11-25, index.html; live site CSS/browser audit 28.11.2026 (turrettales.de, #mapDiv)",
+      "next": "Fix responsive sizing in the isolated new MAP NAVI Preview: eliminate fixed 900px width and 400/600px map heights, use available viewport/container dimensions, recalculate Leaflet size/bounds after resize/orientation/panel changes, and test phone portrait/landscape, iPad portrait/landscape, desktop wide. Also increase legibility and replace ambiguous expand icon with four-corner fullscreen symbol + label. Avoid a duplicate intermediate layout unless a minimal isolated patch is clearly cheaper.",
+      "links": [
+        {
+          "label": "New MAP NAVI interaction branch",
+          "url": "https://github.com/basana/turret-tales-preview/tree/map-navi-interaction-build-2026-11-25"
+        },
+        {
+          "label": "Project Map",
+          "url": "https://basana.github.io/map-navi-project-map/"
+        }
+      ]
+    },
+    {
+      "id": "preview-register",
+      "group": "technical",
+      "title": "Preview — постоянный реестр",
+      "subtitle": "Адреса, commit SHA, публикация и тесты",
+      "status": "done",
+      "summary": "Создан постоянный реестр Preview. Опубликованный GPS / My Ship Preview и отдельная source-only ветка большой нижней панели записаны раздельно, чтобы больше не путать опубликованную версию с экспериментальной.",
+      "details": "Опубликованный Preview: https://basana.github.io/turret-tales-preview/ ; repo basana/turret-tales-preview ; branch main ; recorded commit 595f8df38df4e36db2f61e3002aed0528803b0ad (26 Nov 2026). README репозитория подтверждает назначение isolated GPS Follow / Free View Preview, статус Not Production и этот адрес. Пользователь сообщает, что многократно открывал и тестировал Preview. Отдельно: большая нижняя панель находится в source branch map-navi-interaction-build-2026-11-25, HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059; Pages deployment и URL этой ветки не подтверждены. Не смешивать эти две сборки. Не использовать старую публикацию turret-tales-experimental-preview как эталон.",
+      "where": "PREVIEW_REGISTER_2026-11-28.md; README.md и index.html в basana/turret-tales-preview",
+      "next": "При каждом новом обновлении Preview добавлять URL, repo/branch, полный SHA, deployment run, дату и результаты ручной проверки в PREVIEW_REGISTER_2026-11-28.md. Для полной нижней панели отдельно найти или создать подтверждённую публикацию из interaction branch — без Production.",
+      "links": [
+        {
+          "label": "Постоянный реестр Preview",
+          "url": "https://github.com/basana/map-navi-project-map/blob/main/PREVIEW_REGISTER_2026-11-28.md"
+        },
+        {
+          "label": "Открыть опубликованный Preview",
+          "url": "https://basana.github.io/turret-tales-preview/"
+        },
+        {
+          "label": "Исходный репозиторий Preview",
+          "url": "https://github.com/basana/turret-tales-preview"
+        },
+        {
+          "label": "Recorded Preview commit",
+          "url": "https://github.com/basana/turret-tales-preview/commit/595f8df38df4e36db2f61e3002aed0528803b0ad"
+        },
+        {
+          "label": "Отдельная ветка большой нижней панели",
+          "url": "https://github.com/basana/turret-tales-preview/tree/map-navi-interaction-build-2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "cruise-prospects",
+      "group": "partners",
+      "title": "Круизные компании и туроператоры — потенциальные партнёры",
+      "subtitle": "Лиды из писем Team Madlen · 01.10–02.12.2026",
+      "status": "progress",
+      "summary": "10 of 12 cruise prospects contacted. Master outreach register: 14 organizations contacted including tourism bodies, WSA inquiry and Madlen; AHI/Avalon unsent. Madlen follow-ups paused.",
+      "details": "Подтверждённые письмами Team Madlen: Emerald Cruises (Emerald Star / Emerald Destiny), Trafalgar River Cruises (Trafalgar Verity), Great Rail Journeys (MS Cara / Amadeus Riva), AmaWaterways (Unique Lahneck Castle Visit; отдельный черновик Mr Rutten), AHI Travel (MS Amadeus Star), APT, Avalon Waterways (Avalon Imagery II), Viking (Viking Gersemi). Новые outreach drafts созданы для Great Rail Journeys, Trafalgar, AHI Travel, APT и Avalon. Для Great Rail Journeys использован опубликованный trade contact trade@greatrail.com. Для Trafalgar, AHI, APT и Avalon адреса не подтверждены — черновики оставлены без адресата для отправки через официальную форму/уточнённый контакт. Проверенные ранее потенциальные обращения в Gmail: Viking (текст для официальной формы), nicko cruises, A-ROSA и Phoenix Reisen; это не подтверждает наличие отправленных писем или ответов. См. подробный реестр и статусы в POTENTIAL_CRUISE_PARTNERS_2026-12-02.md. Gate 1 Travel — письмо Madlen от 05.10.2026, Orientation Walk в Кобленце запланирован на 06.12.2026; новый черновик на английском сохранён без адресата.\n02 Dec follow-up: Gmail recipients updated: Trafalgar partnerservices@ttc.com; APT agentclub@aptouring.co.uk; Avalon agencysales@cosmos.co.uk. AHI remains without recipient; official partnerships/contact form. These are published routing contacts, not verified procurement decision makers. No emails sent.\n\n## 9. Current outreach status — 2 December 2026, 13:39 CET (audit started)\n\nGmail audit: eight exact duplicate drafts moved to Trash successfully; sent originals retained. No new messages sent by this audit. This section supersedes earlier statuses.\n\n| Recipient | Sent (CET) | Proposed follow-up if no reply |\n|---|---|---|\n| AmaWaterways | 02 Dec 11:03 | 09 Dec |\n| nicko cruises | 02 Dec 11:04 | 09 Dec |\n| Phoenix Reisen | 02 Dec 11:04 | 09 Dec |\n| A-ROSA | 02 Dec 11:04 | 09 Dec |\n| Rheinland-Pfalz Tourismus | 02 Dec 11:03 | 09 Dec |\n| Romantischer Rhein | 02 Dec 11:03 | 09 Dec |\n| WSA Rhein | 02 Dec 11:04 | 09 Dec |\n| Madlen | 01 Nov initial; 26 Nov 19:54 follow-up | 10 Dec |\n\nEight existing outreach drafts revised in place, direct https://turrettales.de link; seven addressed, AHI remains without recipient. Great Rail and Emerald retain existing addresses. Trafalgar partnerservices@ttc.com (2026 trade source), APT agentclub@aptouring.co.uk (trade publication), Avalon agencysales@cosmos.co.uk (CLIA trade directory; routing only). Gate 1: public 2024 B2B contractor contact Robin Seifert, current role unverified; Viking: public 2026 business development conference contact Mary Lee, German operations remit unverified. Drafts ask for routing to appropriate teams. AHI: https://ahitravel.com/partnerships or https://ahitravel.com/contact; direct email not verified. Gate 1 personal contact opportunity 06 Dec. Follow-up for unsent drafts: seven days after actual sending, subject to approval. No automatic sending or reminders configured.\n\nSources: https://www.travelpulse.com/news/tour-operators/trafalgar-launches-60-percent-off-travel-advisor-rate-for-2026-river-cruises ; https://travelbulletin.co.uk/agent-perks/apt-travelmarvel-announces-new-trade-positions-and-largest-ever-fam-programme ; https://www.bodensee.eu/b2b/partner/internationale-marktbearbeitung/b2b-trade-reporting/2024/gem-2024-rv-termine_ibt-london-reiseveranstalter-profile_notizen_inkl.-nachbearbeitung.pdf ; https://avoyatravel.swoogo.com/conference2026/11031476 .\n\n## 10. Sending update — 2 December 2026\n\nAfter checking Sent by recipient, six existing drafts sent successfully with explicit user authorization: Viking (1a236c6a703dd7c7), Emerald (1a236c6afd4777b8), Great Rail (1a236c6b7d70af0d), Gate 1 (1a236c6bed8246a0), Trafalgar (1a236c6c73af4a4b), APT (1a236c6cfb6242e7). Proposed follow-up 9 Dec if no reply. AHI and Avalon drafts retained pending suitable contacts. Contact request for both sent to Team Madlen (1a236c7045ac3002); proposed check 9 Dec. Total 10 of 12 cruise prospects contacted; delivery and responses unverified. No production changes.\n\n## 11. CURRENT MASTER OUTREACH REGISTER — 2 December 2026\n\nThis table supersedes all earlier status tables. Check Gmail Sent and this register before any new outreach. Sent does not mean delivered or answered. Replies not rechecked in this update; Madlen no reply to two proposals per user. Dates in 2026; follow-up dates proposed, not automatic sending.\n\n| Organization | Recipient | Sent date | Next action |\n|---|---|---|---|\n| AmaWaterways | bartrutten@amawaterways.com | 02.12 | 09.12 |\n| nicko cruises | fluss@nicko-cruises.de | 02.12 | 09.12 |\n| Phoenix Reisen | info@phoenixreisen.com | 02.12 | 09.12 |\n| A-ROSA | service@a-rosa.com | 02.12 | 09.12 |\n| Viking | mary.lee@viking.com | 02.12 | 09.12 |\n| Emerald | hello@emeraldcruises.eu | 02.12 | 09.12 |\n| Great Rail | trade@greatrail.com | 02.12 | 09.12 |\n| Gate 1 | robin.seifert@gate1travel.com | 02.12 | 09.12 |\n| Trafalgar | partnerservices@ttc.com | 02.12 | 09.12 |\n| APT | agentclub@aptouring.co.uk | 02.12 | 09.12 |\n| Rheinland-Pfalz Tourismus | info@rlp-tourismus.de | 02.12 | 09.12 |\n| Romantischer Rhein | info@romantischer-rhein.de | 02.12 | 09.12 |\n| WSA Rhein (infrastructure inquiry) | abz-koblenz@wsv.bund.de | 02.12 | 09.12 |\n| Madlen | donath@madlendonath.de; team@madlendonath.de | 01.11; 26.11; contact request 02.12 | PAUSED — no further outreach |\n| AHI | not verified | NOT SENT | independent contact search |\n| Avalon | agencysales@cosmos.co.uk (routing only) | NOT SENT | independent contact search |\n\nMadlen: no further proactive requests or partnership follow-ups; maintain normal guiding relationship. AHI/Avalon: independent contact search. Existing drafts retained. No new emails sent in this update.\n",
+      "where": "POTENTIAL_CRUISE_PARTNERS_2026-12-02.md; Gmail drafts checked 02.12.2026; Team Madlen threads 27.10–27.11.2026",
+      "next": "Check master register and Gmail Sent before every outreach. Check replies 9 December except Madlen; independent AHI/Avalon contact search.",
+      "links": [
+        {
+          "label": "Реестр потенциальных партнёров",
+          "url": "https://github.com/basana/map-navi-project-map/blob/main/POTENTIAL_CRUISE_PARTNERS_2026-12-02.md"
+        }
+      ]
+    },
+    {
+      "id": "apple-sheet-style",
+      "group": "technical",
+      "title": "MAP NAVI — Apple Sheet Style",
+      "subtitle": "Отдельная экспериментальная версия",
+      "status": "verify",
+      "summary": "GitHub HEAD: 61c005c41fad330d212ec64a036b19993d947604. Отдельный Preview не подтверждён. Не смешивать со стандартной картой или Full Panel Preview.",
+      "details": "Проверка 2 декабря 2026, 10:28 CET (начало сессии). Репозиторий basana/turret-tales-preview; рабочая ветка test/apple-sheet-refactor-GM; исходная map-navi/map-viewport-counter-layout. Коммит 4e76c31f7164a8db5c6c2b1d9a42f01e24006d7a отсутствует на GitHub (422). 61c005c — синхронизация карусели без задержки; bf65e45 — разделение жестов шторки; 3ddae92 — удаление дублирующей строки My Ship. В коде присутствуют горизонтальный свайп, вертикальное перетаскивание, сохранение/удаление корабля, время отправления и таймер. Функциональные тесты не проводились; видимость My Ship, выбор корабля, доступность кнопок и плавность шторки требуют проверки. Pages settings недоступны через API; workflows в рабочей ветке не найдены. Production, Netlify и ветки приложения не изменены.",
+      "where": "basana/turret-tales-preview / test/apple-sheet-refactor-GM",
+      "next": "Claude: найти локальный коммит 4e76c31, сравнить с remote и синхронизировать без force push. Проверить отдельную публикацию без замены старого Preview; изменение инфраструктуры только после согласования. Провести функциональные тесты, записать URL и SHA.",
+      "links": [
+        {
+          "label": "Рабочая ветка",
+          "url": "https://github.com/basana/turret-tales-preview/tree/test/apple-sheet-refactor-GM"
+        },
+        {
+          "label": "Исходная ветка",
+          "url": "https://github.com/basana/turret-tales-preview/tree/map-navi/map-viewport-counter-layout"
+        },
+        {
+          "label": "Подтверждённый SHA",
+          "url": "https://github.com/basana/turret-tales-preview/commit/61c005c41fad330d212ec64a036b19993d947604"
+        },
+        {
+          "label": "Исходный код",
+          "url": "https://github.com/basana/turret-tales-preview/blob/61c005c41fad330d212ec64a036b19993d947604/index.html"
+        },
+        {
+          "label": "История коммитов",
+          "url": "https://github.com/basana/turret-tales-preview/commits/test/apple-sheet-refactor-GM/"
+        }
+      ]
+    },
+    {
+      "id": "x-map-card-christmas-2026",
+      "group": "technical",
+      "title": "X-MAP+Card — Christmas Edition 2026",
+      "subtitle": "Christmas Markets + Postcards · separate seasonal preview",
+      "status": "progress",
+      "summary": "Сезонная навигация: рынки Кобленца и Среднего Рейна, GPS, My Ship, причалы, туалеты, аптеки, авторские открытки. Production/Netlify и Apple Sheet Style не менять.",
+      "details": "Начало 2 декабря 2026. Source map-navi-interaction-build-2026-11-25 HEAD f5f52eac2185694da9c8b659a335524721c34a3b; target feature/christmas-edition-2026. Первый этап: Рождественский режим закреплён; Classic switch и нецелевые пункты основного меню убраны; base заменён на ./ (только ветка, в фактической Pages-публикации пока не подтверждено); внешняя experimental full panel заменена локальным map-navi-full-panel.js; manifest сезонный и без production icons; отдельное имя service-worker cache; GPS в Christmas бесплатный в текущем коде, убрана звёздочка. Исходные модули для замков, вина, Premium и фотоконтента пока в index.html и не полностью исключены из загрузки. Критический риск: репозиторий содержит 31 файл верхнего уровня; множество рождественских JPG/WebP отсутствуют локально. Риск: GitHub Pages публикует отдельный configured source, не выбранную ветку автоматически — прямой Preview не подтвержден. Функции GPS / Follow / Free View / My Ship / WC / Pharmacy, тесты iPhone/iPad не подтверждены на новом Preview. Дополнительный локальный splash asset: существующий Rahmen KO kurz.webp вместо отсутствующего xmas-splash.webp. Последний HEAD 107134494e722fa39ce2b3e436d541e45fd53006. Синтаксическая проверка JS проведена: 6 inline blocks index.html и 1 block postcards.html без ошибок синтаксиса. Preview Register обновлён разделом E.\n3 декабря 2026, 11:38 CET: получены 8 оригиналов; утверждены Rhine Castles (3), Koblenz (4), поштучная продажа и объёмные рекламные композиции. Дизайн утверждён; Stripe, цены и Preview не проверены. Решения сохранены в commit c688970f78bb49a9dc7005d31df0830db6fbecd5.\nУтверждены цены: 3 EUR поштучно, 8 EUR Rhine Castles, 9 EUR Koblenz. Дедлайн Deploy 4 декабря 2026 12:00 CET, экскурсия 14:00; следующая 6 декабря. Цены внесены в commit 56bb090510b59dfb4fca341322145ae0ae592742. Stripe планируется на второй выпуск; первый только после тестирования и разрешения.\n9 декабря 2026: Stripe Sandbox подключён; три товара и ссылки созданы и проверены (3/8/9 EUR). Первая тестовая оплата 3 EUR подтверждена Stripe: paid/complete. Коммит 23b6b8805e66f3791c5d3d5136d7237ed5206c92 добавляет тестовые кнопки в postcards.html, синтаксис JS проверен. Не проверено в браузере; отдельный Preview отсутствует. Оригиналы не загружены, выбор дизайна отдельной открытки и количества не передаётся Stripe. Тип товаров Service требует уточнения. Live Stripe и Production не изменены.",
+      "where": "basana/turret-tales-preview · feature/christmas-edition-2026 · index.html, map-navi-full-panel.js, manifest.json, sw.js, postcards.html, postcards-data.json",
+      "next": "Загрузить оригиналы, настроить выбор дизайна и количества, проверить тип товара и изолированный Preview на iPhone. Реальные продажи только после отдельного разрешения.",
+      "links": [
+        {
+          "label": "Рабочая ветка",
+          "url": "https://github.com/basana/turret-tales-preview/tree/feature/christmas-edition-2026"
+        },
+        {
+          "label": "Последний подтверждённый кодовый коммит",
+          "url": "https://github.com/basana/turret-tales-preview/commit/5651df7a7bb390cf874d32856d76425a40ce034a"
+        },
+        {
+          "label": "Service-worker commit",
+          "url": "https://github.com/basana/turret-tales-preview/commit/718b8640d05efa6b0b399bdc7376784025361f1b"
+        },
+        {
+          "label": "Сезонный каталог в ветке",
+          "url": "https://github.com/basana/turret-tales-preview/blob/feature/christmas-edition-2026/postcards.html"
+        },
+        {
+          "label": "Данные открыток",
+          "url": "https://github.com/basana/turret-tales-preview/blob/feature/christmas-edition-2026/postcards-data.json"
+        },
+        {
+          "label": "Актуальный commit X-MAP+Card",
+          "url": "https://github.com/basana/turret-tales-preview/commit/0bfbb0a0cf01ebc5d40e98486a6b6faa44277a21"
+        },
+        {
+          "label": "Preview Register — статус сезонного Preview",
+          "url": "https://github.com/basana/map-navi-project-map/blob/main/PREVIEW_REGISTER_2026-11-28.md"
+        },
+        {
+          "label": "Последний коммит 2 декабря",
+          "url": "https://github.com/basana/turret-tales-preview/commit/107134494e722fa39ce2b3e436d541e45fd53006"
+        },
+        {
+          "label": "Утверждённый магазин — 3 декабря",
+          "url": "https://github.com/basana/turret-tales-preview/blob/feature/christmas-edition-2026/POSTCARDS_APPROVED_2026-12-03.md"
+        },
+        {
+          "label": "Утверждённые цены и дедлайн",
+          "url": "https://github.com/basana/turret-tales-preview/commit/56bb090510b59dfb4fca341322145ae0ae592742"
+        },
+        {
+          "label": "Stripe Sandbox — интеграция 9 декабря",
+          "url": "https://github.com/basana/turret-tales-preview/commit/23b6b8805e66f3791c5d3d5136d7237ed5206c92"
+        }
+      ]
+    },
+    {
+      "id": "platform-adaptive-ui",
+      "group": "technical",
+      "title": "MAP NAVI — Platform Adaptive UI",
+      "subtitle": "iOS Apple Style / Android Material Style",
+      "status": "plan",
+      "summary": "Единое ядро навигатора, два визуальных интерфейса. Концепция от 3 декабря 2026.",
+      "details": "Одна ссылка/QR, автоматическое определение iOS/iPadOS или Android, универсальный fallback и ручной выбор. Apple Maps Style и Google Maps / Material Style: отдельные CSS, символы, визуальные компоненты и параметры анимации. Единое ядро Leaflet, GPS, My Ship, POI, маршруты, фото, уведомления, Offline/PWA; не дублировать бизнес-логику. Сохранить независимость жестов шторки и каруселей, Peek/Nudge, верхние уведомления и доступность помощи. Apple/Google Maps API не нужны для оформления. Сначала стабилизировать независимую Apple Sheet, затем Material Style. Концепция, не реализация; тесты не проводились.",
+      "where": "Отдельная независимая разработка Apple Sheet; документация в карте проекта",
+      "next": "Стабилизировать Apple Sheet; отделить оформление от ядра; позднее реализовать Android и проверить обе платформы.",
+      "links": [
+        {
+          "label": "Техническое описание HTML",
+          "url": "https://basana.github.io/map-navi-project-map/platform-adaptive-ui.html"
+        }
+      ]
+    },
+    {
+      "id": "mosel-cycling-tourism",
+      "group": "navigation",
+      "title": "MOSEL — Cycling Tourism",
+      "subtitle": "Международный веломаршрут и региональная навигация",
+      "status": "agreed",
+      "summary": "Отдельное перспективное направление 2027: велотуризм вдоль Мозеля от Deutsches Eck в Кобленце в сторону Люксембурга и Франции.",
+      "details": "Интеграция веломаршрутов и этапов, GPS, расстояний, мест отдыха, виноделен, гастрономии, проката и ремонта велосипедов, E-Bike и размещения. Проверить официальную трассу, длину, GPX и лицензии. Учитывать международных туристов, включая нидерландский рынок и пожилых велосипедистов. Не считать функции реализованными; не задерживать текущую презентацию Калле.",
+      "where": "MAP NAVI / Mosel — перспективное направление 2027",
+      "next": "Исследовать официальные данные маршрута и подготовить отдельный план реализации после стабилизации текущей версии.",
+      "links": [
+        {
+          "label": "VisitMosel",
+          "url": "https://www.visitmosel.de/en"
+        }
+      ]
+    },
+    {
+      "id": "mosel-cycling-partners",
+      "group": "partners",
+      "title": "MOSEL — Cycling & Dutch Holiday Partners",
+      "subtitle": "Велотуроператоры, Holiday Parks и региональные организации",
+      "status": "todo",
+      "summary": "Отдельный поиск потенциальных партнёров велосипедного и нидерландского туристического рынка.",
+      "details": "Кандидаты для проверки: VisitMosel, Landal Mont Royal (Kröv), Landal Sonnenberg (Leiwen), Ferienresort Cochem (Ediger-Eller), велотуроператоры, прокат и ремонт, E-Bike, перевозка багажа, гостиницы и кемпинги. WineTourism.com — возможное пересечение винного и велосипедного туризма. Проверить владельцев, контакты, интерес и коммерческие модели. Никаких договорённостей или отправленных предложений не подтверждено.",
+      "where": "MAP NAVI / партнёрская сеть",
+      "next": "Составить отдельный проверенный реестр контактов и предложения на английском/немецком/нидерландском; согласовать перед рассылкой.",
+      "links": [
+        {
+          "label": "VisitMosel",
+          "url": "https://www.visitmosel.de/en"
+        },
+        {
+          "label": "Landal — Mosel",
+          "url": "https://www.landal.nl/bestemmingen/duitsland/moezel"
+        }
+      ]
+    },
+    {
+      "id": "wine-tourism-presentation",
+      "group": "partners",
+      "title": "Digital Wine Tourism Navigator — Rhine & Mosel",
+      "subtitle": "Англоязычное партнёрское превью",
+      "status": "done",
+      "summary": "Публичный Preview проверен.",
+      "details": "Rhine, Mosel, Winningen Light/Dark, партнёрство, Cycling Tourism и план на весну 2027. Source SHA cf97d1f0292935cef4380132ec67dcefb5c814b8; оригинальные изображения из basana/turret-tales-christmas @ a1ffe60c6b515a744df64415fc3389c73cc206f3. Chrome на Mac: 1440 px, iPhone 13 в эмуляции (390 px) и компактный экран 320 px. Проверены загрузка 13 элементов img и двух файлов EB Garamond, отсутствие горизонтального переполнения, кнопки и клавиатура в двух каруселях, свайп в эмуляции iPhone. Четыре ссылки на навигаторы вернули HTTP 200. Физический iPhone и Safari не проверялись. Публикация из Project Map main, SHA bc80b4b98baf5a6d182869127ad5dc23d8e3d94c. Pages: https://github.com/basana/map-navi-project-map/actions/runs/48043058005. Дополнение 8 декабря: добавлены авторская философия путешествий и Live Private Video Tours как планируемая платная услуга. Коммит обновления: 65dbb68bcb05eb550045725b8e0409200ac4e64e.",
+      "where": "basana/map-navi-project-map · feature/wine-tourism-presentation · /wine-tourism-preview/",
+      "next": "Утверждение презентации руководителем и проверка на физическом iPhone.",
+      "links": [
+        {
+          "label": "Открыть Preview",
+          "url": "https://basana.github.io/map-navi-project-map/wine-tourism-preview/"
+        },
+        {
+          "label": "Коммит презентации",
+          "url": "https://github.com/basana/map-navi-project-map/commit/cf97d1f0292935cef4380132ec67dcefb5c814b8"
+        },
+        {
+          "label": "GitHub Pages workflow",
+          "url": "https://github.com/basana/map-navi-project-map/actions/runs/48043058005"
+        },
+        {
+          "label": "Коммит авторского дополнения",
+          "url": "https://github.com/basana/map-navi-project-map/commit/65dbb68bcb05eb550045725b8e0409200ac4e64e"
+        }
+      ]
+    },
+    {
+      "id": "unified-regional-navigation",
+      "group": "navigation",
+      "title": "Unified Navigation — Mosel & Winningen",
+      "subtitle": "Общие элементы STANDARD NAVI и региональные карты в отдельном Preview",
+      "status": "done",
+      "summary": "Три региональные страницы в изолированном Preview. Поиск и кнопки над картой, горизонтальные карточки POI под ней.",
+      "details": "Проверен опубликованный STANDARD NAVI basana/turret-tales-preview@595f8df38df4e36db2f61e3002aed0528803b0ad (index.html совпал побайтово). Региональные страницы и ассеты: basana/turret-tales-christmas@a1ffe60c6b515a744df64415fc3389c73cc206f3. Коммит Preview 1aa51ebc74c61510075cd2af7b33cd53a413becd. Перенесены функции расстояний, компаса и слоя POI; адаптированы Follow/Free View, масштабирование, сброс и меню на существующих региональных Leaflet-картах. Chrome Mac 1440 px, iPhone 13 в эмуляции 390 px, GPS имитирован. При удалённой первой позиции маршрут остаётся видим в Free View. Маршрут Winningen сохраняет исходную пометку о схематичности. Во время публичной проверки выявлен поздний вызов Leaflet при смене вкладки Winningen. На пересоздаваемых картах отключена анимация масштаба, масштабирование сохранено. Коммит исправления: c04d6632fed797590859ebd2c21962608d60f67d. Над картой явно предлагается включить GPS. Нативный запрос браузера запускается после нажатия; при запрете страница объясняет, как изменить разрешение. Коммит: 537753d2c694c6fe4a263ae694078f17e869ede3. Обращение гида и контакты собраны в последней вкладке «Обо мне». Плавающая кнопка «К карте» открывает карту с заставки и скрывается, когда карта видна. Коммит: 8cdd530c719d05fa4c943931b076f40754d73948. Добавлены SV и шведские материалы Mosel, последняя вкладка «Обо мне» видна в меню с переносом строк, увеличена кнопка карты. Списки аптек и WC заменены снимком OSM с идентификаторами и сверенными точками Nette Toilette. Пунктир от GPS показывает ближайший объект по прямой. Chrome Mac и эмуляция iPhone, имитированный GPS в Rauental. Часы работы и дежурства не проверяются. Коммит: be69bbdf1614a4fb1e4c515011f07d958267d5cc.",
+      "where": "basana/map-navi-project-map · feature/unified-regional-navigation · GitHub Pages /unified-navigation-preview/",
+      "next": "Проверить в Safari на физическом iPhone и согласовать использование Preview в презентации.",
+      "links": [
+        {
+          "label": "Mosel",
+          "url": "https://basana.github.io/map-navi-project-map/unified-navigation-preview/mosel.html#mapPanel"
+        },
+        {
+          "label": "Winningen Light",
+          "url": "https://basana.github.io/map-navi-project-map/unified-navigation-preview/walks.html"
+        },
+        {
+          "label": "Winningen Dark",
+          "url": "https://basana.github.io/map-navi-project-map/unified-navigation-preview/walks-prospekt.html"
+        },
+        {
+          "label": "Коммит регионального Preview",
+          "url": "https://github.com/basana/map-navi-project-map/commit/1aa51ebc74c61510075cd2af7b33cd53a413becd"
+        },
+        {
+          "label": "Эталон STANDARD NAVI",
+          "url": "https://github.com/basana/turret-tales-preview/blob/595f8df38df4e36db2f61e3002aed0528803b0ad/index.html"
+        },
+        {
+          "label": "Исправление переключения вкладок Winningen",
+          "url": "https://github.com/basana/map-navi-project-map/commit/c04d6632fed797590859ebd2c21962608d60f67d"
+        },
+        {
+          "label": "Запрос разрешения GPS",
+          "url": "https://github.com/basana/map-navi-project-map/commit/537753d2c694c6fe4a263ae694078f17e869ede3"
+        },
+        {
+          "label": "«Обо мне» и кнопка «К карте»",
+          "url": "https://github.com/basana/map-navi-project-map/commit/8cdd530c719d05fa4c943931b076f40754d73948"
+        },
+        {
+          "label": "Шведский язык и ближайшие аптеки и туалеты",
+          "url": "https://github.com/basana/map-navi-project-map/commit/be69bbdf1614a4fb1e4c515011f07d958267d5cc"
+        }
+      ]
+    },
+    {
+      "id": "apple-modular-2027",
+      "group": "technical",
+      "title": "Apple Sheet — Modular Architecture 2027",
+      "subtitle": "Единое ядро и независимые модули",
+      "status": "agreed",
+      "summary": "Единое ядро и независимые модули",
+      "details": "Одна полноэкранная карта Leaflet; верхняя и нижняя шторки поверх карты, без второго главного экрана. Общие шаблоны, отдельные данные и медиабиблиотека. Модули Koblenz, Mosel, Castles, Walks, Wine, Food, Special Experiences, Ships, Shopping. Разработка и наполнение параллельно.",
+      "where": "Согласование 9 декабря 2026 — Apple Sheet Modular Architecture",
+      "next": "Сначала рабочий Core в изолированном Preview; затем подключение модулей без изменения ядра.",
+      "links": []
+    },
+    {
+      "id": "apple-connected-sheets",
+      "group": "navigation",
+      "title": "Apple Sheet Core — Connected Sheets",
+      "subtitle": "Жесты и взаимодействие",
+      "status": "agreed",
+      "summary": "Жесты и взаимодействие",
+      "details": "Верхняя шторка: тест 33/38/42% высоты, вертикальное раскрытие и горизонтальный свайп. Нижняя: навигационные карточки, независимая карусель. Выбор интересного пункта раскрывает соответствующий модуль сверху; закрытие сохраняет позицию нижней карусели. GPS, POI, Follow, Reset, туалеты и аптеки доступны; жесты не двигают карту случайно. Lazy loading и виртуализация больших коллекций.",
+      "where": "Согласование 9 декабря 2026 — Apple Sheet Modular Architecture",
+      "next": "Проверить реальные жесты, перекрытия, GPS и производительность на iPhone.",
+      "links": []
+    },
+    {
+      "id": "apple-highlight-engine",
+      "group": "commerce",
+      "title": "Highlight Engine",
+      "subtitle": "Верхняя шторка — витрина впечатлений",
+      "status": "agreed",
+      "summary": "Верхняя шторка — витрина впечатлений",
+      "details": "Автоматические контекстные предложения кафе, сувениров, услуг гида; видеоэкскурсии, дроны, Green Hell, специальные дегустации. Режим по запросу из нижней шторки приостанавливает рекламу. Навигационные сообщения приоритетны. Отбор по месту, контексту, времени, доступности и интересу. Обычная информация о винодельне остаётся снизу; специальные предложения выделяются сверху. Платные размещения обозначать прозрачно.",
+      "where": "Согласование 9 декабря 2026 — Apple Sheet Modular Architecture",
+      "next": "Реализовать типы карточек и кнопки запроса; не усложнять бронирование до договорённостей.",
+      "links": []
+    },
+    {
+      "id": "apple-partner-modules",
+      "group": "partners",
+      "title": "Partner Module System",
+      "subtitle": "Индивидуальные модули и Preview",
+      "status": "agreed",
+      "summary": "Индивидуальные модули и Preview",
+      "details": "Общий дизайн Apple Sheet; отдельный модуль для клиента, персональная демонстрационная ссылка, проверка и согласие партнёра, подключение в общий навигатор. Статусы Draft / Preview / Review / Approved / Live / Paused. Модели: обычная информация, платное размещение, referral, комиссия за организацию, собственные услуги. Weingut Kröber — гипотетический пример дегустации за комиссию, не договорённость. Если бронирование у партнёра — направлять к нему. Персональный QR и аналитика — перспективные возможности.",
+      "where": "Согласование 9 декабря 2026 — Apple Sheet Modular Architecture",
+      "next": "Подготовить шаблон партнёрского модуля; согласовать контент и коммерческие условия до публикации.",
+      "links": []
+    },
+    {
+      "id": "green-hell-2027",
+      "group": "partners",
+      "title": "Special Experiences — GREEN HELL 2027",
+      "subtitle": "Nürburgring · юбилей",
+      "status": "agreed",
+      "summary": "Nürburgring · юбилей",
+      "details": "Тизер 25–30 секунд, From Romantic Rhine to the Green Hell; отдельная карта Nordschleife в стиле навигатора с поворотами, зрительскими местами, парковками, туалетами, Storymarks, Ring-Taxi и прокатом. Первоначально Information on request. Права на фото/видео и сотрудничество требуют согласования; немецкий проект письма подготовлен, не отправлен.",
+      "where": "Согласование 9 декабря 2026 — Apple Sheet Modular Architecture",
+      "next": "Создать независимый демонстрационный модуль после Core; согласовать материалы и партнёрство.",
+      "links": []
+    },
+    {
+      "id": "paper-edition",
+      "group": "partners",
+      "title": "MAP NAVI — Paper Edition / City Flyers",
+      "subtitle": "Koblenz Christmas Markets — бумажная карта + цифровой гид",
+      "status": "agreed",
+      "summary": "Согласован самостоятельный печатный продукт для туристов, которым сложно пользоваться навигатором. Первый тираж 200, розничная цена 2 €.",
+      "details": "Первый выпуск: Koblenz Christmas Markets 2026 — Pocket Map & Digital Guide. DIN A6 148×105 мм горизонтальный, двусторонняя цветная печать 4/4, ориентир 170 г/м² матовая бумага, 200 экземпляров. Лицевая сторона: реальная карта из Navigator, семь пронумерованных рынков, улицы, Рейн/Мозель, достопримечательности, причалы, туалеты, аптеки, легенда, рабочий QR навигатора turrettales.de. Оборот: те же номера, оригинальные фотографии из Navigator и краткие английские описания: Willi-Hörter-Platz (Schängelbar — LOCAL GUIDE’S TIP: местные виноделы продают Glühwein из собственного вина), Jesuitenplatz, Am Plan, Münzplatz, Liebfrauenkirche, Josef-Görres-Platz, Zentralplatz. Список и особенности проверить перед печатью. Отдельный блок TAKE A PIECE OF KOBLENZ HOME с QR магазина авторских открыток; адрес магазина ещё не подтверждён, предпочтительна постоянная переадресация на собственном домене. Стиль: Georgia для крупных заголовков, гротеск для мелких текстов (гарнитура не утверждена), пергамент, золото, зелёный, красный и тёмный текст по оригинальному флаеру, оригинальные Cut Paper и фотографии; читаемость важнее декора. Девиз NEVER GET LOST IN KOBLENZ / Find the Christmas markets. Find your way back to your ship. Подпись Anatoly Basin, Certified Tour Guide · BVGD. Не печатать цену и по возможности сезонные даты/расписание; актуальные сведения через QR. Коммерческая модель согласована: 2 € обычная цена, 1 € для участников экскурсий, бесплатно для рекламных экземпляров и партнёров; цифровой доступ не объявлять платным или эксклюзивным без отдельного решения. Целевой бюджет печати 20–25 € за 200, срочная местная печать оценочно 40–90 € (не подтверждено); при 2 € и бюджете 25 € окупаемость печати 13 продаж. Сравнить местную экспресс-печать и онлайн, запросить цену и срок; ориентир 14 декабря не гарантирован. Эскизы обеих сторон и англоязычный промпт созданы в чате 12.12.2026, но география, QR, фото и горизонтальные пропорции требуют исправления. Подготовить PDF 300 dpi для растровых элементов, вылеты 3 мм по требованиям типографии, проверить пробный отпечаток A6. Будущая коллекция: Winningen Wine Edition, Boppard, Bacharach, Rüdesheim, Cochem. Самостоятельный печатный продукт и канал продвижения экскурсий, навигатора, открыток и партнёров; Production/Netlify не менять.\n\nУточнения 12–13.12: оригинальная красная сургучная печать ALL YEAR ROUND, ориентир 12–14 мм на лице и 10–12 мм на обороте; уменьшить все цветные плашки, заголовки, иллюстрации и рекламу открыток. Использовать реальные фотографии объектов и рынков из Navigator как временные оригиналы, затем заменить на высокое разрешение. Архитектурные миниатюры отдельно, желательно прозрачный фон, реальные здания и павильоны, не выдуманные. Маршрут Deutsches Eck (Kaiser-Wilhelm-Denkmal) → Basilika St. Kastor → Josef-Görres-Platz; возврат Firmungstraße → Rheinstraße; координаты даст Анатолий. Причалы Mosel 1–4 и Rhein 1–5 извлечь из Navigator и проверить официальную нумерацию; M/R только условные обозначения. Viking не выделять отдельно без подтверждения актуального назначения; в предыдущем поиске писем на остаток декабря подтверждения не найдено. Компании по ранее проверенным письмам: Great Rail Journeys, Emerald, Trafalgar, Gate 1; Spirit of the Rhine — запрос 25.12, причал неизвестен. Не фиксировать переменные стоянки. KD управляет 4, 5 и Rheinanlagen Mitte согласно предыдущей переписке. Магазин и оба QR — задача ChatGPT, предложенный адрес turrettales.de/postcards/ не активирован. Эскизы приняты как художественный ориентир, не как точная карта; оригиналы и печатная вёрстка ещё не готовы. Референсы: винтажный Люцерн, Kingbird Salzburg, Stuttgart Weihnachtsmarkt site map. Чеклист 26 задач опубликован отдельной страницей; отметки локальные.\n\nАнатолий — материалы: Оригинальная сургучная печать ALL YEAR ROUND (PNG, желательно прозрачный фон). | 2–3 оригинальных изображения открыток. | Координаты маршрута Deutsches Eck → St. Kastor → Görresplatz; возврат Firmungstraße → Rheinstraße. | Фото высокого разрешения только при недостаточном качестве материалов Navigator.\nChatGPT — материалы и карта: Извлечь фотографии семи рынков из Navigator. | Извлечь координаты причалов из Navigator; проверить Mosel 1–4 и Rhein 1–5 и официальные названия. | Проверить компании по письмам; не закреплять переменные стоянки за компаниями; Viking отдельно только при подтверждении актуального назначения. | Подготовить точную карту с улицами, рынками, туалетами, аптеками, причалами, достопримечательностями; проверить лицензию и атрибуцию. | Нанести предоставленный экскурсионный маршрут и путь возвращения. | Подготовить небольшие отдельные миниатюры по реальным фотографиям зданий и объектов рынков.\nChatGPT — магазин и QR: Подготовить магазин и постоянный адрес (предлагается turrettales.de/postcards/); согласовать публикацию. | Проверить доступность магазина и возможность заказа. | Создать и проверить два действительных QR: Navigator и магазин.\nChatGPT — вёрстка: Лицевая сторона: реальная карта, семь номеров рынков, легенда, девять причалов, маршруты и QR Navigator. | Оборот: семь компактных оригинальных фото и английских описаний; Schängelbar — Glühwein из собственного вина местных виноделов. | Компактный блок открыток Take a piece of Koblenz home с отдельным QR; Anatoly Basin · Certified Tour Guide · BVGD. | Georgia для крупных заголовков, гротеск для мелких текстов, пергамент, фирменные цвета, оригинальная сургучная печать; уменьшить плашки, заголовки и иллюстрации. | Подготовить редактируемый мастер-макет, отдельные стороны и PDF 1:1. | Типографский PDF с вылетами по требованиям типографии (ориентир 3 мм), растровые изображения 300 dpi. | Сравнить цены и сроки местной и онлайн-печати на 200 экземпляров. | Внести последние решения в Project Map; Production Navigator не менять без согласования.\nСовместная проверка и выпуск: Распечатать обе стороны A6 в масштабе 100% и проверить читаемость. | Проверить географию, маршруты, причалы, названия и соответствие фото. | Проверить оба QR с отпечатка. | Утвердить макет, цену и срок. | Заказать 200 экземпляров после утверждения.",
+      "where": "Project Map; обсуждение 12.12.2026",
+      "next": "Извлечь материалы и причалы из Navigator; Анатолий предоставляет печать, открытки и координаты маршрута; подготовить магазин, реальную карту и пробный PDF A6.",
+      "links": [
+        {
+          "label": "Digital Navigator",
+          "url": "https://turrettales.de/"
+        },
+        {
+          "label": "Paper Edition — чеклист 26 задач",
+          "url": "https://basana.github.io/map-navi-project-map/paper-edition/"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "core",
+      "gps"
+    ],
+    [
+      "core",
+      "poi"
+    ],
+    [
+      "core",
+      "camera"
+    ],
+    [
+      "core",
+      "map-ui"
+    ],
+    [
+      "free-premium",
+      "premium-modes"
+    ],
+    [
+      "free-premium",
+      "entitlements"
+    ],
+    [
+      "pass-products",
+      "pass-balance"
+    ],
+    [
+      "pass-products",
+      "entitlements"
+    ],
+    [
+      "stripe",
+      "entitlements"
+    ],
+    [
+      "partner-model",
+      "qr-nfc"
+    ],
+    [
+      "partner-model",
+      "partner-cards"
+    ],
+    [
+      "partner-model",
+      "coupons"
+    ],
+    [
+      "partner-model",
+      "analytics"
+    ],
+    [
+      "qr-nfc",
+      "coupons"
+    ],
+    [
+      "partner-cards",
+      "pass-balance"
+    ],
+    [
+      "partner-cards",
+      "entitlements"
+    ],
+    [
+      "coupons",
+      "analytics"
+    ],
+    [
+      "live-tours",
+      "stripe"
+    ],
+    [
+      "postcard-catalog",
+      "orders"
+    ],
+    [
+      "orders",
+      "stripe"
+    ],
+    [
+      "github-branch",
+      "audit"
+    ],
+    [
+      "github-branch",
+      "project-map"
+    ],
+    [
+      "project-map",
+      "decision-log"
+    ],
+    [
+      "project-map",
+      "claude-map"
+    ],
+    [
+      "core",
+      "github-branch"
+    ],
+    [
+      "free-premium",
+      "pass-products"
+    ],
+    [
+      "analytics",
+      "project-map"
+    ],
+    [
+      "core",
+      "spatial-architecture"
+    ],
+    [
+      "spatial-architecture",
+      "architectural-storymarks"
+    ],
+    [
+      "core",
+      "offline-navigation"
+    ],
+    [
+      "github-branch",
+      "release-tracker"
+    ],
+    [
+      "project-map",
+      "release-tracker"
+    ],
+    [
+      "partner-model",
+      "cruise-prospects"
+    ],
+    [
+      "preview-register",
+      "apple-sheet-style"
+    ],
+    [
+      "core",
+      "x-map-card-christmas-2026"
+    ],
+    [
+      "postcard-catalog",
+      "x-map-card-christmas-2026"
+    ],
+    [
+      "preview-register",
+      "x-map-card-christmas-2026"
+    ],
+    [
+      "apple-sheet-style",
+      "platform-adaptive-ui"
+    ],
+    [
+      "core",
+      "mosel-cycling-tourism"
+    ],
+    [
+      "mosel-cycling-tourism",
+      "mosel-cycling-partners"
+    ],
+    [
+      "partner-model",
+      "mosel-cycling-partners"
+    ],
+    [
+      "mosel-cycling-tourism",
+      "unified-regional-navigation"
+    ],
+    [
+      "apple-sheet-style",
+      "apple-modular-2027"
+    ],
+    [
+      "apple-modular-2027",
+      "apple-connected-sheets"
+    ],
+    [
+      "apple-connected-sheets",
+      "apple-highlight-engine"
+    ],
+    [
+      "apple-modular-2027",
+      "apple-partner-modules"
+    ],
+    [
+      "apple-partner-modules",
+      "green-hell-2027"
+    ],
+    [
+      "apple-highlight-engine",
+      "green-hell-2027"
+    ],
+    [
+      "apple-partner-modules",
+      "partner-model"
+    ],
+    [
+      "partner-model",
+      "paper-edition"
+    ],
+    [
+      "qr-nfc",
+      "paper-edition"
+    ],
+    [
+      "postcard-catalog",
+      "paper-edition"
+    ],
+    [
+      "x-map-card-christmas-2026",
+      "paper-edition"
+    ]
+  ],
+  "views": [
+    "dashboard",
+    "map",
+    "list",
+    "open",
+    "links"
+  ],
+  "activity": [
+    {
+      "date": "2026-11-22",
+      "timestamp": "2026-11-22T09:09:24+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "audit",
+      "title": "Проверен release candidate и отдельный Preview перед freeze",
+      "summary": "Candidate feature/map-navi-poi-pulse-states-2026-11-19 остаётся на 80f542b3: 33 ahead/0 behind integration, 20 ahead/0 behind PR #6, 37 ahead/1 behind current main (единственный behind commit — asset-only upload). У candidate нет PR, Preview и CI: check-runs 0, statuses 0. По исходному коду Follow/Free View/manual recenter присутствуют на main, Christmas и wine maps; Pharmacy/Toilets/full Reset — на main и Christmas; POI auto-focus — на main и Christmas; carousel пока только castles/towns. Отдельный Preview repo достиг bd7dc83; commit 5960ea4 изменил только подсказки рынков на 7 языках, Pages run 44952056944 success; <base href> всё ещё указывает на production, поэтому это не candidate Preview. PR #3 open/unmerged, GitHub mergeable=true; PR #6 open/Draft/unmerged, mergeable=true. Device tests, user approval current build и Netlify deployed не подтверждены. До freeze нужен Preview candidate и проверка на iPhone/iPad. main не менялся, merge/deploy не выполнялись.",
+      "nodeId": "release-tracker",
+      "commitUrl": "https://github.com/basana/turret-tales-christmas/commit/80f542b3d7a5c51123ff9b129b0d59374762d439"
+    },
+    {
+      "date": "2026-11-15",
+      "timestamp": "2026-11-15T16:37:18+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "preview",
+      "title": "Открыт PR #3 для Preview-проверки GPS Follow / Free View",
+      "summary": "PR #3 открыт: feature/map-navi-integration-2026-11-15 → main. GitHub подтвердил mergeable=true, mergeable_state=clean; PR не объединён. Netlify Deploy Preview URL и device tests пока не подтверждены. Не выполнять merge и production deploy.",
+      "nodeId": "release-tracker",
+      "commitUrl": "https://github.com/basana/turret-tales-christmas/pull/3"
+    },
+    {
+      "date": "2026-11-15",
+      "timestamp": "2026-11-15T16:36:58+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "integration",
+      "title": "GPS Follow / Free View перенесены в чистую integration-ветку",
+      "summary": "Создана feature/map-navi-integration-2026-11-15 от актуального main 2291e55. Перенесены Follow/Free View, ручное управление камерой и кнопка возврата к GPS. Добавлено правило приоритета: выбор аптеки/туалета передаёт камеру POI, GPS продолжает обновлять маркер, Follow возвращает слежение. Сохранена актуальная компоновка main: кнопки POI 56×56 px внизу справа; устаревшая раскладка PR #2 72×72 сверху не переносилась. Проверка: одна изменённая index.html, JS syntax check прошёл для всех 4 inline script blocks. main не изменён; merge и production deploy не выполнялись. Следующий шаг — открыть Preview и проверить на устройствах.",
+      "nodeId": "release-tracker",
+      "commitUrl": "https://github.com/basana/turret-tales-christmas/commit/e094b25e8742c151f3cc5c215c221d8a91481bb9"
+    },
+    {
+      "date": "2026-11-15",
+      "timestamp": "2026-11-15T16:33:30+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "ui-fix",
+      "title": "Исправлена адаптивная раскладка узлов карты Project Map",
+      "summary": "В project-map.html убрана фиксированная раскладка 4×2 с ограниченной высотой. Узлы теперь раскладываются по доступной ширине: несколько колонок на широком экране и одна колонка на узком; высота рассчитывается по числу узлов, связи позиционируются по новым координатам, при изменении размера окна схема перестраивается. Код опубликован в GitHub Pages; реальное отображение на iPhone ещё требует проверки.",
+      "nodeId": "project-map",
+      "commitUrl": "https://github.com/basana/map-navi-project-map/commit/fbab9e9f1704d185cb24d95580e3f20986c6d53c"
+    },
+    {
+      "date": "2026-11-15",
+      "timestamp": "2026-11-15T16:25:40+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "ui-update",
+      "title": "На Dashboard добавлены календарь по дням и журнал изменений с временем",
+      "summary": "Календарь подготовки теперь отображается непосредственно на главной панели. Журнал изменений сгруппирован по датам; новые записи показывают часы и минуты по Europe/Berlin. Даты форматируются с названием месяца словами. Старые записи без timestamp явно помечаются «время не зафиксировано»; время задним числом не придумывается. Коммит интерфейса: e29243a042bbe5013c1093a2ec876d79c39ae889.",
+      "nodeId": "project-map",
+      "commitUrl": "https://github.com/basana/map-navi-project-map/commit/e29243a042bbe5013c1093a2ec876d79c39ae889"
+    },
+    {
+      "date": "2026-11-15",
+      "timestamp": "2026-11-15T17:05:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "audit",
+      "title": "Первичный аудит GitHub: обнаружены разделённые ветки и Preview-фиксы",
+      "summary": "Application main 2291e55 содержит унификацию кнопок; GPS branch 3 ahead/1 behind относительно main; PR #2 открыт и не объединён; отдельный Preview repo содержит более поздние POI/UI fixes. Код не переносился, main не менялся, deploy не выполнялся. Подробности — в контрольном документе.",
+      "nodeId": "release-tracker"
+    },
+    {
+      "date": "2026-11-15",
+      "timestamp": "2026-11-15T16:18:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "decision",
+      "title": "Зафиксирован план переноса улучшений и релиз к первой экскурсии",
+      "summary": "Все переносы и проверки фиксируются в отдельном контрольном списке Project Map. Используем существующий репозиторий приложения и процесс GitHub → Preview → Deploy пользователем в Netlify. Цель: подготовить стабильную версию к 25 ноября, проверить live 26 ноября; первая экскурсия 27 ноября. Production main не менять без разрешения.",
+      "nodeId": "release-tracker"
+    },
+    {
+      "date": "2026-11-13",
+      "timestamp": "2026-11-13T23:04:51+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "governance",
+      "title": "В журнал Project Map добавлены точные временные метки",
+      "summary": "Верхняя панель теперь показывает дату и точное время последнего изменения; журнал форматирует новые записи по Europe/Berlin. Старые записи без временной метки остаются только с датой. Коммит интерфейса: e9d9038.",
+      "nodeId": "project-map",
+      "commitUrl": "https://github.com/basana/map-navi-project-map/commit/e9d90388de91d41302283935cd44f2c4a71e2abf"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "research",
+      "title": "Сравнены условия четырёх поставщиков офлайн-тайлов",
+      "summary": "Geoapify — предварительный фаворит для проверки PWA bulk prefetch; Thunderforest разрешает офлайн-кэш, но bulk download от €235/мес.; Stadia 100 MB mobile app, PWA не подтверждена; MapTiler bulk требует Custom plan. Провайдер не выбран.",
+      "nodeId": "offline-navigation"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "audit",
+      "title": "Обнаружен риск глобальной очистки Cache Storage в Service Worker",
+      "summary": "Текущий activate удаляет все кэши origin, кроме одного имени приложения. Требуется ограничить очистку собственным namespace, чтобы не затронуть другие GitHub Pages-проекты. Подтверждены четыре OSM tileLayer.",
+      "nodeId": "offline-navigation"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "implemented",
+      "title": "GPS Follow / Free View добавлены в актуальную ветку приложения",
+      "summary": "GPS сопровождает пользователя по умолчанию; ручной drag/zoom переводит камеру в Free View; отдельная кнопка возвращает Follow. Проверен синтаксис четырёх inline scripts; браузерный тест ещё нужен.",
+      "nodeId": "camera"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "implemented",
+      "title": "Аптека, туалеты и полный охват объединены в правую колонку",
+      "summary": "Три круглые кнопки выровнены в один вертикальный блок ниже поиска; reset получил крупную пиктограмму расходящихся стрелок. Нужна проверка на iPhone/iPad.",
+      "nodeId": "map-ui"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "decision",
+      "title": "Storymarks — отдельный переключаемый слой и расширение Premium",
+      "summary": "Пользователь может включать и выключать архитектурные знаки истории. Free получает базовый набор, Premium — больше Storymarks и дополнительные пояснения; точный объём определим после списка деталей.",
+      "nodeId": "architectural-storymarks"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "decision",
+      "title": "Утверждено направление пространственной архитектуры",
+      "summary": "Современные прозрачные голубые здания на тёплом пергаментном фоне, бордовые и охристые акценты; без неонового свечения и без стилизации под гравюру.",
+      "nodeId": "spatial-architecture"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "created",
+      "title": "Добавлен принцип Architectural Storymarks",
+      "summary": "Зафиксирована задача: использовать выбранные гидом конкретные исторически значимые детали зданий как небольшие смысловые акценты внутри современной изометрической архитектуры. Ожидается список деталей от пользователя.",
+      "nodeId": "architectural-storymarks"
+    },
+    {
+      "date": "2026-11-10",
+      "type": "updated",
+      "title": "Добавлен Dashboard",
+      "summary": "Панель показывает состояние проекта, количество разделов и связей, открытые пункты, последние изменения и решения; предусмотрено ручное обновление данных.",
+      "nodeId": "project-map"
+    },
+    {
+      "date": "2026-11-10",
+      "type": "created",
+      "title": "Создана первая версия Project Map",
+      "summary": "Добавлены интерактивная карта, список разделов, открытые задачи и ссылки. Данные отделены от HTML.",
+      "nodeId": "project-map"
+    },
+    {
+      "date": "2026-11-10",
+      "type": "verified",
+      "title": "Проверена структура карты",
+      "summary": "Проверены JSON и содержимое файлов в GitHub: 24 узла, 27 связей и 8 направлений.",
+      "nodeId": "project-map"
+    },
+    {
+      "date": "2026-11-10",
+      "type": "decision",
+      "title": "Работа остаётся в отдельной ветке",
+      "summary": "Изменения Map Navi выполняются в feature/map-navi-standard. main и действующий сайт не трогаем без отдельного согласия.",
+      "nodeId": "github-branch"
+    },
+    {
+      "date": "2026-11-10",
+      "type": "decision",
+      "title": "Карта должна учитывать реальные условия работы гида",
+      "summary": "Сначала собираем практические сценарии экскурсий, затем на их основе проектируем функции и интерфейс.",
+      "nodeId": "project-map"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "audit",
+      "title": "Проведён аудит Offline Navigation",
+      "summary": "Проверены sw.js, manifest.json и подключения карт в актуальной ветке. Выявлены ограничения текущего кэша, четыре OSM tileLayer и необходимость лицензированного источника офлайн-тайлов.",
+      "nodeId": "offline-navigation"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "document",
+      "title": "Подготовлен документ передачи контекста Claude",
+      "summary": "Создан отдельный Markdown-документ: концепция пространственной карты, три географических масштаба, 2.5D/LOD, Storymarks, текущие изменения GPS и аудит офлайн-режима, задачи для независимой оценки.",
+      "nodeId": "project-map"
+    },
+    {
+      "date": "2026-11-14",
+      "timestamp": "2026-11-14T15:53:48+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "implementation",
+      "title": "Подготовлена изолированная GPS preview-ветка",
+      "summary": "Создана preview/gps-follow-device-test-01 от актуального main, перенесён GPS Follow/Free View, сохранён sw.js v306. Открыт draft PR #2 без слияния; PR #1 закрыт из-за конфликта после более позднего коммита Claude в main. Автоматическая публикация preview пока не подтверждена.",
+      "nodeId": "camera",
+      "commitUrl": "https://github.com/basana/turret-tales-christmas/commit/2a0e8fc378cd361eea97379f0b0e7b6dc97c68a2"
+    },
+    {
+      "date": "2026-11-15",
+      "timestamp": "2026-11-15T17:07:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "implementation",
+      "title": "GPS / POI / controls интегрированы в отдельную ветку",
+      "summary": "В integration-ветке реализованы GPS Follow/Free View, возврат к GPS, приоритет выбранного POI с обработкой запроса до первого GPS fix, адаптивная верхняя правая колонка Pharmacy/Toilets/Reset на обеих картах и изоляция Service Worker cache. PR #3 обновлён. Требуются Deploy Preview и реальные проверки на iPhone/iPad; main и production не затрагивались.",
+      "nodeId": "camera",
+      "commitUrl": "https://github.com/basana/turret-tales-christmas/commit/f29ad2179d2449a7b7f8e3ec622021556b3c8dcb"
+    },
+    {
+      "date": "2026-11-16",
+      "timestamp": "2026-11-16T09:12:20+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "audit",
+      "title": "Ежедневная проверка релиза MAP NAVI",
+      "summary": "Подтверждены integration branch f29ad217 (4 ahead / 0 behind) и PR #3 open/unmerged; check runs отсутствуют. Follow/Free View подключены только к основной карте, controls — к обеим. Preview-only UI/POI refinements не перенесены; Deploy Preview, device tests, user approval и live Netlify status не подтверждены. Application main не менялся.",
+      "nodeId": "release-tracker",
+      "commitUrl": "https://github.com/basana/turret-tales-christmas/commit/f29ad2179d2449a7b7f8e3ec622021556b3c8dcb"
+    },
+    {
+      "date": "2026-11-17",
+      "timestamp": "2026-11-17T09:25:33+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "audit",
+      "title": "Ежедневная проверка релиза MAP NAVI",
+      "summary": "Новых application commits нет: main 2291e55a; integration f29ad217, 4 ahead / 0 behind. PR #3 open/unmerged, 0 reviews/comments, 0 statuses/check-runs, Deploy Preview не подтверждён. Код GPS Follow/Free View/manual recenter есть только на основной карте; Pharmacy/Toilets/Reset — на обеих; POI camera-priority/pending first fix — в integration. Отдельный Preview repo a1ea99e4 имеет успешный Pages workflow, но это не PR #3 и не device test. POI centering/toast, search/ticker, mobile-width, overlay и market-zoom fixes не перенесены. iPhone/iPad test, user approval и Netlify deployed status не подтверждены. main не менялся; merge/Deploy не выполнялись.",
+      "nodeId": "release-tracker",
+      "commitUrl": "https://github.com/basana/turret-tales-christmas/commit/f29ad2179d2449a7b7f8e3ec622021556b3c8dcb"
+    },
+    {
+      "date": "2026-11-18",
+      "timestamp": "2026-11-18T09:16:10+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "audit",
+      "title": "Ежедневная проверка релиза MAP NAVI — обнаружен draft PR #6",
+      "summary": "Application main 2291e55a не изменён. Integration f29ad217 (4 ahead / 0 behind, PR #3 open/unmerged). Новая stabilized integration 8beefce — 10 ahead / 0 behind integration, 14 ahead / 0 behind main; PR #6 open/draft. В PR #6 есть Reset state cleanup, Popup Manager, контекстные Guided Tours, частичная Christmas map layout и два исправления malformed map control strings. PR body сообщает harness results, но они не воспроизведены независимо; CI/workflow runs и device test отсутствуют. PR #3/#6 Preview, user approval и Netlify deploy не подтверждены. Отмечен заявленный pre-existing parse failure в script block 4. Main не менялся; merge/Deploy не выполнялись.",
+      "nodeId": "release-tracker",
+      "commitUrl": "https://github.com/basana/turret-tales-christmas/commit/8beefcecc1e6c5d2db5fc32e7d9f5bf58cf1a2ca"
+    },
+    {
+      "date": "2026-11-19",
+      "timestamp": "2026-11-19T09:34:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "audit",
+      "title": "Ежедневная проверка релиза MAP NAVI — PR #6 обновлён до 4c0d6d28",
+      "summary": "Application main остаётся 2291e55a. Integration f29ad217 (4 ahead / 0 behind), PR #3 open/unmerged. Stabilized integration 4c0d6d28 (13 ahead / 0 behind integration; 17 ahead / 0 behind main), PR #6 open/draft; alias fix/map-navi-xmas-poi-reset-2026-11-19 указывает на тот же SHA. По коду: GPS Follow/Free View/manual recenter только на leafletMap; Christmas map имеет отдельный GPS watch и initial fit, но не Follow/Free View. Pharmacy/Toilets/Reset controls есть на обеих картах; resetRhineMap очищает полное состояние только основной карты, xResetBtn на Christmas map только возвращает bounds. POI auto-focus/pending first fix есть на основной карте; Christmas map фокусирует активный POI при первом GPS fix. PR #6 добавляет PopupManager, partial Christmas layout, GPS panel/halo adjustments и camera priority. Full search/ticker/legend, visual toast/z-index, mobile-width и market zoom fixes не перенесены. Harness 6/6 и статические проверки указаны в PR body, но не воспроизведены независимо; script block 4 parse failure заявлена как pre-existing. 0 checks/statuses, нет integration Preview и device tests; user approval и Netlify deployment не подтверждены. Сегодняшнее окно 10:00 ещё не началось. Main не менялся; merge/Deploy не выполнялись.",
+      "nodeId": "release-tracker",
+      "commitUrl": "https://github.com/basana/turret-tales-christmas/commit/4c0d6d28c413fbc0d255cedef03091183837d188"
+    },
+    {
+      "date": "2026-11-20",
+      "timestamp": "2026-11-20T09:52:57+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "audit",
+      "title": "Ежедневная проверка релиза MAP NAVI — обнаружена более полная candidate branch",
+      "summary": "Подтверждены main 2291e55a (без изменений), integration f29ad217/PR #3 и PR #6 head 4c0d6d28. Обнаружена candidate branch feature/map-navi-poi-pulse-states-2026-11-19 HEAD 80f542b3: 33 ahead / 0 behind integration и 20 ahead / 0 behind PR #6; код включает Follow/Free View/manual recenter на main/Christmas/winery maps, POI intent priority/pending first fix, full Reset main+Christmas, POI visual states и нижнюю carousel на основной карте. Carousel пока содержит только castle/town items. Ветка не имеет PR/Preview/checks. Отдельный Preview repo e11b9997 опубликован на GitHub Pages, но не является candidate build и сохраняет base href на production. iPhone/iPad tests, user approval текущей сборки и Netlify deployed commit не подтверждены. Main не менялся; merge/Deploy не выполнялись.",
+      "nodeId": "release-tracker",
+      "commitUrl": "https://github.com/basana/turret-tales-christmas/commit/80f542b3d7a5c51123ff9b129b0d59374762d439"
+    },
+    {
+      "date": "2026-11-21",
+      "timestamp": "2026-11-21T09:35:51+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "audit",
+      "title": "Ежедневная проверка релиза MAP NAVI — Preview обновлён, candidate отстаёт от main на asset commit",
+      "summary": "Application main стал 212334d45 из-за добавления только файла Rahmen KO kurz.webp; index.html и sw.js не изменились. Candidate 80f542b3 остаётся 33 ahead integration, 20 ahead PR #6, но теперь 37 ahead / 1 behind current main из-за asset-only commit; PR/Preview/checks отсутствуют. Отдельный Preview repo обновлён до 52c0f3f; Pages run 44777266157 success. В Preview подтверждены 3-letter iPhone search autocomplete (6d89650), second market tap + persistent Christmas Follow (0dc865), departure time normalization/localStorage/iPhone zoom fix (8ca039). Preview base href по-прежнему указывает на production, прямой browser/device test не подтверждён. Отдельные POI/ship branches не входят в candidate. User approval current build и Netlify deployed не подтверждены. Main не изменялся в рамках аудита; merge/Netlify Deploy не выполнялись.",
+      "nodeId": "release-tracker",
+      "commitUrl": "https://github.com/basana/turret-tales-christmas/commit/80f542b3d7a5c51123ff9b129b0d59374762d439"
+    },
+    {
+      "date": "2026-11-23",
+      "timestamp": "2026-11-23T10:24:33+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "audit",
+      "title": "Ежедневная проверка релиза MAP NAVI — начало freeze, candidate без Preview",
+      "summary": "Candidate feature/map-navi-poi-pulse-states-2026-11-19 остаётся на 80f542b3 (последний commit 19 Nov 09:11:50 UTC): 37 ahead / 1 behind current main (asset-only), 33 ahead / 0 behind integration f29ad217, 20 ahead / 0 behind PR #6 4c0d6d28. Нет собственного PR, Preview, check-runs (0) и commit statuses (0). Отдельный Preview repo bd7dc83 имеет успешный Pages run #91, но не является candidate и сохраняет base href на production; web browser checker не смог открыть Preview. По source подтверждены Follow/Free View/manual recenter на main/Christmas/wine maps; Pharmacy/Toilets/full Reset на main/Christmas; POI auto-focus на main/Christmas; carousel только castles/towns. Search/ticker/overlay и toast/zoom/mobile fixes перенесены частично. Preview-tested, iPhone/iPad tests, current-build user approval и Netlify deployed status не подтверждены. Freeze 23–24 Nov; необходим candidate Preview и device test; user Deploy до 25 Nov, live check 26 Nov, экскурсия 27 Nov. Application main не изменён; merge/Netlify Deploy не выполнялись.",
+      "nodeId": "release-tracker",
+      "commitUrl": "https://github.com/basana/turret-tales-christmas/commit/80f542b3d7a5c51123ff9b129b0d59374762d439"
+    },
+    {
+      "date": "2026-11-24",
+      "timestamp": "2026-11-24T09:18:03+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "audit",
+      "title": "Ежедневная проверка релиза MAP NAVI — freeze не подтверждён тестами",
+      "summary": "Application main 212334d45 не изменялся (asset-only commit; index.html blob 59e4db3c). Candidate feature/map-navi-poi-pulse-states-2026-11-19 остаётся на 80f542b3; index.html blob 43cc9949, sw.js blob 5fdf2b83; 37 ahead / 1 behind main, 33 ahead integration f29ad217, 20 ahead PR #6 4c0d6d28. Candidate не имеет PR/Preview; check-runs=0, commit statuses=0. Source-level: Follow/Free View/manual recenter на main/Christmas/wine; Pharmacy/Toilets/full Reset на main/Christmas; POI auto-focus/camera intent на main/Christmas; carousel castle/town only. Search/ticker/overlay и toast/zoom/mobile fixes частичные. Найдены side branches не включённые в candidate: POI persistence 7d1a4ac (commit 259d2fa: Reset сохраняет user + nearest active POI, GPS не перетягивает камеру при активном POI); ship controls 38c8f0d (42×42); My Ship panel 3c6cc68. Отдельный Preview repo bd7dc83, Pages run #91 success, но не candidate и base href указывает на production. Browser access к Preview/Project Map/live недоступен; iPhone/iPad tests, current-build user approval и Netlify deployed commit не подтверждены. Freeze 23–24 Nov не может быть подписан без candidate Preview и device tests. User Deploy до 25 Nov, live check 26 Nov, экскурсия 27 Nov. Main не менялся; merge/Deploy не выполнялись.",
+      "nodeId": "release-tracker",
+      "commitUrl": "https://github.com/basana/turret-tales-christmas/commit/80f542b3d7a5c51123ff9b129b0d59374762d439"
+    },
+    {
+      "date": "2026-11-25",
+      "timestamp": "2026-11-25T09:42:29+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "audit",
+      "title": "Ежедневная проверка релиза MAP NAVI — Preview получил только скриншоты, candidate не проверен",
+      "summary": "Application main 212334d45 остаётся asset-only; main index blob 59e4db3c. Candidate feature/map-navi-poi-pulse-states-2026-11-19 остаётся 80f542b3; index blob 43cc9949, sw blob 5fdf2b83; compare 37 ahead / 1 behind main (asset-only), 33 ahead integration f29ad217, 20 ahead PR #6 4c0d6d28. Candidate не имеет PR, workflow runs пусты, check-runs=0, statuses=0. PR #3 open/unmerged, PR #6 open/Draft/unmerged; submitted reviews нет. Отдельный Preview repo обновлён bd7dc83 → dcdb656, но compare подтверждает только два добавленных screenshot-файла; сами изображения не удалось открыть. Preview Pages run 45484710442 success; index blob bf307ff и base href на production без изменений. Это не candidate Preview. Source-level перенос: Follow/Free View/manual recenter на main/Christmas/wine; Pharmacy/Toilets/full Reset на main/Christmas; POI auto-focus/camera priority есть; search/ticker/overlay и toast/zoom/mobile fixes частичные; carousel castle/town only. Browser/device tests, user approval и Netlify deployed commit не подтверждены; direct browser access к Project Map/Preview/live не удался. 25 Nov — deadline пользовательского Netlify Deploy; 26 Nov — live check; 27 Nov — экскурсия. Main не менялся, merge/Netlify Deploy не выполнялись.",
+      "nodeId": "release-tracker",
+      "commitUrl": "https://github.com/basana/turret-tales-christmas/commit/80f542b3d7a5c51123ff9b129b0d59374762d439"
+    },
+    {
+      "date": "2026-11-26",
+      "timestamp": "2026-11-26T09:37:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "audit",
+      "title": "Финальная ежедневная проверка MAP NAVI — найден interaction Preview 65facc6, live release не подтверждён",
+      "summary": "Application main остаётся 212334d45; candidate 80f542b3 exact HEAD подтверждён compare и не изменился (37 ahead / 1 behind main, 33 ahead integration f29ad217, 20 ahead PR #6 4c0d6d28), index blob 43cc9949, sw blob 5fdf2b83. PR #3 open/unmerged, PR #6 open/Draft/unmerged, reviews пусты; candidate statuses/check-runs пусты. В отдельном basana/turret-tales-preview обнаружена ветка map-navi-interaction-build-2026-11-25 exact SHA 65facc6, 43 ahead / 1 behind Preview main 41d2f051; index blob 46d13413 (+677/-1) и map-navi-full-panel.js blob fb82b733 (307 lines). Source содержит fullscreen main map, top categories Places/My Ship/Toilets/Pharmacy, dynamic horizontal rail, POI cards/focus; это не application candidate. base href остаётся на turrettales.de; external experimental Pages workflow существует, но run/deployment не подтверждён. CSS задаёт POI controls 84×84; module state helper coerces quarter to third. Browser Preview/Project Map/live access, iPhone/iPad tests, user approval и Netlify deployed commit не подтверждены. Deadline Deploy 25 Nov прошёл без доступного подтверждения; live check 26 Nov не подтверждён; экскурсия завтра. Main не менялся, merge/Netlify Deploy не выполнялись.",
+      "nodeId": "release-tracker",
+      "commitUrl": "https://github.com/basana/turret-tales-preview/commit/65facc6fa1f5150deb174d4fab816e3be4ae8059"
+    },
+    {
+      "date": "2026-11-28",
+      "timestamp": "2026-11-28T16:56:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "decision",
+      "title": "Зафиксирован план Mobile Performance & Weak-Network Reliability",
+      "summary": "По реальному отзыву: при плохой мобильной связи в центре Кобленца карта долго загружалась. В Project Map добавлен отдельный технический узел с поэтапным планом: измерить first-screen/network waterfall; ускорить критический путь; кэшировать оболочку и данные; продолжить responsive/lazy image pipeline; отдельно решить законное офлайн-кэширование тайлов; проверить Wi-Fi/slow network/offline на iPhone/iPad. Подтверждённое сделанное: только lazy loading 41/45 img в изолированной ветке perf/lazy-images-2026-11-27 и аудит. Реальное ускорение, tile offline и device tests не подтверждены. Claude не считается исполнителем; работа может вестись самостоятельно. Application main/Production не менять; merge и Netlify Deploy без прямого разрешения пользователя запрещены.",
+      "nodeId": "mobile-performance"
+    },
+    {
+      "date": "2026-11-28",
+      "timestamp": "2026-11-28T17:10:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "handoff",
+      "title": "Установлен протокол #checkmap и передачи контекста",
+      "summary": "Пользователь не хочет вручную контролировать ход работы и повторять контекст. В Project Map записано: #checkmap запускает самостоятельное чтение актуальной карты и продолжение с ближайшего шага; на контрольных точках обновлять карту точным handoff (сделано/не сделано, ветка/SHA, следующий шаг, блокеры, действия пользователя, ссылки). Честно учитывать ограничение: точный остаток чата не виден, новый чат самостоятельно открыть нельзя. Следующий реальный шаг по mobile performance всё ещё не выполнен: read-only диагностика Preview и критических сетевых запросов. Это запись процесса, не выполнение оптимизации.",
+      "nodeId": "mobile-performance"
+    },
+    {
+      "date": "2026-11-28",
+      "timestamp": "2026-11-28T17:22:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "audit",
+      "title": "Первая read-only диагностика Mobile Performance выполнена по Preview source",
+      "summary": "Проверена ветка basana/turret-tales-preview perf/lazy-images-2026-11-27, HEAD 0a2fea18c3ae24c4a8eb51ab8e16f33f5d45a654. index.html blob 3813c4e6bcdd7aec8cbb852164f3009963961178 (571,240 chars, 8,730 lines); внешние зависимости Leaflet CSS/JS (cdnjs), Google Fonts EB Garamond, QRCodeJS, GoatCounter; 5 OSM tileLayer initializations; base href продолжает ссылаться на turrettales.de. sw.js blob 17bf8b6b2ae85f8ce9c1cdd08eb371c348f80c8e: precache только index.html и manifest.json; на cache miss same-origin assets не записываются; cross-origin assets и OSM tiles обходят SW. Cache deletion ограничен префиксом tt-gps-preview-. Предыдущая оптимизация изображений 41/45 lazy, без srcset. Это только source audit: browser waterfall, реальная скорость/объём передачи, JS parse/execute и iPhone/iPad не измерены/не проверены. Изменений приложения не вносилось.",
+      "nodeId": "mobile-performance",
+      "commitUrl": "https://github.com/basana/turret-tales-preview/commit/0a2fea18c3ae24c4a8eb51ab8e16f33f5d45a654"
+    },
+    {
+      "date": "2026-11-28",
+      "timestamp": "2026-11-28T12:45:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "observation",
+      "title": "Уточнён сбой при плохой связи: не загружалась сама карта",
+      "summary": "Пользователь сообщил: утром при плохом интернете приложение не загрузило именно карту. Это новое наблюдение, не установленная причина. Приоритет диагностики — OSM tile requests, HTTP status/timing, параллельность запросов и поведение карты при доступной оболочке и недоступных тайлах. Также записана незавершённая задача на вт 01.12.2026: удалить из Netlify-hosted content устаревшие экскурсии/заходы и причалы 27, 28, 30 ноября. Публикация в Production только с прямого разрешения.",
+      "nodeId": "mobile-performance"
+    },
+    {
+      "date": "2026-11-28",
+      "timestamp": "2026-11-28T19:24:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "observation",
+      "title": "Полевой отзыв: понятность полноэкранного режима, читаемость и разница Phone/iPad/Desktop",
+      "summary": "Пользователь передал прямые отзывы туристов и круиз-менеджера: диагональная иконка из двух стрелок воспринимается как полноэкранное расширение, другой посетитель ожидал четыре расходящиеся стрелки; несколько пожилых посетителей не могли различить мелкие объекты; desktop и iPad показывают отличающуюся/менее полезную композицию карты по сравнению с телефоном. Проверен source branch map-navi-interaction-build-2026-11-25: уже есть full-viewport map (100dvh), category rail, bottom card rail и частичный landscape CSS, но runtime/device tests не подтверждены. Рекомендация: ускорить доработку новой версии, а не создавать дублирующую промежуточную версию; сделать отдельные адаптивные профили для phone portrait/landscape, iPad portrait/landscape и desktop; улучшить читаемость/масштаб POI; заменить control на однозначный four-corner fullscreen icon + label. Это observation/plan, не реализация и не публикация.",
+      "nodeId": "responsive-layout",
+      "commitUrl": ""
+    },
+    {
+      "date": "2026-11-28",
+      "timestamp": "2026-11-28T19:30:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "audit",
+      "title": "Проверено ограничение карты на опубликованном turrettales.de",
+      "summary": "В браузере открыт действующий turrettales.de и выполнен переход на Map. #mapDiv имеет фиксированную высоту 400px в базовом стиле; при min-width:768px CSS задаёт width/max-width 900px и height 600px. Широкого desktop breakpoint не найдено. Это подтверждает, что карта не адаптируется к широкому экрану и может превышать доступную ширину на части планшетов; aspect-ratio 21/9 не спасает при одновременно заданных фиксированных width/height. Следующий шаг — убрать fixed 900px/400px/600px sizing в новой изолированной Preview, использовать доступный viewport/container, вызывать Leaflet invalidateSize и пересчитывать bounds после resize/orientation/panel changes. Это browser/source audit, не тест на реальных iPad и не изменение кода.",
+      "nodeId": "responsive-layout"
+    },
+    {
+      "date": "2026-11-29",
+      "timestamp": "2026-11-29T18:49:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "restoration",
+      "title": "Восстановлен отдельный Full Panel Preview — подготовка публикации",
+      "summary": "Исходная сборка из basana/turret-tales-preview, ветка map-navi-interaction-build-2026-11-25, HEAD 65facc6fa1f5150deb174d4fab816e3be4ae8059, перенесена в отдельную папку Project Map Pages /full-panel-preview/. Исправлена устаревшая ссылка на JS-модуль, подготовлен отдельный manifest, восстановлены все пять состояний панели compact/quarter/third/half/full в state helpers и drag snap points. В Project Map исправлено размещение группы spatial и увеличена высота карты. GitHub Pages deployment и браузерные/device tests ещё ожидаются; Production не менялась.",
+      "nodeId": "map-ui",
+      "commitUrl": ""
+    },
+    {
+      "date": "2026-11-29",
+      "timestamp": "2026-11-29T19:05:06+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "deployment",
+      "title": "Full Panel Preview опубликован и проверен в desktop browser",
+      "summary": "GitHub Pages workflow #91 завершился успешно (17s), commit 9a03f48b2dcb4d39c7a264237b25150da0359ec4. URL https://basana.github.io/map-navi-project-map/full-panel-preview/. Desktop test: карта и маркеры отображаются, нижняя панель и handle работают, видны Places/My Ship/Toilets/Pharmacy; Toilets=12 карточек, Pharmacy=10; JS runtime errors не замечены, GPS permission не запрашивался. Открытые пункты: Places card track пуст в тесте; Carto API KEY REQUIRED watermark; My Ship saved berth и iPhone/iPad не проверены; map shift при раскрытии не подтверждён.",
+      "nodeId": "map-ui",
+      "commitUrl": "https://github.com/basana/map-navi-project-map/commit/9a03f48b2dcb4d39c7a264237b25150da0359ec4"
+    },
+    {
+      "date": "2026-11-29",
+      "timestamp": "2026-11-29T19:05:06+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "repair",
+      "title": "Исправлено отображение spatial-группы в Project Map",
+      "summary": "В renderMap добавлены координаты для группы spatial и третьего ряда; canvas/SVG увеличены до 1120px по высоте. В Project Map добавлена отдельная ссылка Full Panel Preview. JSON по-прежнему содержит 31 узел и 32 связи. Визуальная проверка графа в браузере пока не завершена.",
+      "nodeId": "spatial-architecture",
+      "commitUrl": "https://github.com/basana/map-navi-project-map/commit/9a03f48b2dcb4d39c7a264237b25150da0359ec4"
+    },
+    {
+      "date": "2026-11-29",
+      "timestamp": "2026-11-29T19:11:23+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "repair",
+      "title": "Project Map — исправлена синтаксическая ошибка, граф проверен",
+      "summary": "В index.html найдена лишняя буквальная последовательность \\\\n вне JS-строки между HTML-фрагментами календаря в renderDashboard(). Из-за неё весь inline script не разбирался. Последовательность заменена на настоящий перенос строки; inline JavaScript проходит синтаксическую проверку. GitHub Pages workflow #95 успешен (21s), commit 647972544ee02cea440fcdde1cb93004ae89bb27. Browser test 99811104-0b16-4081-b31d-e377ac8124ea: Dashboard показывает статистику; вкладка Карта отрисовывает 31 узел и 32 связи; обе spatial-карточки видны и открывают подробности; ошибок JS не замечено.",
+      "nodeId": "spatial-architecture",
+      "commitUrl": "https://github.com/basana/map-navi-project-map/commit/647972544ee02cea440fcdde1cb93004ae89bb27"
+    },
+    {
+      "date": "2026-12-02",
+      "timestamp": "2026-12-02T10:16:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "partner-research",
+      "title": "Список потенциальных круизных партнёров дополнен по письмам Team Madlen",
+      "summary": "Проверены 22 email-треда от team@madlendonath.de за последние два месяца. Восемь компаний/организаторов подтверждены в рабочих назначениях туров. Проверены Gmail drafts: существующие обращения Emerald Cruises и AmaWaterways, текст для Viking; обнаружены ранее подготовленные лиды nicko cruises, A-ROSA и Phoenix Reisen. Созданы пять новых черновиков: Great Rail Journeys (trade@greatrail.com), Trafalgar River Cruises, AHI Travel, APT и Avalon Waterways. У четырёх последних адресаты не указаны, так как надёжный email не подтверждён; отправка не производилась. Подробности: POTENTIAL_CRUISE_PARTNERS_2026-12-02.md.",
+      "nodeId": "cruise-prospects",
+      "commitUrl": ""
+    },
+    {
+      "date": "2026-12-02",
+      "timestamp": "2026-12-02T10:20:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "partner-research",
+      "title": "Добавлен Gate 1 Travel",
+      "summary": "Письмо Madlen от 5 октября: экскурсия запланирована на 6 декабря. Черновик сохранён, адресат не подтверждён.",
+      "nodeId": "cruise-prospects",
+      "commitUrl": "https://github.com/basana/map-navi-project-map/commit/2bff4000605550458b53570cae6f474a3df7f81d"
+    },
+    {
+      "date": "2026-12-02",
+      "timestamp": "2026-12-02T10:28:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "audit",
+      "title": "Apple Sheet Style — отдельная запись",
+      "summary": "HEAD подтверждён; 4e76c31 отсутствует (422). Статическая проверка частичная; runtime и Preview не подтверждены. Обновление карты проекта разрешено пользователем.",
+      "nodeId": "apple-sheet-style",
+      "commitUrl": "https://github.com/basana/turret-tales-preview/commit/61c005c41fad330d212ec64a036b19993d947604"
+    },
+    {
+      "date": "2026-12-02",
+      "timestamp": "2026-12-02T13:58:56+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "implementation",
+      "title": "X-MAP+Card — первая изоляция рождественской ветки",
+      "summary": "Начальная проверка: обе ветки HEAD f5f52eac... identical. Изоляция изменений в feature/christmas-edition-2026. Коммиты: 6718d15c, ad3d1710, 0e667afb, 5651df7a, 718b8640; после этого также 851df5bd, 5f9a6031, 8e9b309e, 7090e9a2, 0bfbb0a0. Созданы manifest каталога и интерфейс заказа через WhatsApp/email, каталог пуст до загрузки оригиналов. Production/Netlify и Apple Sheet Style не менялись. GitHub Pages branch Preview и device tests не подтверждены. Время обновления подтверждено 13:58:56 CET, 2 декабря 2026.",
+      "nodeId": "x-map-card-christmas-2026",
+      "commitUrl": "https://github.com/basana/turret-tales-preview/commit/0bfbb0a0cf01ebc5d40e98486a6b6faa44277a21"
+    },
+    {
+      "date": "2026-12-02",
+      "timestamp": "2026-12-02T14:00:09+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "audit",
+      "title": "X-MAP+Card — синтаксическая проверка и отдельный Preview Register",
+      "summary": "Источник X-MAP+Card HEAD 107134494e722fa39ce2b3e436d541e45fd53006; исправлен сезонный splash на существующий локальный WebP. Из GitHub повторно прочитаны index.html, postcards.html, postcards-data.json и карта проекта. Все 7 inline JS-блоков синтаксически компилируются; каталог 0 товаров до оригиналов. Source branch НЕ подтверждён как опубликованный GitHub Pages Preview; UI/GPS/iPhone/iPad не тестировались. Дата и местное время записи проверены: 2 декабря 2026 14:00:09 CET. Preview Register обновлён отдельно.",
+      "nodeId": "x-map-card-christmas-2026",
+      "commitUrl": "https://github.com/basana/turret-tales-preview/commit/107134494e722fa39ce2b3e436d541e45fd53006"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "decision",
+      "title": "Platform Adaptive UI — архитектурная концепция",
+      "summary": "Одна ссылка/QR, автоматическое определение iOS/iPadOS или Android, универсальный fallback и ручной выбор. Apple Maps Style и Google Maps / Material Style: отдельные CSS, символы, визуальные компоненты и параметры анимации. Единое ядро Leaflet, GPS, My Ship, POI, маршруты, фото, уведомления, Offline/PWA; не дублировать бизнес-логику. Сохранить независимость жестов шторки и каруселей, Peek/Nudge, верхние уведомления и доступность помощи. Apple/Google Maps API не нужны для оформления. Сначала стабилизировать независимую Apple Sheet, затем Material Style. Концепция, не реализация; тесты не проводились.",
+      "nodeId": "platform-adaptive-ui"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "decision",
+      "title": "Выделено направление Mosel Cycling Tourism & Partnerships",
+      "summary": "По запросу пользователя добавлены отдельные узлы навигации и поиска партнёров. Реализация и рассылка не начаты.",
+      "nodeId": "mosel-cycling-tourism"
+    },
+    {
+      "date": "2026-12-08",
+      "timestamp": "2026-12-08T11:45:25+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "decision",
+      "title": "Wine Tourism Navigator — страница и локальные тесты готовы",
+      "summary": "Страница и локальные тесты готовы. Публичный Preview ожидает публикации.",
+      "nodeId": "wine-tourism-presentation"
+    },
+    {
+      "date": "2026-12-08",
+      "timestamp": "2026-12-08T11:46:50+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "decision",
+      "title": "Wine Tourism Navigator — публичный Preview проверен",
+      "summary": "Публичный Preview проверен. Публикация из Project Map main, SHA bc80b4b98baf5a6d182869127ad5dc23d8e3d94c. Pages: https://github.com/basana/map-navi-project-map/actions/runs/48043058005.",
+      "nodeId": "wine-tourism-presentation"
+    },
+    {
+      "date": "2026-12-08",
+      "timestamp": "2026-12-08T13:06:11+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "decision",
+      "title": "Wine Tourism Navigator — авторское дополнение",
+      "summary": "Добавлены два авторских блока. Live Private Video Tours обозначены как планируемая платная услуга.",
+      "nodeId": "wine-tourism-presentation"
+    },
+    {
+      "date": "2026-12-08",
+      "timestamp": "2026-12-08T13:22:34+01:00",
+      "timeZone": "Europe/Berlin",
+      "type": "decision",
+      "title": "STANDARD NAVI — региональные карты в отдельном Preview",
+      "summary": "Три региональные страницы в изолированном Preview. Поиск и кнопки над картой, горизонтальные карточки POI под ней.",
+      "nodeId": "unified-regional-navigation"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "decision",
+      "title": "Apple Sheet — Modular Architecture 2027",
+      "summary": "Согласованы единое ядро, связанные шторки, независимые партнёрские модули, Highlight Engine и Special Experiences. Реализация и тестирование предстоят.",
+      "nodeId": "apple-modular-2027"
+    },
+    {
+      "date": "2026-12-12",
+      "timeZone": "Europe/Berlin",
+      "title": "Согласована MAP NAVI — Paper Edition",
+      "summary": "Двусторонняя карта A6, 200 экземпляров, 2 € розница / 1 € экскурсанты / бесплатные рекламные экземпляры; два QR, авторские фото, Schängelbar как совет гида. Эскизы не готовы к печати. Целевой бюджет 20–25 €.",
+      "nodeId": "paper-edition",
+      "type": "decision"
+    },
+    {
+      "date": "2026-12-13",
+      "timeZone": "Europe/Berlin",
+      "title": "Paper Edition — уточнённый дизайн и чеклист",
+      "summary": "Georgia + гротеск, оригинальная сургучная печать, реальные объекты и фото, маршруты, девять причалов, магазин и два QR, распределение 26 задач.",
+      "nodeId": "paper-edition",
+      "type": "decision"
+    }
+  ],
+  "decisions": [
+    {
+      "date": "2026-11-15",
+      "timestamp": "2026-11-15T16:18:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "title": "Существующий MAP NAVI остаётся резервной рабочей версией",
+      "summary": "Исправления обычных карт и навигации переносятся в текущий репозиторий basana/turret-tales-christmas отдельной веткой. Трёхуровневая пространственная навигация и Storymarks не являются условием готовности к первой экскурсии. Пользователь сохраняет контроль над Deploy в Netlify.",
+      "nodeId": "release-tracker"
+    },
+    {
+      "date": "2026-11-13",
+      "timestamp": "2026-11-13T23:04:32+01:00",
+      "timeZone": "Europe/Berlin",
+      "title": "Стандарт временных меток Project Map",
+      "summary": "Для каждой новой записи activity и decisions сохраняются timestamp в ISO 8601 с часовым смещением и timeZone Europe/Berlin. Для технических изменений обязательно указывать commit SHA или ссылку на коммит. Старые записи без времени остаются помеченными только датой — точное время задним числом не выдумывается.",
+      "nodeId": "project-map"
+    },
+    {
+      "date": "2026-11-13",
+      "title": "Актуальный код туристического приложения — отдельная ветка в его собственном репозитории",
+      "summary": "Работа над текущим приложением ведётся в basana/turret-tales-christmas/feature/map-navi-gps-follow-01. Старая копия в rhein-guide-publicD_A остаётся средой спецификации и прототипа; main действующего сайта не изменяется.",
+      "nodeId": "github-branch"
+    },
+    {
+      "date": "2026-11-13",
+      "title": "Управление и уровни доступа Architectural Storymarks",
+      "summary": "Storymarks работают как отдельный включаемый/выключаемый слой. В Free доступен базовый набор, в Premium — расширенный набор и более подробное раскрытие исторических деталей. Количественные лимиты пока не фиксируем.",
+      "nodeId": "architectural-storymarks"
+    },
+    {
+      "date": "2026-11-13",
+      "title": "Architectural Storymarks",
+      "summary": "Вместо случайного декора использовать выбранные гидом реальные детали зданий, которые несут важный исторический смысл. Список деталей подготовит пользователь.",
+      "nodeId": "architectural-storymarks"
+    },
+    {
+      "date": "2026-11-13",
+      "title": "Визуальный язык пространственной архитектуры",
+      "summary": "Архитектура остаётся современной и прозрачной; композиция использует палитру MAP NAVI — тёплый пергамент, приглушённые голубые здания, бордовые и охристые акценты, без неонового свечения.",
+      "nodeId": "spatial-architecture"
+    },
+    {
+      "date": "2026-11-10",
+      "title": "Не менять main",
+      "summary": "Разработка и тестирование ведутся в отдельной ветке feature/map-navi-standard.",
+      "nodeId": "github-branch"
+    },
+    {
+      "date": "2026-11-10",
+      "title": "Сначала реальные сценарии гида",
+      "summary": "Функции и интерфейс должны исходить из конкретных ситуаций на экскурсиях, а не из абстрактного списка возможностей.",
+      "nodeId": "project-map"
+    },
+    {
+      "date": "2026-11-10",
+      "title": "Разделять решение, реализацию и проверку",
+      "summary": "Согласовано не означает реализовано; коммит не означает проверено в браузере; проверка не означает принятие результата.",
+      "nodeId": "decision-log"
+    },
+    {
+      "date": "2026-11-10",
+      "title": "Карта Claude пока отдельно",
+      "summary": "Используем её как пример, но не импортируем содержание без отдельного согласования.",
+      "nodeId": "claude-map"
+    },
+    {
+      "date": "2026-11-13",
+      "title": "Совместная работа с Claude через раздельные задачи и ветки",
+      "summary": "Claude может независимо анализировать концепцию и предлагать решения. Не редактировать один и тот же файл одновременно; изменения сначала проверять по отдельным веткам и diff. Live main не трогать.",
+      "nodeId": "claude-map"
+    },
+    {
+      "date": "2026-11-14",
+      "timestamp": "2026-11-14T15:53:48+01:00",
+      "timeZone": "Europe/Berlin",
+      "title": "Для GPS preview сохраняется правая верхняя колонка кнопок",
+      "summary": "Для тестовой версии оставляем аптеку, туалет и полный охват карты справа сверху, ниже поиска. Нижнее расположение из коммита Claude от 14.11.2026 не переносим в preview, поскольку оно противоречит ранее согласованному требованию. Main не изменяется.",
+      "nodeId": "map-ui"
+    },
+    {
+      "date": "2026-11-28",
+      "timestamp": "2026-11-28T16:56:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "title": "Слабая мобильная связь — критический критерий надёжности MAP NAVI",
+      "summary": "Сначала измерять и устранять задержку первого экрана/карты; изображения оптимизировать отдельно; offline map tiles реализовывать только с разрешённым провайдером. Проверка при Wi-Fi, медленной и отсутствующей сети становится обязательным критерием. Claude не считается активным исполнителем; работа ведётся в отдельных Preview-ветках. Production/main не менять, Deploy — только по прямому разрешению пользователя.",
+      "nodeId": "mobile-performance"
+    },
+    {
+      "date": "2026-11-28",
+      "timestamp": "2026-11-28T17:10:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "title": "#checkmap и обязательная передача контекста между чатами",
+      "summary": "Команда пользователя #checkmap означает: самостоятельно перечитать актуальную Project Map, восстановить состояние проекта и продолжить с ближайшего конкретного шага без просьбы к пользователю пересказывать историю. Перед завершением рабочего этапа/чата обновлять Project Map краткой handoff-записью: цель; что фактически сделано и проверено; что не сделано; точные repo/branch/commit SHA; следующий исполнительский шаг; блокеры; необходимые действия пользователя; ссылки. Не смешивать план, commit, runtime/device test, user approval и deploy. Пользователь не должен выполнять роль надсмотрщика. Ограничение: модель не имеет надёжного индикатора скорого исчерпания чата и не может сама открыть новый чат; поэтому handoff выполнять на естественных контрольных точках и при явной просьбе продолжить/перейти в новый чат. Production/main не менять, merge/Deploy только с прямого разрешения.",
+      "nodeId": "project-governance"
+    },
+    {
+      "date": "2026-11-28",
+      "timestamp": "2026-11-28T12:45:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "title": "Netlify credits: изменение данных и Production Deploy — разные операции",
+      "summary": "Само редактирование/удаление записей в данных не является отдельным тарифицируемым событием. По актуальной документации Netlify для credit-based plans успешный Production Deploy стоит 15 credits; Deploy Preview/branch deploy — 0 deploy credits. Build minutes не тарифицируются отдельной строкой на этой модели. Тариф и остаток кредитов конкретной команды не проверены. Перед Production Deploy необходимо явное разрешение пользователя.",
+      "nodeId": "release-tracker"
+    },
+    {
+      "date": "2026-11-28",
+      "timestamp": "2026-11-28T19:24:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "title": "Responsive design и читаемость обязательны на всех устройствах",
+      "summary": "По реальному отзыву посетителей: карта, POI и управление должны автоматически адаптироваться к телефону, iPad и desktop; пользователь не должен включать Responsive Design в браузере. Иконка расширения должна однозначно обозначать полноэкранную карту (четыре угла/направления и понятная подпись). Для пожилых посетителей требуется лучшая читаемость карты и объектов. Приоритет — новая полноэкранная карта с нижней каруселью; промежуточную версию старого интерфейса не строить, если она дублирует работу.",
+      "nodeId": "responsive-layout"
+    },
+    {
+      "date": "2026-12-03",
+      "timestamp": "2026-12-03T11:38:00+01:00",
+      "timeZone": "Europe/Berlin",
+      "title": "X-MAP+Card: утверждён дизайн магазина",
+      "summary": "8 оригиналов, наборы 3 и 4, поштучная продажа, рекламные композиции. Цены и Stripe ожидаются.",
+      "nodeId": "x-map-card-christmas-2026"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "decision",
+      "title": "Apple Sheet — Modular Architecture 2027",
+      "summary": "Согласованы единое ядро, связанные шторки, независимые партнёрские модули, Highlight Engine и Special Experiences. Реализация и тестирование предстоят.",
+      "nodeId": "apple-modular-2027"
+    },
+    {
+      "date": "2026-12-12",
+      "timeZone": "Europe/Berlin",
+      "title": "Согласована MAP NAVI — Paper Edition",
+      "summary": "Двусторонняя карта A6, 200 экземпляров, 2 € розница / 1 € экскурсанты / бесплатные рекламные экземпляры; два QR, авторские фото, Schängelbar как совет гида. Эскизы не готовы к печати. Целевой бюджет 20–25 €.",
+      "nodeId": "paper-edition"
+    },
+    {
+      "date": "2026-12-13",
+      "timeZone": "Europe/Berlin",
+      "title": "Paper Edition — уточнённый дизайн и чеклист",
+      "summary": "Georgia + гротеск, оригинальная сургучная печать, реальные объекты и фото, маршруты, девять причалов, магазин и два QR, распределение 26 задач.",
+      "nodeId": "paper-edition"
+    }
+  ],
+  "releaseSchedule": [
+    {
+      "date": "2026-11-15",
+      "time": "15:00–17:00",
+      "task": "Первичный аудит веток и Preview, определение безопасной базы интеграции. Выполнено частично: аудит GitHub зафиксирован; перенос не начат."
+    },
+    {
+      "date": "2026-11-16",
+      "time": "10:00–12:00",
+      "task": "Проверить конфигурацию Netlify и актуальные ветки; определить точную базу интеграции."
+    },
+    {
+      "date": "2026-11-16",
+      "time": "13:00–16:00",
+      "task": "Перенести GPS Follow / Free View и ручной возврат к GPS в отдельную интеграционную ветку."
+    },
+    {
+      "date": "2026-11-17",
+      "time": "10:00–13:00",
+      "task": "Проверить Pharmacy / Toilets / Reset controls в Preview интеграционной ветки. Код уже перенесён в PR #3; Preview и device test пока не подтверждены."
+    },
+    {
+      "date": "2026-11-17",
+      "time": "14:00–16:00",
+      "task": "Проверить POI auto-focus и приоритет камеры выбранного POI. Код pending first fix уже в PR #3; проверка ожидает доступного Preview."
+    },
+    {
+      "date": "2026-11-18",
+      "time": "10:00–13:00",
+      "task": "Частично отражено в PR #6: Christmas map layout, GPS panel sizing и GPS halo изменены. Полный search/ticker/legend, visual toast/z-index и market zoom Preview fixes не подтверждены в приложении; PR остаётся draft, runtime/device test отсутствует."
+    },
+    {
+      "date": "2026-11-18",
+      "time": "14:00–16:00",
+      "task": "PR #6 body сообщает harness Reset 6/6, Popup Manager 6/6 и статические syntax checks; независимое воспроизведение отсутствует. Script block 4 parse failure заявлена как pre-existing. CI/browser/iPhone/iPad checks не подтверждены."
+    },
+    {
+      "date": "2026-11-19",
+      "time": "10:00–12:00",
+      "task": "План: получить интеграционный Preview PR #6/PR #3 и проверить GPS Follow / Free View. На аудите 09:34 Preview URL отсутствует; runtime/device test заблокирован."
+    },
+    {
+      "date": "2026-11-19",
+      "time": "13:00–15:00",
+      "task": "План: проверить POI auto-focus, Reset и приоритет камеры. Код подтверждён чтением PR #6; обнаружено, что полный Reset реализован только на основной карте, а Christmas map Reset только возвращает bounds. Runtime test ожидает Preview."
+    },
+    {
+      "date": "2026-11-20",
+      "time": "10:00–12:00",
+      "task": "Проверить карту Koblenz / castles на iPhone в портретной ориентации."
+    },
+    {
+      "date": "2026-11-20",
+      "time": "13:00–15:00",
+      "task": "Проверить iPad в горизонтальной ориентации."
+    },
+    {
+      "date": "2026-11-21",
+      "time": "10:00–12:00",
+      "task": "План: проверить карту рынков и остальные применимые карты. На аудите 09:35:51 рабочее окно 10:00–12:00 ещё не началось; отдельный Preview Pages build опубликован, но runtime/device test не подтверждён."
+    },
+    {
+      "date": "2026-11-22",
+      "time": "10:00–12:00",
+      "task": "Полный повторный тест и исправление блокирующих дефектов."
+    },
+    {
+      "date": "2026-11-23",
+      "time": "10:00–12:00",
+      "task": "Freeze day 1: candidate 80f542b3 remains unchanged; no candidate PR/Preview/checks/device tests. Freeze not signed off."
+    },
+    {
+      "date": "2026-11-24",
+      "time": "10:00–12:00",
+      "task": "Final freeze check: candidate 80f542b3 still has no Preview, 0 checks/statuses and no iPhone/iPad tests; side-branch fixes remain separate. Do not approve release until exact candidate Preview and device tests exist."
+    },
+    {
+      "date": "2026-11-25",
+      "time": "10:00–12:00",
+      "task": "Дедлайн пользовательского Netlify Deploy прошёл. На финальном аудите 26 Nov доступные GitHub данные не подтверждают факт Deploy или deployed commit; не утверждать, что Deploy точно не выполнялся."
+    },
+    {
+      "date": "2026-11-26",
+      "time": "10:00–11:00",
+      "task": "Live check: статус Netlify и deployed commit не удалось проверить через доступные данные; прямой live-site fetch недоступен. Пользователь должен проверить live на iPhone/iPad и зафиксировать deployed commit до экскурсии."
+    },
+    {
+      "date": "2026-11-27",
+      "time": "До экскурсии",
+      "task": "Первая экскурсия. Использовать только ту опубликованную версию, которую пользователь лично проверил на устройстве; не вносить новые изменения в день экскурсии."
+    }
+  ]
+}
