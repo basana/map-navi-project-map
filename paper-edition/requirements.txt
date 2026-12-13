@@ -1,0 +1,6 @@
+qrcode==8.2
+zxing-cpp==3.2.2
+networkx==3.7
+shapely==2.2.0
+PyMuPDF==1.26.6
+Pillow
