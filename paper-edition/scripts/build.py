@@ -3,10 +3,10 @@ from pathlib import Path
 import qrcode,subprocess,fitz,zxingcpp
 from PIL import Image
 from html import escape
-red='#862f3c';ink='#183e37';gold='#b58639';paper='#fcf5e4';blue='#22526a'
+red='#8b2934';ink='#183e37';gold='#b58639';paper='#f7efdf';blue='#28566a'
 def start():
  global out
- out=['<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="154mm" height="111mm" viewBox="0 0 154 111" font-family="Liberation Sans" fill="'+ink+'"><defs><clipPath id="crop"><rect y="14" width="115" height="85"/></clipPath></defs>']
+ out=['<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="154mm" height="111mm" viewBox="0 0 154 111" font-family="Liberation Sans" fill="'+ink+'"><defs><clipPath id="crop"><rect y="12" width="154" height="88"/></clipPath></defs>']
  rect(0,0,154,111,paper)
 def add(s):out.append(s)
 def group(n):add(f'<g id="{n}" inkscape:groupmode="layer" inkscape:label="{n}">')
@@ -14,7 +14,7 @@ def end():add('</g>')
 def rect(x,y,w,h,c):add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}"/>')
 def txt(x,y,s,z=2.5,c=ink,a='start',b=0,ser=False,halo=False,rot=0):
  f='Georgia, Noto Serif' if ser else 'Liberation Sans'
- h='stroke="#fcf5e4" stroke-width=".85" paint-order="stroke" stroke-linejoin="round"' if halo else ''
+ h='stroke="#f7efdf" stroke-width=".85" paint-order="stroke" stroke-linejoin="round"' if halo else ''
  add(f'<text transform="translate({x} {y}) rotate({rot})" font-family="{f}" font-size="{z}" fill="{c}" text-anchor="{a}" font-weight="{700 if b else 400}" {h}>{escape(str(s))}</text>')
 def path(a,c='none',s='none',w=0,d=''):
  coords=' '.join(f'{x:.3f},{y:.3f}' for x,y in a)
@@ -41,11 +41,11 @@ group('Rivers')
 for w in water:
  for g in getattr(w,'geoms',[w]):
   if g.geom_type=='Polygon':
-   path(g.exterior.coords,'#bcd8d7')
+   path(g.exterior.coords,'#a9cbd0')
    for ring in g.interiors:path(ring.coords,paper)
 end()
 group('Parks')
-for a in green:path(a,'#cdd7b7')
+for a in green:path(a,'#dbe1bf')
 end()
 group('Streets')
 for a,h,n in roads:
@@ -55,7 +55,7 @@ group('Buildings')
 for b in build:
  for g in getattr(b,'geoms',[b]):
   if g.geom_type=='Polygon' and g.area>.05:
-   path(g.exterior.coords,'#dfcdb1')
+   path(g.exterior.coords,'#dfd0b9')
    for r in g.interiors:path(r.coords,paper)
 end()
 group('Squares')
@@ -76,9 +76,9 @@ path(line.coords,s=paper,w=1.05)
 path(line.coords,s=red,w=.52,d='stroke-dasharray="1.25 1"')
 end()
 group('Labels')
-for x,y,s,r in [(40,34,'M O S E L L E',-6),(105,72,'R H I N E',-78)]:
+for x,y,s,r in [(40,34,'M O S E L L E',-6),(108,60,'R H I N E',0)]:
  txt(x,y,s,3.3,blue,'middle',1,True,False,r)
-for x,y,s,r in [(42,47,'Peter-Altmeier-Ufer',-6),(84,81,'Konrad-Adenauer-Ufer',-78),(56,63,'Firmungstraße',15),(70,53,'Kastorhof',-5)]:
+for x,y,s,r in [(42,47,'Peter-Altmeier-Ufer',-6),(84,81,'Konrad-Adenauer-Ufer',-78),(57,62.5,'Firmungstraße',15),(70,53,'Kastorhof',-5)]:
  txt(x,y,s,2.15,ink,'middle',0,False,True,r)
 txt(89,20,'Deutsches Eck',2.8,ink,'end',1,True,True)
 txt(81,44,'Basilika St. Kastor',2.6,ink,'end',1,True,True)
@@ -87,7 +87,7 @@ path([(10,22),(8,29),(10,27),(12,29),(10,22)],ink)
 end()
 group('Services')
 for x,y,k in poi:
- if x<7 or y>96:continue
+ if x<7 or x>99 or y>96:continue
  if k=='pharmacy':badge(x,y,'+',ink,1.95)
  elif k=='office':badge(x+5,y,'i',blue,1.95)
  elif (87.8<x<89 or 83<x<85 or 36<x<37):
@@ -96,7 +96,7 @@ for x,y,k in poi:
   rect(x-2.35,y-1.55,4.7,3.1,blue);txt(x,y+.72,'WC',2.05,'white','middle',1)
 end()
 group('Miniatures')
-for i,(x,y,n) in enumerate([(43,75,'Schängelbar'),(46,59,'Rathaus'),(28,74,'Pyramid'),(22,51,'Mühlenschänke'),(34,59,'Liebfrauenkirche'),(65,78,'Historiensäule'),(31,83,'Forum Confluentes, carousel, wheel'),(51,71,'Nativity – position pending'),(94,30,'Kaiser-Wilhelm-Denkmal'),(86,48,'St. Kastor')]):
+for i,(x,y,n) in enumerate([(41,73,'Schängelbar'),(48,53,'Rathaus'),(27,76,'Pyramid'),(21,48,'Mühlenschänke'),(35,50,'Liebfrauenkirche'),(65,81,'Historiensäule'),(31,83,'Forum Confluentes, carousel, wheel'),(51,71,'Nativity – position pending'),(94,30,'Kaiser-Wilhelm-Denkmal'),(86,48,'St. Kastor')]):
  add(f'<g id="mini-{i+1}" transform="translate({x} {y}) scale(1)"><title>{n}</title><path d="M0 -1.9L1.7 0 0 1.9 -1.7 0Z" fill="{gold}" stroke="{paper}" stroke-width=".35"/></g>')
 end()
 group('Markets')
@@ -104,21 +104,21 @@ for j,g in enumerate(areas):
  x,y=g.centroid.coords[0]
  if j==6:y-=2.7
  badge(x,y,j+1)
-txt(52,78,'Nativity · Rathaus',2.1,ink,'middle',1,False,True)
+for n,(x,y) in zip(names,[(44,77),(51,58.5),(21.5,70),(15,52.5),(35,55.3),(68,78),(31,93)]):
+ txt(x,y,n,2.38,'#443a32','middle',1,False,True)
+txt(49,80,'Nativity · Rathaus',2.15,ink,'middle',1,False,True)
 end();end()
 group('Key')
-rect(114,14,40,85,ink)
-txt(117,20,'THE MARKETS',2.85,'#f5d490',b=1,ser=True)
-for j,n in enumerate(names):
- y=25+5.35*j
- badge(119,y,j+1,red,1.95);txt(122,y+.8,n,2.5,'white',b=1)
-txt(132,65,'SCAN FOR THE GUIDE',2.2,'#f5d490','middle',1)
-qr(120,67)
-txt(132,95,'turrettales.de',2.7,'white','middle',1)
+rect(118,57,30,40,paper)
+rect(118,57,30,.4,gold)
+txt(133,62,'DIGITAL GUIDE',2.8,red,'middle',1,True)
+qr(121,64)
+txt(133,92,'Scan to explore',2.55,ink,'middle',1)
+txt(133,95.3,'turrettales.de',2.3,ink,'middle')
 end()
 group('Header')
-txt(7,11,'KOBLENZ CHRISTMAS MARKETS 2026',4.25,red,b=1,ser=True)
-txt(147,10.6,'Pocket Map & Digital Guide',2.9,ink,'end',1)
+txt(7,9.7,'KOBLENZ  ·  CHRISTMAS MARKETS 2026',4.05,'#782b35',b=1,ser=True)
+txt(147,9.6,'Pocket Map & Digital Guide',2.9,ink,'end',1)
 end()
 group('Legend')
 path([(7,102.8),(13,102.8)],s=red,w=.5,d='stroke-dasharray="1 1"')

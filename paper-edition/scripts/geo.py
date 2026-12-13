@@ -11,7 +11,7 @@ def rel(i):
 names=['Willi-Hörter-Platz','Jesuitenplatz','Am Plan','Münzplatz','Liebfrauenkirche','Josef-Görres-Platz','Zentralplatz']
 pins=[(7.59836,50.36011),(7.598306,50.360611),(7.59506,50.36041),(7.594316,50.361473),(7.59537,50.36111),(7.60123,50.35988),(7.59651,50.35879)]
 areas=[Polygon(shape(i)) for i in [1248028850,1311199556,1311784429]]+[rel(4151936),Polygon(shape(169014352)),Polygon(shape(1497156561)),rel(3831438)]
-frame=box(0,14,115,99)
+frame=box(0,12,154,100)
 water=[rel(i).intersection(frame) for i in [2301859,11801435]]
 G=nx.Graph();build=[];roads=[];green=[];piers=[];poi=[]
 for (k,i),e in db.items():
