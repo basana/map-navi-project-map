@@ -1,0 +1,9 @@
+1-map.osm.xml dcb9bc47fdee687a06058f0625e170d3098ebb8d74b698d1b1726d9ef7d2b8a6
+{'added': 32805} 32805
+2-map.osm-2.xml bbd788c0b6624e3c3491cbbb57de9de49a880b4ea936423dc540a1c077cc7471
+{'added': 10732, 'duplicate': 15248} 43537
+api.osm.gz f4307388aa77d481a47ac4160f4254dac54a011ed9e4050fa27f99b5f402e20b
+{'added': 13525, 'duplicate': 33792, 'updated': 9} 57062
+river.osm.gz 531872365e1cc034e6f77005a625026547f722e914a101c1b4fc6f4181c73c97
+{'duplicate': 2, 'added': 1} 57063
+Counter({'node': 48341, 'way': 8299, 'relation': 423})

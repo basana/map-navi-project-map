@@ -14,3 +14,13 @@ OSM API 13.12.2026, © OpenStreetMap contributors, [ODbL 1.0](https://www.openst
 - https://api.openstreetmap.org/api/0.6/way/873281528/full (замыкание внешнего контура реки)
 
 scripts/data.py объединяет XML/OSM и gzip в source/osm по типу и ID, предпочитает большую версию. Пользовательские файлы сначала сверить отдельно, проверить совпадения версий. При изменении охвата перепроверить кольца, подписи и контрольные ID. Локальная равнопромежуточная проекция около 50,36° с. ш., север сверху. source/geojson/review.geojson содержит маршрут, точки Navigator с расстояниями до полигонов OSM и линии причалов. Проверки сборки включают пересечения со зданиями и чтение QR из рендера.
+
+## Импорт 13 декабря
+В source/osm хранится только объединённый koblenz.osm.gz. Для повторного импорта из двух оригиналов в каталоге paper-edition выполните
+
+    git show 7bc42f4:paper-edition/source/osm/api.osm.gz > /tmp/api.osm.gz
+    git show 7bc42f4:paper-edition/source/osm/river.osm.gz > /tmp/river.osm.gz
+    python3 scripts/merge.py /path/map.osm.xml "/path/map.osm 2.xml" /tmp/api.osm.gz /tmp/river.osm.gz
+    python3 scripts/build.py
+
+Контрольные суммы в source/merge.txt относятся к распакованным данным. Совпадающие тип, ID и версия с разным содержимым останавливают импорт.
