@@ -1,4 +1,14 @@
 # Koblenz Christmas Markets 2026 · A6
+
+**Draft 02 · Для просмотра на телефоне**
+
+[Лицевая сторона](preview/front.png) · [Оборот](preview/back.png) · [PDF 1:1](preview/proof.pdf) · [Комплект Draft 02 (ZIP)](preview/paper-edition.zip?raw=true)
+
+![Карта](preview/front.png)
+![Оборот](preview/back.png)
+
+Архив содержит снимок 71d6c0e. Это проба для проверки, к печати пока не утверждена.
+
 Из каталога paper-edition, Python 3.12, Inkscape, Liberation Sans, Georgia (резерв Noto Serif).
 
     python3 -m pip install -r requirements.txt
