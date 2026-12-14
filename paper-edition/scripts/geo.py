@@ -13,6 +13,9 @@ pins=[(7.59836,50.36011),(7.598306,50.360611),(7.59506,50.36041),(7.594316,50.36
 areas=[Polygon(shape(i)) for i in [1248028850,1311199556,1311784429]]+[rel(4151936),Polygon(shape(169014352)),Polygon(shape(1497156561)),rel(3831438)]
 frame=box(0,12,154,100)
 water=[rel(i).intersection(frame) for i in [2301859,11801435]]
+# OSM Rhine gangways and matching pontoons, in pier order 1–5.
+rhine_ids = {'108310606','157949488','108310607','108310602','108310604',
+             '1196111514','1196111513','1196111512','1196111516','1196111511'}
 G=nx.Graph();build=[];roads=[];green=[];piers=[];poi=[]
 for (k,i),e in db.items():
  t=tags(e)
@@ -20,6 +23,7 @@ for (k,i),e in db.items():
  a=shape(i) if k=='way' else [P[i]]
  p=LineString(a).centroid if len(a)>1 else Point(a[0])
  if not frame.buffer(10).contains(p) and (len(a)<2 or not frame.intersects(LineString(a))):continue
+ if t.get('man_made')=='pier' and p.x>82 and i not in rhine_ids:continue
  h=t.get('highway')
  if len(a)>3 and a[0]==a[-1]:
   if 'building' in t and t.get('location')!='underground':build.append(Polygon(a).buffer(0))

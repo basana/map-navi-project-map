@@ -67,8 +67,7 @@ group('Piers')
 for i,a,r in piers:
  path(a,s='#6e8885',w=.36)
  x,y=LineString(a).centroid.coords[0]
- if r and int(r)<=10 and r!='7':
-  if r=='10':x+=7.6;y-=1.9;path([(88.2,99.9),(x+1,y)],s=blue,w=.24)
+ if i in rhine_ids and r in {'1','2','3','4','5'}:
   anchor(x+3,y);txt(x+5.1,y+.8,r,2.45,blue,b=1)
  if i=='689169202':anchor(x,y-2.2)
 for b in berths:

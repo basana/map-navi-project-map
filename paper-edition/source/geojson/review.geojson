@@ -543,31 +543,6 @@
         "type": "LineString",
         "coordinates": [
           [
-            7.6048844,
-            50.3575376
-          ],
-          [
-            7.6045506,
-            50.357584
-          ],
-          [
-            7.6045238,
-            50.3575864
-          ]
-        ]
-      },
-      "properties": {
-        "osm": "108310603",
-        "ref": "9",
-        "status": "verify use and numbering"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
             7.6051718,
             50.3597736
           ],
@@ -647,31 +622,6 @@
         "type": "LineString",
         "coordinates": [
           [
-            7.6050357,
-            50.3589764
-          ],
-          [
-            7.6048573,
-            50.3589901
-          ],
-          [
-            7.6047345,
-            50.3589995
-          ]
-        ]
-      },
-      "properties": {
-        "osm": "108310608",
-        "ref": "6",
-        "status": "verify use and numbering"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
             7.6058198,
             50.362411
           ],
@@ -688,52 +638,6 @@
       "properties": {
         "osm": "157949488",
         "ref": "2",
-        "status": "verify use and numbering"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            7.6046567,
-            50.3580537
-          ],
-          [
-            7.6046886,
-            50.3580497
-          ],
-          [
-            7.6050043,
-            50.3580124
-          ]
-        ]
-      },
-      "properties": {
-        "osm": "378426802",
-        "ref": "8",
-        "status": "verify use and numbering"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            7.6049732,
-            50.3586496
-          ],
-          [
-            7.6046883,
-            50.3587029
-          ]
-        ]
-      },
-      "properties": {
-        "osm": "484909096",
-        "ref": "7",
         "status": "verify use and numbering"
       }
     },
@@ -860,31 +764,6 @@
       "properties": {
         "osm": "689169202",
         "ref": "",
-        "status": "verify use and numbering"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            7.6044056,
-            50.3571469
-          ],
-          [
-            7.6044352,
-            50.3571436
-          ],
-          [
-            7.6047315,
-            50.3571096
-          ]
-        ]
-      },
-      "properties": {
-        "osm": "1196111504",
-        "ref": "10",
         "status": "verify use and numbering"
       }
     },
