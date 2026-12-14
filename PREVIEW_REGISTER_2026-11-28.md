@@ -40,7 +40,11 @@
 - **Browser verification:** https://agent.tinyfish.ai/runs/99811104-0b16-4081-b31d-e377ac8124ea
 - **Result:** Dashboard and graph both render; 31 nodes and 32 connections are visible; both spatial nodes are present and open their details; no JavaScript errors were observed.
 
-## E. X-MAP+Card — Christmas Edition 2026 (13 December)
+## E. X-MAP+Card — Christmas Edition 2026 (14 December)
+
+- [Интернет-Preview](https://basana.github.io/map-navi-project-map/x-map-card/) · [Исходники](https://github.com/basana/turret-tales-preview/commit/0ed86e0712934511e9aa5c55657d6a1b393a3120). Копия postcards.html в x-map-card/index.html. Наборы показаны фрагментами рекламного JPG PAPER EDITION, без изменения файла. Оригиналы восьми открыток и две композиции ожидаются. WebKit и Chromium 320/390/768/1280 px, 10 позиций, суммы и ссылки WhatsApp и email. Оплата отключена. Netlify не затронут.
+
+### 13 December
 
 - [Owner Cloud Preview](https://06ac5cada52481919e2e1ea0c07722b3--3000--preview.chatgpt.site/postcards.html) · [Shop commit](https://github.com/basana/turret-tales-preview/commit/77299ace211c192d48f6b33edd47ae410c497f9b)
 - 13.12.2026 · Проверен магазин 77299ace211c192d48f6b33edd47ae410c497f9b. Открытка 3 €, Rhine Castles 8 €, Koblenz 9 €. WhatsApp и email, количество 1–99. PayPal и Stripe — Coming Soon. Chromium 320/390/768/1280 px, 10 позиций, суммы и ссылки проверены без отправки. Cloud Preview доступен владельцу во время работы среды. Изображения отсутствуют.
