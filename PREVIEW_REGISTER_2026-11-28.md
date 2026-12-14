@@ -42,6 +42,8 @@
 
 ## E. X-MAP+Card — Christmas Edition 2026 (14 December)
 
+- [Навигатор с магазином](https://basana.github.io/map-navi-project-map/x-map-card/navi/?mode=xmas) · Изолированная сборка на базе 3bff0c2. Вторая вкладка открывает магазин внутри навигатора. В рождественском режиме обращение перенесено в контакты, подпись скрыта, быстрые кнопки перенесены в замки. Убраны рейсы 28–30 ноября из поиска и списка. Без Netlify.
+
 - [Интернет-Preview](https://basana.github.io/map-navi-project-map/x-map-card/) · [GitHub](https://github.com/basana/turret-tales-preview/commit/82a1c3569649226e97e5e6e7b7418167ac2bd4a3)
 - 14.12.2026 · X-MAP+Card 82a1c3569649226e97e5e6e7b7418167ac2bd4a3. WebP извлечены без перекодирования из postcards/index.html коммита fba8dcd. Проверено в Chromium на ширинах 320/390/768/1280 px. Все 19 изображений увеличиваются, 10 товаров, цены 3/8/9 €, WhatsApp и email. Оплата отключена. Production и Netlify без изменений.
 
