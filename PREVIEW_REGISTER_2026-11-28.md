@@ -42,6 +42,11 @@
 
 ## E. X-MAP+Card — Christmas Edition 2026 (14 December)
 
+- [Интернет-Preview](https://basana.github.io/map-navi-project-map/x-map-card/) · [GitHub](https://github.com/basana/turret-tales-preview/commit/82a1c3569649226e97e5e6e7b7418167ac2bd4a3)
+- 14.12.2026 · X-MAP+Card 82a1c3569649226e97e5e6e7b7418167ac2bd4a3. WebP извлечены без перекодирования из postcards/index.html коммита fba8dcd. Проверено в Chromium на ширинах 320/390/768/1280 px. Все 19 изображений увеличиваются, 10 товаров, цены 3/8/9 €, WhatsApp и email. Оплата отключена. Production и Netlify без изменений.
+
+### 14 December · earlier draft
+
 - [Интернет-Preview](https://basana.github.io/map-navi-project-map/x-map-card/) · [Исходники](https://github.com/basana/turret-tales-preview/commit/0ed86e0712934511e9aa5c55657d6a1b393a3120). Копия postcards.html в x-map-card/index.html. Наборы показаны фрагментами рекламного JPG PAPER EDITION, без изменения файла. Оригиналы восьми открыток и две композиции ожидаются. WebKit и Chromium 320/390/768/1280 px, 10 позиций, суммы и ссылки WhatsApp и email. Оплата отключена. Netlify не затронут.
 
 ### 13 December
