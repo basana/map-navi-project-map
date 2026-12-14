@@ -912,6 +912,51 @@
         "ref": "",
         "status": "verify use and numbering"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.5946,
+          50.3626
+        ]
+      },
+      "properties": {
+        "name": "Koblenz LP 1/2",
+        "address": "Peter-Altmeier-Ufer 36",
+        "source": "https://koblenz.leanetec.com/api/calendar/ongetpublicberthrows"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.5969,
+          50.3627
+        ]
+      },
+      "properties": {
+        "name": "Koblenz LP 3/4",
+        "address": "Peter-Altmeier-Ufer 42-46",
+        "source": "https://koblenz.leanetec.com/api/calendar/ongetpublicberthrows"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.5986,
+          50.3628
+        ]
+      },
+      "properties": {
+        "name": "Koblenz LP 5/6",
+        "address": "Peter-Altmeier-Ufer 60",
+        "source": "https://koblenz.leanetec.com/api/calendar/ongetpublicberthrows"
+      }
     }
   ]
 }

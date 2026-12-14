@@ -1,3 +1,4 @@
+import art
 from geo import *
 from pathlib import Path
 import qrcode,subprocess,fitz,zxingcpp
@@ -34,7 +35,7 @@ def qr(x,y):
 def save(side):
  f='layouts/'+side
  Path(f+'.svg').write_text('\n'.join(out)+'</svg>')
- subprocess.run(['inkscape',f+'.svg','--export-text-to-path','-o','print/'+side+'-DRAFT.pdf'],check=True)
+ subprocess.run(['inkscape',f+'.svg','--export-text-to-path','-o','print/'+side+'-A6.pdf'],check=True)
 start()
 add('<g clip-path="url(#crop)">')
 group('Rivers')
@@ -66,9 +67,15 @@ group('Piers')
 for i,a,r in piers:
  path(a,s='#6e8885',w=.36)
  x,y=LineString(a).centroid.coords[0]
- if r and int(r)<=9 and r!='7':
+ if r and int(r)<=10 and r!='7':
+  if r=='10':x+=7.6;y-=1.9;path([(88.2,99.9),(x+1,y)],s=blue,w=.24)
   anchor(x+3,y);txt(x+5.1,y+.8,r,2.45,blue,b=1)
- if i.startswith('689169'):anchor(x,y-2.2)
+ if i=='689169202':anchor(x,y-2.2)
+for b in berths:
+ x,y=xy((b['lon'],b['lat']))
+ anchor(x,y-4)
+ txt(x+2.3,y-3.25,b['title'].split()[-1],2.45,blue,b=1)
+ path([(x,y-2.3),(x,y)],s=blue,w=.28)
 end()
 group('Walk-provisional')
 assert not any(line.intersection(b).length>.001 for b in build)
@@ -76,12 +83,12 @@ path(line.coords,s=paper,w=1.05)
 path(line.coords,s=red,w=.52,d='stroke-dasharray="1.25 1"')
 end()
 group('Labels')
-for x,y,s,r in [(40,34,'M O S E L L E',-6),(108,60,'R H I N E',0)]:
+for x,y,s,r in [(36,31,'M O S E L L E',-6),(108,60,'R H I N E',0)]:
  txt(x,y,s,3.3,blue,'middle',1,True,False,r)
 for x,y,s,r in [(42,47,'Peter-Altmeier-Ufer',-6),(84,81,'Konrad-Adenauer-Ufer',-78),(57,62.5,'Firmungstraße',15),(70,53,'Kastorhof',-5)]:
- txt(x,y,s,2.15,ink,'middle',0,False,True,r)
-txt(89,20,'Deutsches Eck',2.8,ink,'end',1,True,True)
-txt(81,44,'Basilika St. Kastor',2.6,ink,'end',1,True,True)
+ txt(x,y,s,2.27,ink,'middle',0,False,True,r)
+txt(90,20,'Deutsches Eck',2.8,ink,'end',1,True,True)
+txt(79,44,'Basilika St. Kastor',2.6,ink,'end',1,True,True)
 txt(10,21,'N',2.6,ink,'middle',1,False,True)
 path([(10,22),(8,29),(10,27),(12,29),(10,22)],ink)
 end()
@@ -96,19 +103,28 @@ for x,y,k in poi:
   rect(x-2.35,y-1.55,4.7,3.1,blue);txt(x,y+.72,'WC',2.05,'white','middle',1)
 end()
 group('Miniatures')
-for i,(x,y,n) in enumerate([(41,73,'Schängelbar'),(48,53,'Rathaus'),(27,76,'Pyramid'),(21,48,'Mühlenschänke'),(35,50,'Liebfrauenkirche'),(65,81,'Historiensäule'),(31,83,'Forum Confluentes, carousel, wheel'),(51,71,'Nativity – position pending'),(94,30,'Kaiser-Wilhelm-Denkmal'),(86,48,'St. Kastor')]):
- add(f'<g id="mini-{i+1}" transform="translate({x} {y}) scale(1)"><title>{n}</title><path d="M0 -1.9L1.7 0 0 1.9 -1.7 0Z" fill="{gold}" stroke="{paper}" stroke-width=".35"/></g>')
+positions=[(40,70,7.1),(49,51,8.5),(19.8,76.8,7.7),(15,59,8.3),(38.7,61,7.5),(70,71,9),(28.15,81.7,7.1),(53.6,71,7),(96,29,9),(88,44,8)]
+for i,(x,y,w) in enumerate(positions,1):
+ add(f'<g id="mini-{i}">'+art.miniature(i,x,y,w)+'</g>')
 end()
 group('Markets')
 for j,g in enumerate(areas):
  x,y=g.centroid.coords[0]
  if j==6:y-=2.7
  badge(x,y,j+1)
-for n,(x,y) in zip(names,[(44,77),(51,58.5),(21.5,70),(15,52.5),(35,55.3),(68,78),(31,93)]):
+for n,(x,y) in zip(names,[(44,77),(51,58.5),(21.5,70),(14.5,51.7),(34,53.8),(68,78),(31,93)]):
  txt(x,y,n,2.38,'#443a32','middle',1,False,True)
-txt(49,80,'Nativity · Rathaus',2.15,ink,'middle',1,False,True)
+txt(54,81.1,'Nativity · Town Hall courtyard',2.23,ink,'middle',1,False,True)
 end();end()
 group('Key')
+rect(118,17,30,32,paper)
+rect(118,17,30,.4,gold)
+txt(133,22.5,'YOUR SHIP',2.8,red,'middle',1,True)
+for j,t in enumerate(['Ask your crew for','the river and pier','before you set off.']):
+ txt(133,27+j*3.4,t,2.52,ink,'middle')
+txt(121,39,'River',2.3,ink,b=1)
+txt(121,45,'Pier',2.3,ink,b=1)
+for y in [39,45]:path([(128,y),(145,y)],s=gold,w=.22)
 rect(118,57,30,40,paper)
 rect(118,57,30,.4,gold)
 txt(133,62,'DIGITAL GUIDE',2.8,red,'middle',1,True)
@@ -124,24 +140,27 @@ group('Legend')
 path([(7,102.8),(13,102.8)],s=red,w=.5,d='stroke-dasharray="1 1"')
 txt(14,103.6,'Walk');anchor(25,102.7);txt(28,103.6,'Pier')
 txt(35,103.6,'WC Public toilets · + Pharmacy · i Tourist Information',2.28)
-txt(147,103.6,'© OpenStreetMap contributors · ODbL · osm.org/copyright',1.97,ink,'end')
+txt(147,103.6,'© OpenStreetMap contributors · ODbL · osm.org/copyright',2.02,ink,'end')
 end();save('front')
 start()
 group('Headline')
-txt(7,12,'NEVER GET LOST IN KOBLENZ',4.8,red,b=1,ser=True)
-txt(7,17,'Find the Christmas markets. Find your way back to your ship.',2.85,b=1)
+txt(7,11.3,'NEVER GET LOST IN KOBLENZ',4.42,red,b=1,ser=True)
+txt(7,16.9,'Find the Christmas markets. Find your way back to your ship.',2.85,b=1)
+rect(94,6,0.28,12,gold)
+txt(97,9,'Markets 2 & 5 end on 22 Dec.',2.6,red,b=1)
+txt(97,13,'All closed 24–26 Dec and 1 Jan.',2.6,ink)
+txt(97,17,'Fewer stalls from 23 Dec.',2.6,ink)
 rect(7,20,140,.25,gold)
 end()
-copy=[('Look for golden angels','above the wine pavilion.'),('Find the Advent calendar','on the town hall façade.'),('Look up at the tall','Christmas pyramid.'),('Browse the food stalls','by the Mühlenschänke.'),('Explore the small market','beside the twin towers.'),('Follow the city’s history','up the carved column.'),('Spot the carousel and','the Ferris wheel.')]
+copy=[('Look for golden angels','above the Schängelbar.'),('Count the 24 lit windows','on the town hall roof.'),('Look up at the tall','Christmas pyramid.'),('Stop for a snack by','the Mühlenschänke.'),('Explore the small market','beside the twin towers.'),('Follow the city’s history','up the carved column.'),('Find the market beside','Forum Confluentes.')]
 for j,n in enumerate(names):
  x=7+(j%4)*35.5;y=23+(j//4)*29
  group(f'photo-{j+1}')
- rect(x,y,33.5,13,'#e8dcc3')
- txt(x+16.75,y+7.4,f'PHOTO  0{j+1}',2.2,'#83693d','middle',1)
- badge(x+3,y+3,j+1)
+ add(art.scene(j+1,x,y))
+ badge(x+3.4,y+3.4,j+1)
  end();group(f'copy-{j+1}')
- txt(x,y+17,n,2.85,red,b=1,ser=True)
- for k,s in enumerate(copy[j]):txt(x,y+21+k*3.1,s,2.47)
+ txt(x,y+17,n,2.8,red,b=1,ser=True)
+ for k,s in enumerate(copy[j]):txt(x,y+21+k*3.1,s,2.57)
  end()
 group('Guide-tip')
 rect(113.5,52,33.5,25,ink)
@@ -151,16 +170,31 @@ end()
 group('Postcards')
 rect(0,81,154,30,'#eddfc2')
 txt(7,89,'TAKE A PIECE OF KOBLENZ HOME',3.65,red,b=1,ser=True)
-txt(7,94,'Original postcards from Koblenz',2.8)
-txt(7,103,'Anatoly Basin — Certified Tour Guide · BVGD',2.8,b=1)
-rect(96,84,29,19,paper);txt(110.5,94,'POSTCARD',2.25,gold,'middle',1)
-end();group('Seal-placeholder')
-add(f'<circle cx="137" cy="93.5" r="9" stroke="{red}" stroke-dasharray=".6 .6" fill="none"/>')
-for k,s in enumerate(['ALL YEAR','ROUND']):txt(137,93+k*3,s,2.3,red,'middle',1,True)
+txt(7,94,'Ask your guide about original Koblenz postcards.',2.78)
+txt(7,102.5,'Anatoly Basin — Certified Tour Guide · BVGD',2.85,b=1)
+for n,x,y,angle in [(10,87,85,-8),(9,94,88,6)]:
+ add(f'<g transform="translate({x} {y}) rotate({angle} 15 7)">')
+ rect(.5,.6,30,14,'#be9c70');rect(0,0,30,14,'white')
+ add(art.scene(n,1,1,28))
+ txt(15,13.3,'K O B L E N Z',1.45,ink,'middle',1)
+ end()
+end();group('Seal')
+add('<g transform="translate(137 94) rotate(-10)">')
+rim=[]
+for i in range(120):
+ t=i*math.pi/60
+ r=9.85+.22*math.sin(13*t)+.18*math.sin(7*t)
+ rim.append((r*math.cos(t),r*math.sin(t)))
+path(rim,'#9b2930')
+for r,c in [(9.7,'#751e27'),(9.25,'#b73333'),(8.35,'#e47854'),(8.05,'#8e202d')]:
+ add(f'<circle r="{r}" fill="{c}"/>')
+for k,s in enumerate(['ALL YEAR','ROUND']):txt(0,-.35+k*3,s,2.22,'#ffebc5','middle',1,True)
+for y in [-4.6,4.7]:add(art.star(0,y,.13))
+end()
 end();save('back')
 pdf=fitz.open()
 for side in ['front','back']:
- f='print/'+side+'-DRAFT.pdf'
+ f='print/'+side+'-A6.pdf'
  d=fitz.open(f);p=d[0];r=p.rect;b=3*72/25.4
  p.set_bleedbox(r);p.set_trimbox(r+(b,b,-b,-b))
  d.saveIncr();pdf.insert_pdf(d)
@@ -169,6 +203,6 @@ for side in ['front','back']:
  im=Image.open('preview/'+side+'.png')
  if side=='front':assert zxingcpp.read_barcode(im).text=='https://turrettales.de/'
  im.thumbnail((840,620));im.save('/tmp/'+side+'.png')
-pdf.save('print/pair-DRAFT.pdf')
+pdf.save('print/pair-A6.pdf')
 for p in pdf:p.set_cropbox(p.trimbox)
 pdf.save('preview/proof.pdf')

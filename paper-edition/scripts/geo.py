@@ -51,4 +51,6 @@ for j,(n,p,g) in enumerate(zip(names,pins,areas)):
 for i,a,r in piers:
  if r or i.startswith('689169') or i=='1197071656':
   feature('LineString',[N[j] for j in W[i]],osm=i,ref=r,status='verify use and numbering')
+with open('source/geojson/port.json') as f: berths=json.load(f)
+for berth in berths:feature('Point',[berth['lon'],berth['lat']],name=berth['title'],address=berth['address'],source='https://koblenz.leanetec.com/api/calendar/ongetpublicberthrows')
 with open('source/geojson/review.geojson','w') as f:json.dump(dict(type='FeatureCollection',features=features),f,ensure_ascii=False,indent=2)
