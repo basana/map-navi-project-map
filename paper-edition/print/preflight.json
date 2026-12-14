@@ -7,14 +7,17 @@
       955.26,
       1163.59,
       1194.34,
-      858.43,
+      609.93,
       696.69
     ],
-    "sha256": "d43222a894a3b44060edf0a1cfda3bc6a7eb41b4b1c7dfe17fcc4b9279cf7ef6",
+    "sha256": "f3365f95fdc67eff1450e20745445afcc2439cc87e282a427d6e34aab38233d8",
     "QR_dpi": [
       150,
       300,
       600
+    ],
+    "QR_targets": [
+      "https://turrettales.de/"
     ]
   },
   "print/front-A6-CMYK.pdf": {
@@ -25,14 +28,17 @@
       955.26,
       1163.59,
       1194.34,
-      858.43,
+      609.93,
       696.69
     ],
-    "sha256": "d849deec8951c3934b6c86323881cbf81df700a8d44c7acf201bee2951001df1",
+    "sha256": "476d3e21d0eda01278a4a88f824b76bb6a8713c79aa7a070963f6c1d6e484098",
     "QR_dpi": [
       150,
       300,
       600
+    ],
+    "QR_targets": [
+      "https://turrettales.de/"
     ]
   },
   "print/back-A6.pdf": {
@@ -45,11 +51,18 @@
       300.25,
       300.25,
       300.25,
-      848.14,
+      1146.13,
       321.52
     ],
-    "sha256": "a2009376b385513e0eb5734361ad622537c94b14d0723c1112c7f6a249c24731",
-    "QR_dpi": []
+    "sha256": "c9086c0cb4da1ff8a6f4b6950b332e594d0201f80c5d6c7fbcb70f6bd6da738b",
+    "QR_dpi": [
+      150,
+      300,
+      600
+    ],
+    "QR_targets": [
+      "https://turrettales.de/postcards/"
+    ]
   },
   "print/back-A6-CMYK.pdf": {
     "pages": 1,
@@ -61,11 +74,18 @@
       300.25,
       300.25,
       300.25,
-      848.14,
+      1146.13,
       321.52
     ],
-    "sha256": "b3d3a3666e4ff930e66e2c646408818ac425ab2b0a4971c067226e2c5fbb36fa",
-    "QR_dpi": []
+    "sha256": "266ec3b03a60bddf07283a0eb9b9ea3a5a2c2cd6fc3edc1576711206cba164d0",
+    "QR_dpi": [
+      150,
+      300,
+      600
+    ],
+    "QR_targets": [
+      "https://turrettales.de/postcards/"
+    ]
   },
   "print/pair-A6.pdf": {
     "pages": 2,
@@ -75,7 +95,7 @@
       955.26,
       1163.59,
       1194.34,
-      858.43,
+      609.93,
       696.69,
       300.25,
       300.25,
@@ -84,14 +104,18 @@
       300.25,
       300.25,
       300.25,
-      848.14,
+      1146.13,
       321.52
     ],
-    "sha256": "28110d0723df47a729c996f7890773c2eb0fe11e65ede00e5d9c9f51db08b647",
+    "sha256": "e32517f78bd5cb9f0f84ae1597c7f4d6b5c1e55a28f2face719ac6a8cf9ffed4",
     "QR_dpi": [
       150,
       300,
       600
+    ],
+    "QR_targets": [
+      "https://turrettales.de/",
+      "https://turrettales.de/postcards/"
     ]
   },
   "print/pair-A6-CMYK.pdf": {
@@ -102,7 +126,7 @@
       955.26,
       1163.59,
       1194.34,
-      858.43,
+      609.93,
       696.69,
       300.25,
       300.25,
@@ -111,14 +135,18 @@
       300.25,
       300.25,
       300.25,
-      848.14,
+      1146.13,
       321.52
     ],
-    "sha256": "595f63472879eb2eb1de5e48db1037833d505b770c6273f62e1b467a70f85295",
+    "sha256": "653d79c13d9688c6f3a902b9087ffd12ea944c63e02564858500ed6db1c7eea9",
     "QR_dpi": [
       150,
       300,
       600
+    ],
+    "QR_targets": [
+      "https://turrettales.de/",
+      "https://turrettales.de/postcards/"
     ]
   },
   "preview/proof.pdf": {
@@ -129,7 +157,7 @@
       955.26,
       1163.59,
       1194.34,
-      858.43,
+      609.93,
       696.69,
       300.25,
       300.25,
@@ -138,14 +166,18 @@
       300.25,
       300.25,
       300.25,
-      848.14,
+      1146.13,
       321.52
     ],
-    "sha256": "3e680b9f626c45c322a0ed97bd18770becff13c0e88b0172e7d363e569d1da16",
+    "sha256": "693304ccd2e33e41f4786200ffb73a828c406d5952be7f0e116a1cd82674da9a",
     "QR_dpi": [
       150,
       300,
       600
+    ],
+    "QR_targets": [
+      "https://turrettales.de/",
+      "https://turrettales.de/postcards/"
     ]
   }
 }

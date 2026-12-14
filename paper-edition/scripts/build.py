@@ -27,13 +27,13 @@ def badge(x,y,n,c=red,r=2.45):
  txt(x,y+.9,n,2.65,'white','middle',1)
 def anchor(x,y):
  add(f'<g transform="translate({x} {y})" stroke="{blue}" stroke-width=".43" fill="none"><circle cy="-1.42" r=".49"/><path d="M0 -1V1.6M-1 -0.5H1M-1.6 0Q0 3 1.6 0"/></g>')
-def qr(x,y):
+def qr(x,y,name='guide',size=24,url='https://turrettales.de/'):
  q=qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_Q,border=4)
- q.add_data('https://turrettales.de/');m=q.get_matrix();n=len(m)
+ q.add_data(url);m=q.get_matrix();n=len(m)
  d=''.join(f'M{i} {j}h1v1h-1z' for j,row in enumerate(m) for i,v in enumerate(row) if v)
  body=f'<rect width="{n}" height="{n}" fill="white"/><path fill="black" d="{d}"/>'
- Path('assets/qr/guide.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="24mm" height="24mm" viewBox="0 0 {n} {n}">{body}</svg>')
- add(f'<g id="guide-qr" transform="translate({x} {y}) scale({24/n})">{body}</g>')
+ Path(f'assets/qr/{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}mm" height="{size}mm" viewBox="0 0 {n} {n}">{body}</svg>')
+ add(f'<g id="{name}-qr" transform="translate({x} {y}) scale({size/n})">{body}</g>')
 def save(side):
  f='layouts/'+side
  Path(f+'.svg').write_text('\n'.join(out)+'</svg>')
@@ -89,7 +89,7 @@ for x,y,s,r in [(36,31,'M O S E L L E',-6),(108,60,'R H I N E',0)]:
  txt(x,y,s,3.3,blue,'middle',1,True,False,r)
 for x,y,s,r in [(42,47,'Peter-Altmeier-Ufer',-6),(84,81,'Konrad-Adenauer-Ufer',-78),(57,62.5,'Firmungstraße',15),(70,53,'Kastorhof',-5)]:
  txt(x,y,s,2.27,ink,'middle',0,False,True,r)
-txt(90,20,'Deutsches Eck',2.8,ink,'end',1,True,True)
+txt(106.5,20.8,'Deutsches Eck',2.85,ink,'middle',1,False,True)
 txt(79,44,'Basilica of St. Castor',2.6,ink,'end',1,True,True)
 txt(10,21,'N',2.6,ink,'middle',1,False,True)
 path([(10,22),(8,29),(10,27),(12,29),(10,22)],ink)
@@ -105,7 +105,7 @@ for x,y,k in poi:
   rect(x-2.35,y-1.55,4.7,3.1,blue);txt(x,y+.72,'WC',2.05,'white','middle',1)
 end()
 group('Miniatures')
-positions=[(40,70,8.5),(49,51,8.5),(19.8,77.4,10.6),(15,59,8.3),(38.7,60.9,9.2),(72,68,8.5),(27.9,81.45,7.4),(53.6,71.5,9.4),(96,29,10.8),(88,44,10.5)]
+positions=[(40,70,8.5),(49,51,8.5),(19.8,77.4,10.6),(15,59,8.3),(38.7,60.9,9.2),(72,68,8.5),(27.9,81.45,7.4),(53.6,71.5,9.4),(98.4,29.3,15.2),(88,44,10.5)]
 if selected:
  add(poster.sheet())
  positions[:8]=[(39.6,70,8.5),(49,51,9.3),(19.2,77.4,8.8),(15,59,9.9),(38.7,61,9),(72,67.1,8.9),(27.9,81.4,7.7),(53.6,71.5,9.5)]
@@ -221,11 +221,15 @@ txt(7,87.6,'TAKE A PIECE OF KOBLENZ HOME',3.65,red,b=1,ser=True)
 txt(7,92.1,'Ask your guide about original Koblenz postcards.',2.78)
 txt(7,98.7,'Anatoly Basin — Certified Tour Guide · BVGD',2.85,b=1)
 txt(7,103,'Photography & postcard designs © 2026 Anatoly Basin',2.33)
+qr(72.5,83.5,'postcards',20,'https://turrettales.de/postcards/')
+txt(69,95.45,'Explore our postcard collection.',2.65,red,'end',1)
+add('<g transform="translate(128 92) scale(.74) translate(-128 -92)">')
 # Show the artwork from both series without the web poster's captions and CTA.
 add('<clipPath id="card-window"><rect x="82" y="84" width="46" height="15.8" rx=".7"/></clipPath><g clip-path="url(#card-window)">')
 add(art.raster(Path('assets/postcards/collection-1.jpg'),82,76.98,46,46*2/3))
 end()
-txt(105,103.3,'Rhine Castles  ·  Koblenz',2.33,ink,'middle',1)
+end()
+txt(111,103.3,'Rhine Castles  ·  Koblenz',2.33,ink,'middle',1)
 end()
 group('Seal')
 add('<g transform="translate(129 84.4) scale(.079)"><clipPath id="wax-edge"><path d="M6 114 C7 93 23 85 29 60 Q35 29 63 25 L122 9 Q153 0 170 20 L208 51 Q222 63 220 90 L225 123 Q230 145 206 165 L164 209 Q139 234 109 211 L61 198 Q36 196 29 171 Q4 134 6 114Z"/></clipPath><g clip-path="url(#wax-edge)">')

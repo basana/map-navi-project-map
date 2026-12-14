@@ -63,16 +63,20 @@ def check(path,n,front,proof=False):
             densities.append(round(dpi,2))
     if 'CMYK' in str(path):
         assert 'FOGRA39' in doc.xref_get_key(doc.pdf_catalog(),'OutputIntents')[1]
-        if front:assert b'0 0 0 1 k' in doc[0].read_contents()
-    if front:
+        for page in doc:assert b'0 0 0 1 k' in page.read_contents()
+    checked=[]
+    for page in doc:
+        guide=front and page.number==0
+        target='https://turrettales.de/' if guide else 'https://turrettales.de/postcards/'
+        clip=fitz.Rect(119,62,147,90) if guide else fitz.Rect(71,82,94,105)
+        if proof:clip=clip+(-3,-3,-3,-3)
         for dpi in [150,300,600]:
-            page=doc[0]
-            clip=fitz.Rect(119,62,147,90) if not proof else fitz.Rect(116,59,144,87)
             pix=page.get_pixmap(dpi=dpi,clip=clip*(72/25.4))
             code=zxingcpp.read_barcode(Image.frombytes('RGB',(pix.width,pix.height),pix.samples))
-            assert code and code.text=='https://turrettales.de/', (path,dpi)
+            assert code and code.text==target, (path,dpi,target)
+        checked.append(target)
     subprocess.run(['gs','-q','-dSAFER','-dBATCH','-dNOPAUSE','-dPDFSTOPONERROR','-sDEVICE=nullpage',str(path)],check=True)
-    return dict(pages=n,image_dpi=densities,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),QR_dpi=[150,300,600] if front else [])
+    return dict(pages=n,image_dpi=densities,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),QR_dpi=[150,300,600],QR_targets=checked)
 report={}
 for side in ('front','back','pair'):
     src=Path('print',side+'-A6.pdf')
@@ -105,4 +109,5 @@ for i in range(11):
 sheet.save('preview/check-A4.pdf',garbage=4,deflate=True)
 with fitz.open('preview/check-A4.pdf') as test:
     pix=test[0].get_pixmap(dpi=200)
-    assert zxingcpp.read_barcode(Image.frombytes('RGB',(pix.width,pix.height),pix.samples)).text=='https://turrettales.de/'
+    codes=zxingcpp.read_barcodes(Image.frombytes('RGB',(pix.width,pix.height),pix.samples))
+    assert {c.text for c in codes}=={'https://turrettales.de/','https://turrettales.de/postcards/'}
