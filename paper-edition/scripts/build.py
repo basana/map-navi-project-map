@@ -1,3 +1,5 @@
+import poster,sys
+selected='--poster' in sys.argv
 import art
 from geo import *
 from pathlib import Path
@@ -88,7 +90,7 @@ for x,y,s,r in [(36,31,'M O S E L L E',-6),(108,60,'R H I N E',0)]:
 for x,y,s,r in [(42,47,'Peter-Altmeier-Ufer',-6),(84,81,'Konrad-Adenauer-Ufer',-78),(57,62.5,'Firmungstraße',15),(70,53,'Kastorhof',-5)]:
  txt(x,y,s,2.27,ink,'middle',0,False,True,r)
 txt(90,20,'Deutsches Eck',2.8,ink,'end',1,True,True)
-txt(79,44,'Basilika St. Kastor',2.6,ink,'end',1,True,True)
+txt(79,44,'Basilica of St. Castor',2.6,ink,'end',1,True,True)
 txt(10,21,'N',2.6,ink,'middle',1,False,True)
 path([(10,22),(8,29),(10,27),(12,29),(10,22)],ink)
 end()
@@ -103,9 +105,12 @@ for x,y,k in poi:
   rect(x-2.35,y-1.55,4.7,3.1,blue);txt(x,y+.72,'WC',2.05,'white','middle',1)
 end()
 group('Miniatures')
-positions=[(40,70,8.5),(49,51,8.5),(19.8,77.4,10.6),(15,59,8.3),(38.7,60.9,9.2),(72,68,8.5),(27.9,81.45,7.4),(53.6,71,9.4),(96,29,10.8),(88,44,10.5)]
+positions=[(40,70,8.5),(49,51,8.5),(19.8,77.4,10.6),(15,59,8.3),(38.7,60.9,9.2),(72,68,8.5),(27.9,81.45,7.4),(53.6,71.5,9.4),(96,29,10.8),(88,44,10.5)]
+if selected:
+ add(poster.sheet())
+ positions[:8]=[(39.6,70,8.5),(49,51,9.3),(19.2,77.4,8.8),(15,59,9.9),(38.7,61,9),(72,67.1,8.9),(27.9,81.4,7.7),(53.6,71.5,9.5)]
 for i,(x,y,w) in enumerate(positions,1):
- add(f'<g id="mini-{i}">'+art.miniature(i,x,y,w)+'</g>')
+ add(f'<g id="mini-{i}">'+(poster.icon(i,x,y,w) if selected and i<=8 else art.miniature(i,x,y,w))+'</g>')
 end()
 group('Markets')
 for j,g in enumerate(areas):
@@ -115,7 +120,18 @@ for j,g in enumerate(areas):
  badge(x,y,j+1)
 for n,(x,y) in zip(names,[(44,77),(51,58.5),(21.5,70),(14.5,51.7),(34,53.8),(68,78.4),(31,93)]):
  txt(x,y,n,2.38,'#443a32','middle',1,False,True)
-txt(54,81.1,'Nativity · Town Hall courtyard',2.23,ink,'middle',1,False,True)
+end()
+group('Nativity-star')
+for cx,cy in [(53.6,67.65),(44.6,80.3)]:
+ points=[]
+ for j in range(16):
+  angle=j*math.pi/8
+  radius=.59 if j%2 else (1.68 if j%4==0 else 1.24)
+  points.append((cx+radius*math.sin(angle),cy-radius*math.cos(angle)))
+ points.append(points[0])
+ path(points,paper,paper,.74)
+ path(points,'#ffcb42','#86501d',.23)
+txt(47.1,81.1,'Nativity · Town Hall courtyard',2.29,ink,'start',1,False,True)
 end()
 group('Old-town-WC')
 for node,(location,x,y) in old_town_wc.items():
@@ -184,7 +200,7 @@ txt(97,13,'All closed 24–26 Dec and 1 Jan.',2.6,ink)
 txt(97,17,'Fewer stalls from 23 Dec.',2.6,ink)
 rect(7,20,140,.25,gold)
 end()
-copy=[('Look for golden angels','above the Schängelbar.'),('Count the 24 lit windows','on the town hall roof.'),('Look up at the tall','Christmas pyramid.'),('Stop for a snack by','the Mühlenschänke.'),('Explore the small market','beside the twin towers.'),('Follow the city’s history','up the carved column.'),('Find the market beside','Forum Confluentes.')]
+copy=[('Look for golden angels','above the Schängelbar.'),('Find the Advent calendar','on the town hall roof.'),('Look up at the tall','Christmas pyramid.'),('Stop for a snack at','the windmill stall.'),('Explore the small market','beside the twin towers.'),('Discover local history','on the History Column.'),('Find the market beside','Forum Confluentes.')]
 for j,n in enumerate(names):
  x=7+(j%4)*35.5;y=23+(j//4)*29
  group(f'photo-{j+1}')
@@ -197,7 +213,7 @@ for j,n in enumerate(names):
 group('Guide-tip')
 rect(113.5,52,33.5,25,ink)
 txt(116,57,'A LOCAL TIP',2.8,'#f5d490',b=1,ser=True)
-for k,s in enumerate(['Try the Glühwein at','Schängelbar. Local','winegrowers make it','with their own wine.']):txt(116,62+k*3.6,s,2.6,'white')
+for k,s in enumerate(['Try mulled wine at','Schängelbar. Local','growers make it','with their own wine.']):txt(116,62+k*3.6,s,2.6,'white')
 end()
 group('Postcards')
 rect(0,81,154,30,'#eddfc2')
@@ -221,7 +237,11 @@ for side in ['front','back']:
  f='print/'+side+'-A6.pdf'
  d=fitz.open(f);p=d[0];r=p.rect;b=3*72/25.4
  p.set_bleedbox(r);p.set_trimbox(r+(b,b,-b,-b))
- d.saveIncr();pdf.insert_pdf(d)
+ compact=d.tobytes(garbage=4,deflate=True)
+ d.close()
+ Path(f).write_bytes(compact)
+ d=fitz.open(f);p=d[0]
+ pdf.insert_pdf(d)
  p.set_cropbox(p.trimbox)
  pix=p.get_pixmap(dpi=300);pix.save('preview/'+side+'.png')
  im=Image.open('preview/'+side+'.png')

@@ -54,7 +54,7 @@ def check(path,n,front,proof=False):
             assert all(abs(v*25.4/72-mm)<.01 for v,mm in zip((rect.width,rect.height),wh))
         assert not page.get_fonts()
         info=page.get_image_info()
-        assert len(info)==(7 if front and page.number==0 else 9)
+        assert len(info) in ((7,10) if front and page.number==0 else (9,))
         for im in info:
             assert im['cs-name']==('DeviceCMYK' if 'CMYK' in str(path) else 'DeviceRGB')
             a,b,c,d,_,_=im['transform']

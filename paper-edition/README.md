@@ -1,13 +1,21 @@
 # Koblenz Christmas Markets 2026 · A6
-**Фотоверсия 04 · 14 декабря 2026**
+**Фотоверсии 04 A и B · 14 декабря 2026**
 
-[Просмотр на телефоне](preview/proof.pdf) · [Проверка на A4](preview/check-A4.pdf) · [ZIP](preview/paper-edition.zip?raw=true) · [Статус и источники](STATUS.md)
+[PDF A](preview/proof.pdf) · [Проверка на A4](preview/check-A4.pdf) · [ZIP](preview/paper-edition.zip?raw=true) · [Статус и источники](STATUS.md)
 
-![Карта](preview/front.png)
+### B · Рисунки с выбранного плаката
+[PDF B](version-B/preview/proof.pdf) · [Проба на A4](version-B/preview/check-A4.pdf) · [SVG](version-B/layouts/front.svg) · [CMYK](version-B/print/pair-A6-CMYK.pdf) · [RGB](version-B/print/pair-A6.pdf)
+
+![Карта B](version-B/preview/front.png)
+
+### A · Отдельные миниатюры из ZIP
+![Карта A](preview/front.png)
+
+### Общий фотооборот
 ![Оборот](preview/back.png)
 
 ## Для типографии
-Согласуйте профиль и требования к PDF. Два варианта одного изделия, передавать только один. Лист 154 × 111 мм, вылеты 3 мм, обрезка 148 × 105 мм. Текст в кривых. Без меток. [Памятка на немецком](print/DRUCK.md) · [Отчёт проверки](print/preflight.json).
+Согласуйте профиль и требования к PDF. Выберите одну версию и один профиль. Ниже файлы A. Файлы B находятся в [version-B/print](version-B/print). Лист 154 × 111 мм, вылеты 3 мм, обрезка 148 × 105 мм. Текст в кривых. Без меток. [Памятка на немецком](print/DRUCK.md) · [Отчёт проверки](print/preflight.json).
 
 |Профиль|Обе стороны|Карта|Оборот|
 |---|---|---|---|
@@ -20,8 +28,7 @@
 Python 3.12, Inkscape, Ghostscript, Liberation Sans и Noto Serif. Georgia выбрана первой в SVG. При установке Georgia перепроверьте длину строк. Рабочий каталог paper-edition.
 
     python3 -m pip install -r requirements.txt
-    python3 scripts/build.py
-    python3 scripts/prepress.py
+    bash scripts/variants.sh
     python3 -m http.server 3000
 
 Открыть /preview/. Для prepress.py требуется FOGRA39L_coated.icc из TeX Live colorprofiles. Путь задаётся переменной FOGRA39. Скрипт переводит контуры и встроенные RGB-изображения в CMYK, сохраняя маски прозрачности. Контролирует эффективное разрешение каждого изображения после размещения, размеры, отсутствие шрифтов и чтение QR. После изменения материалов повторно выпустите все PDF и проверьте отчёт. Для архива из корня репозитория после коммита выполните `git archive -o paper-edition/preview/paper-edition.zip HEAD paper-edition`. Сам ZIP исключён из вложения.

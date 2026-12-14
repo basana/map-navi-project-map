@@ -10,7 +10,7 @@
       858.43,
       696.69
     ],
-    "sha256": "40f3620f1908a8fcb0c2855699278c3ceae6d307626a3e0c044bfa6f3c1d530a",
+    "sha256": "d43222a894a3b44060edf0a1cfda3bc6a7eb41b4b1c7dfe17fcc4b9279cf7ef6",
     "QR_dpi": [
       150,
       300,
@@ -28,7 +28,7 @@
       858.43,
       696.69
     ],
-    "sha256": "cd026263b460bd2df835cbb3230d7eb4daf1a133d20ce800cdb9b4289ddb5700",
+    "sha256": "d849deec8951c3934b6c86323881cbf81df700a8d44c7acf201bee2951001df1",
     "QR_dpi": [
       150,
       300,
@@ -48,7 +48,7 @@
       848.14,
       321.52
     ],
-    "sha256": "304f21db6ae6a26ed8f999f81f3ce133a3a57c7c2d3b6ba1d03ad8c4d68a95ab",
+    "sha256": "a2009376b385513e0eb5734361ad622537c94b14d0723c1112c7f6a249c24731",
     "QR_dpi": []
   },
   "print/back-A6-CMYK.pdf": {
@@ -64,7 +64,7 @@
       848.14,
       321.52
     ],
-    "sha256": "0d41afa0d83743e2c7d2859e2f0b8a7a2793c6da2c9b7554b65eea7b00967a98",
+    "sha256": "b3d3a3666e4ff930e66e2c646408818ac425ab2b0a4971c067226e2c5fbb36fa",
     "QR_dpi": []
   },
   "print/pair-A6.pdf": {
@@ -87,7 +87,7 @@
       848.14,
       321.52
     ],
-    "sha256": "79c05c8b9d4624f29abbd434b97453252926259cdd4cf5a0c2f645a3b2eb16b5",
+    "sha256": "28110d0723df47a729c996f7890773c2eb0fe11e65ede00e5d9c9f51db08b647",
     "QR_dpi": [
       150,
       300,
@@ -114,7 +114,7 @@
       848.14,
       321.52
     ],
-    "sha256": "4621922b9270c2069e5a59605ccc9a868d17dab086eb9d6a1f1e29fd7021ea0e",
+    "sha256": "595f63472879eb2eb1de5e48db1037833d505b770c6273f62e1b467a70f85295",
     "QR_dpi": [
       150,
       300,
@@ -141,7 +141,7 @@
       848.14,
       321.52
     ],
-    "sha256": "503dc92fb08bb90baaf1d1474320fdd83a706c10e640aadec0c61a70f21dbd7e",
+    "sha256": "3e680b9f626c45c322a0ed97bd18770becff13c0e88b0172e7d363e569d1da16",
     "QR_dpi": [
       150,
       300,
