@@ -1,0 +1,57 @@
+{
+  "print/front-A6.pdf": {
+    "pages": 1,
+    "sha256": "6f4cc183b01eb47f152de71f18330163bc1bdc1127d51419dc9fb7f5b916db1e",
+    "QR_dpi": [
+      150,
+      300,
+      600
+    ]
+  },
+  "print/front-A6-CMYK.pdf": {
+    "pages": 1,
+    "sha256": "bb5eacd0778b7dbf1f897310f76c9543cafc144a11a58eea86da3dd9c23d354c",
+    "QR_dpi": [
+      150,
+      300,
+      600
+    ]
+  },
+  "print/back-A6.pdf": {
+    "pages": 1,
+    "sha256": "d5aedb9e60cbe36e483634124e61408fdc865dcc4d5180124929d77800f9d50b",
+    "QR_dpi": []
+  },
+  "print/back-A6-CMYK.pdf": {
+    "pages": 1,
+    "sha256": "2d1fba2954a481ba58f4ba28457be3ccc422e295d2e86502cd46db57eb2fd511",
+    "QR_dpi": []
+  },
+  "print/pair-A6.pdf": {
+    "pages": 2,
+    "sha256": "400061430a0045fa62a12fb5bc287fd4bccc2009410c96d62cc3767fe4777a3e",
+    "QR_dpi": [
+      150,
+      300,
+      600
+    ]
+  },
+  "print/pair-A6-CMYK.pdf": {
+    "pages": 2,
+    "sha256": "b7eeeb39de079a883de07ced04675800af80a17ba88e1ef7d34efbe87af2732c",
+    "QR_dpi": [
+      150,
+      300,
+      600
+    ]
+  },
+  "preview/proof.pdf": {
+    "pages": 2,
+    "sha256": "0f6ba548db4cb7a23606b99d7ab96c50707f7d7bee991f57ae3d3b09b9c2c434",
+    "QR_dpi": [
+      150,
+      300,
+      600
+    ]
+  }
+}

@@ -1,24 +1,39 @@
 # Koblenz Christmas Markets 2026 · A6
+**Иллюстрированная версия 03 · 14 декабря 2026**
 
-**Draft 02 · Для просмотра на телефоне**
-
-[Лицевая сторона](preview/front.png) · [Оборот](preview/back.png) · [PDF 1:1](preview/proof.pdf) · [Комплект Draft 02 (ZIP)](preview/paper-edition.zip?raw=true)
+[Просмотр на телефоне](preview/proof.pdf) · [Проверка на A4](preview/check-A4.pdf) · [ZIP](preview/paper-edition.zip?raw=true) · [Статус и источники](STATUS.md)
 
 ![Карта](preview/front.png)
 ![Оборот](preview/back.png)
 
-Архив содержит снимок 71d6c0e. Это проба для проверки, к печати пока не утверждена.
+## Для типографии
+Согласуйте профиль и требования к PDF. Два варианта одного изделия, передавать только один. Лист 154 × 111 мм, вылеты 3 мм, обрезка 148 × 105 мм. Текст в кривых. Без меток. [Памятка на немецком](print/DRUCK.md) · [Отчёт проверки](print/preflight.json).
 
-Из каталога paper-edition, Python 3.12, Inkscape, Liberation Sans, Georgia (резерв Noto Serif).
+|Профиль|Обе стороны|Карта|Оборот|
+|---|---|---|---|
+|CMYK FOGRA39, мелованная бумага|[PDF](print/pair-A6-CMYK.pdf)|[PDF](print/front-A6-CMYK.pdf)|[PDF](print/back-A6-CMYK.pdf)|
+|RGB с конвертацией в типографии|[PDF](print/pair-A6.pdf)|[PDF](print/front-A6.pdf)|[PDF](print/back-A6.pdf)|
+
+Перед тиражом проверьте живой оттиск. Для домашней пробы печатайте check-A4.pdf при 100% на листе А4. Отрезок под макетами должен быть 100 мм. Проверьте камерой QR и читаемость карты. Подгонку под лист отключите.
+
+## Сборка
+Python 3.12, Inkscape, Ghostscript, Liberation Sans и Noto Serif. Georgia выбрана первой в SVG. При установке Georgia перепроверьте длину строк. Рабочий каталог paper-edition.
 
     python3 -m pip install -r requirements.txt
     python3 scripts/build.py
+    python3 scripts/prepress.py
     python3 -m http.server 3000
 
-Открыть /preview/. PDF proof печатать при 100% без подгонки. PNG с обрезкой до A6. В print — RGB-пробы с вылетом 3 мм по периметру, надписи переведены в кривые. До выбора типографии не передавать. Для архива из корня репозитория после коммита выполнить `git archive -o paper-edition/preview/paper-edition.zip HEAD paper-edition`.
+Открыть /preview/. Для prepress.py требуется FOGRA39L_coated.icc из TeX Live colorprofiles. Путь задаётся переменной FOGRA39. Скрипт предназначен для этой векторной палитры и останавливается на растрах. Для фотоверсии используйте цветоуправляемый экспорт типографии из RGB. После изменения материалов повторно выпустите все PDF и проверьте отчёт. Для архива из корня репозитория после коммита выполните `git archive -o paper-edition/preview/paper-edition.zip HEAD paper-edition`. Сам ZIP исключён из вложения.
 
-Сборка перезаписывает layouts, PNG и PDF. Сохраняйте ручные правки отдельно. Редактируйте тексты и координаты в scripts/build.py. В SVG слой Miniatures содержит группы mini-1…10 в порядке ТЗ, отдельно менять transform и содержимое. Для финала заменить ромбы изображениями, проверить привязки и кадрирование. Фотографии 33,5 × 13 мм требуют минимум 396 × 154 px после кадрирования.
+## Замена иллюстраций
+[Лицевой SVG](layouts/front.svg) и [оборот](layouts/back.svg) самодостаточны. В Inkscape откройте слой Miniatures, выберите группу mini-1…10, измените размер, положение или рисунок. Сохраняйте ручные правки отдельно от генерируемого каталога layouts.
 
+Для воспроизводимой замены измените файл assets/miniatures/01.svg…10.svg. Используйте прозрачный viewBox 0 0 100 100, простые векторные контуры без внешних ссылок и повторяющихся ID. Первые семь номеров совпадают с рынками, далее вертеп, памятник и базилика. Список positions в scripts/build.py задаёт центр и ширину в мм от верхнего левого угла с вылетом. Рисунки на обороте используют те же файлы. Слои Postcards и Seal независимы.
+
+Каждую сцену на обороте можно заменить файлом assets/photos/01.jpg…07.jpg или PNG. Подготовьте кадр 33,5 × 13 мм, минимум 396 × 154 px, права на коммерческую печать обязательны. Тексты находятся в scripts/build.py.
+
+## Геоданные
 OSM API 13.12.2026, © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright). Геоданные OSM распространяются по ODbL. Исходные запросы
 - https://api.openstreetmap.org/api/0.6/map?bbox=7.588,50.355,7.611,50.369
 - https://api.openstreetmap.org/api/0.6/way/873281528/full (замыкание внешнего контура реки)
