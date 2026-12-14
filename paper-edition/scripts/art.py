@@ -57,34 +57,25 @@ def asset(n):
  if not file.exists():
   file.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><title>'+titles[n-1]+'</title>'+drawing(n)+'</svg>')
  return file.read_text().split('>',1)[1].rsplit('</svg>',1)[0]
+png_names={1:'01-angel',3:'03-pyramid',5:'05-liebfrauen',7:'07-wheel',
+           8:'nativity',9:'monument',10:'kastor'}
+
+def raster(file,x,y,w,h,mode="meet",unit=1):
+ with Image.open(file) as im:
+  density=(min if mode=='slice' else max)(im.width/w,im.height/h)*25.4
+  if density/unit<300:raise ValueError(f'{file}: {density:.1f} dpi')
+  mime=Image.MIME[im.format]
+ data=b64encode(file.read_bytes()).decode()
+ return f'<image xmlns:xlink="http://www.w3.org/1999/xlink" x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid {mode}" xlink:href="data:{mime};base64,{data}"/>'
+
 def miniature(n,x,y,w):
+ if n in png_names:
+  f=Path('assets/miniatures',png_names[n]+'.png')
+  return raster(f,x-w/2,y-w/2,w,w)
  return place(x-w/2,y-w/2,w/100,asset(n))
 def tree(x,y,k):
  return place(x,y,k,path('M0 -36L-9 -18H-6L-14 -7H-10L-17 0H17L10 -7H14L6 -18H9Z',pine)+path('M0 -36L-8 -20L0 -23L8 -20Z',snow)+dot(0,-12,1.7,butter))
 def scene(n,x,y,w=33.5):
- for ext in ['jpg','png']:
-  f=Path(f'assets/photos/{n:02}.{ext}')
-  if f.exists():
-   im=Image.open(f)
-   assert min(im.width/w,im.height/(w*13/33.5))*25.4>=300
-   data=b64encode(f.read_bytes()).decode()
-   return f'<image xmlns:xlink="http://www.w3.org/1999/xlink" x="{x}" y="{y}" width="{w}" height="{w*13/33.5}" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/{im.format.lower()};base64,{data}"/>'
- sky=[slate,blue,pine,wine,blue,slate,pine,blue,'#ba6951',blue][n-1]
- d=rect(0,0,268,104,sky)+dot([208,77,215,189,205,78,207,80,219,207][n-1],24,13,butter)
- for i in range(25):d+=dot((i*71+n*9)%264+2,(i*i*7+n*3)%65+2,1.2,snow)
- d+=path('M0 78Q70 61 136 80T268 69V104H0Z',sea)
- for j in range(8):
-  h=12+(j*13+n*7)%21
-  d+=rect(j*33,87-h,29,h,wood)+path(f'M{j*33} {87-h}l14 -12 15 12Z',snow)+windows(j*33+4,90-h,2)
- d+=path('M0 87Q50 78 110 86T268 81V104H0Z',snow)
- d+=tree(23,97,1.3)+tree(54,91,1.9)+tree(235,94,1.85)+tree(254,99,.8)
- if n==3:d+=place(95,14,.88,asset(n))
- else:d+=place(90,3,.97,asset(n))
- if n in [1,3,4,7]:
-  for side in [0,1]:
-   for i in range(8):
-    d+=dot(5+10*i+side*184,11+10*sin(i*.43),2.2,butter)
- if n in [2,5,6,10]:
-  d+=star(186,19,.86)+star(96,26,.63)
- return place(x,y,w/268,d)
+ return raster(Path(f'assets/photos/market-{n:02}.jpg'),x,y,w,13,'slice')
+
 blue='#28566a'

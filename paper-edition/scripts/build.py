@@ -103,7 +103,7 @@ for x,y,k in poi:
   rect(x-2.35,y-1.55,4.7,3.1,blue);txt(x,y+.72,'WC',2.05,'white','middle',1)
 end()
 group('Miniatures')
-positions=[(40,70,7.1),(49,51,8.5),(19.8,76.8,7.7),(15,59,8.3),(38.7,61,7.5),(72,68,8.5),(28.15,81.7,7.1),(53.6,71,7),(96,29,9),(88,44,8)]
+positions=[(40,70,8.5),(49,51,8.5),(19.8,77.4,10.6),(15,59,8.3),(38.7,60.9,9.2),(72,68,8.5),(27.9,81.45,7.4),(53.6,71,9.4),(96,29,10.8),(88,44,10.5)]
 for i,(x,y,w) in enumerate(positions,1):
  add(f'<g id="mini-{i}">'+art.miniature(i,x,y,w)+'</g>')
 end()
@@ -201,28 +201,20 @@ for k,s in enumerate(['Try the Glühwein at','Schängelbar. Local','winegrowers 
 end()
 group('Postcards')
 rect(0,81,154,30,'#eddfc2')
-txt(7,89,'TAKE A PIECE OF KOBLENZ HOME',3.65,red,b=1,ser=True)
-txt(7,94,'Ask your guide about original Koblenz postcards.',2.78)
-txt(7,102.5,'Anatoly Basin — Certified Tour Guide · BVGD',2.85,b=1)
-for n,x,y,angle in [(10,87,85,-8),(9,94,88,6)]:
- add(f'<g transform="translate({x} {y}) rotate({angle} 15 7)">')
- rect(.5,.6,30,14,'#be9c70');rect(0,0,30,14,'white')
- add(art.scene(n,1,1,28))
- txt(15,13.3,'K O B L E N Z',1.45,ink,'middle',1)
- end()
-end();group('Seal')
-add('<g transform="translate(137 94) rotate(-10)">')
-rim=[]
-for i in range(120):
- t=i*math.pi/60
- r=9.85+.22*math.sin(13*t)+.18*math.sin(7*t)
- rim.append((r*math.cos(t),r*math.sin(t)))
-path(rim,'#9b2930')
-for r,c in [(9.7,'#751e27'),(9.25,'#b73333'),(8.35,'#e47854'),(8.05,'#8e202d')]:
- add(f'<circle r="{r}" fill="{c}"/>')
-for k,s in enumerate(['ALL YEAR','ROUND']):txt(0,-.35+k*3,s,2.22,'#ffebc5','middle',1,True)
-for y in [-4.6,4.7]:add(art.star(0,y,.13))
+txt(7,87.6,'TAKE A PIECE OF KOBLENZ HOME',3.65,red,b=1,ser=True)
+txt(7,92.1,'Ask your guide about original Koblenz postcards.',2.78)
+txt(7,98.7,'Anatoly Basin — Certified Tour Guide · BVGD',2.85,b=1)
+txt(7,103,'Photography & postcard designs © 2026 Anatoly Basin',2.33)
+# Show the artwork from both series without the web poster's captions and CTA.
+add('<clipPath id="card-window"><rect x="82" y="84" width="46" height="15.8" rx=".7"/></clipPath><g clip-path="url(#card-window)">')
+add(art.raster(Path('assets/postcards/collection-1.jpg'),82,76.98,46,46*2/3))
 end()
+txt(105,103.3,'Rhine Castles  ·  Koblenz',2.33,ink,'middle',1)
+end()
+group('Seal')
+add('<g transform="translate(129 84.4) scale(.079)"><clipPath id="wax-edge"><path d="M6 114 C7 93 23 85 29 60 Q35 29 63 25 L122 9 Q153 0 170 20 L208 51 Q222 63 220 90 L225 123 Q230 145 206 165 L164 209 Q139 234 109 211 L61 198 Q36 196 29 171 Q4 134 6 114Z"/></clipPath><g clip-path="url(#wax-edge)">')
+add(art.raster(Path('assets/branding/seal.jpg'),0,0,232,225,unit=.079))
+end();end()
 end();save('back')
 pdf=fitz.open()
 for side in ['front','back']:

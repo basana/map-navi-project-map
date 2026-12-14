@@ -1,4 +1,4 @@
-"""Convert the flat vector palette of this edition and validate the print files."""
+"""Convert the sRGB photos and vector palette of this edition and validate the print files."""
 import os, re, json, hashlib, subprocess
 from pathlib import Path
 from functools import lru_cache
@@ -22,9 +22,20 @@ def cmyk(src,dst):
     doc=fitz.open('print/pair-A6.pdf')
     if src.name.startswith('front'):doc.select([0])
     if src.name.startswith('back'):doc.select([1])
-    assert not any(page.get_images() for page in doc), 'Photo edition requires a colour-managed image workflow'
+    # Keep alpha masks as DeviceGray. Convert colour pixels, never PDF image bytes as operators.
     for i in range(1,doc.xref_length()):
         if not doc.xref_is_stream(i):continue
+        if doc.xref_get_key(i,'Subtype')[1]=='/Image':
+            space=doc.xref_get_key(i,'ColorSpace')[1]
+            if space=='/DeviceGray':continue
+            assert space=='/DeviceRGB'
+            pix=fitz.Pixmap(doc,i)
+            assert pix.n==3 and not pix.alpha
+            im=Image.frombytes('RGB',(pix.width,pix.height),pix.samples)
+            data=ImageCms.applyTransform(im,xform).tobytes()
+            doc.xref_set_key(i,'ColorSpace','/DeviceCMYK')
+            doc.update_stream(i,data,compress=True)
+            continue
         raw=doc.xref_stream(i)
         result=rgb.sub(replace,raw)
         assert not re.search(rb'\b(?:rg|RG|scn|SCN|cs|CS|sh)\b',result)
@@ -36,11 +47,20 @@ def cmyk(src,dst):
     doc.save(dst,garbage=4,deflate=True)
 def check(path,n,front,proof=False):
     doc=fitz.open(path)
+    densities=[]
     assert len(doc)==n
     for page in doc:
         for rect,wh in [(page.trimbox,(148,105)),(page.bleedbox,(154,111)),(page.rect,(148,105) if proof else (154,111))]:
             assert all(abs(v*25.4/72-mm)<.01 for v,mm in zip((rect.width,rect.height),wh))
-        assert not page.get_fonts() and not page.get_images()
+        assert not page.get_fonts()
+        info=page.get_image_info()
+        assert len(info)==(7 if front and page.number==0 else 9)
+        for im in info:
+            assert im['cs-name']==('DeviceCMYK' if 'CMYK' in str(path) else 'DeviceRGB')
+            a,b,c,d,_,_=im['transform']
+            dpi=min(72*im['width']/(a*a+b*b)**.5,72*im['height']/(c*c+d*d)**.5)
+            assert dpi>=300,(path,dpi)
+            densities.append(round(dpi,2))
     if 'CMYK' in str(path):
         assert 'FOGRA39' in doc.xref_get_key(doc.pdf_catalog(),'OutputIntents')[1]
         if front:assert b'0 0 0 1 k' in doc[0].read_contents()
@@ -52,7 +72,7 @@ def check(path,n,front,proof=False):
             code=zxingcpp.read_barcode(Image.frombytes('RGB',(pix.width,pix.height),pix.samples))
             assert code and code.text=='https://turrettales.de/', (path,dpi)
     subprocess.run(['gs','-q','-dSAFER','-dBATCH','-dNOPAUSE','-dPDFSTOPONERROR','-sDEVICE=nullpage',str(path)],check=True)
-    return dict(pages=n,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),QR_dpi=[150,300,600] if front else [])
+    return dict(pages=n,image_dpi=densities,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),QR_dpi=[150,300,600] if front else [])
 report={}
 for side in ('front','back','pair'):
     src=Path('print',side+'-A6.pdf')
