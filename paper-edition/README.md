@@ -1,5 +1,5 @@
 # Koblenz Christmas Markets 2026 · A6
-**Фотоверсии 05 A и B · 14 декабря 2026**
+**Фотоверсии 05.1 A и B · 14 декабря 2026**
 
 [PDF A](preview/proof.pdf) · [Проверка на A4](preview/check-A4.pdf) · [ZIP](preview/paper-edition.zip?raw=true) · [Статус и источники](STATUS.md)
 

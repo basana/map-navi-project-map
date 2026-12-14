@@ -58,7 +58,7 @@ def asset(n):
   file.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><title>'+titles[n-1]+'</title>'+drawing(n)+'</svg>')
  return file.read_text().split('>',1)[1].rsplit('</svg>',1)[0]
 png_names={1:'01-angel',3:'03-pyramid',5:'05-liebfrauen',7:'07-wheel',
-           8:'nativity',9:'monument',10:'kastor'}
+           8:'nativity',9:'kaiser-print',10:'kastor'}
 
 def raster(file,x,y,w,h,mode="meet",unit=1):
  with Image.open(file) as im:

@@ -1,6 +1,7 @@
 #!/bin/bash
 set -eu
 cd "$(dirname "$0")/.."
+inkscape assets/miniatures/kaiser-hall.png --export-width=360 --export-filename=assets/miniatures/kaiser-print.png
 python3 scripts/build.py
 python3 scripts/prepress.py
 work=$(mktemp -d)
