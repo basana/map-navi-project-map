@@ -1,4 +1,4 @@
-# Koblenz Christmas Markets 2026 · Ausgabe 03.1
+# Koblenz Christmas Markets 2026 · Ausgabe 03.2
 
 200 Exemplare, DIN A6 quer, 148 × 105 mm, beidseitig vierfarbig. Wunschpapier 170 g/m² matt gestrichen, beschreibbar. Keine Folienkaschierung. Datenformat 154 × 111 mm mit umlaufend 3 mm Beschnitt. TrimBox 148 × 105 mm. Keine Schnittmarken.
 

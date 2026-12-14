@@ -1,5 +1,5 @@
 # Koblenz Christmas Markets 2026 · A6
-**Иллюстрированная версия 03.1 · 14 декабря 2026**
+**Иллюстрированная версия 03.2 · 14 декабря 2026**
 
 [Просмотр на телефоне](preview/proof.pdf) · [Проверка на A4](preview/check-A4.pdf) · [ZIP](preview/paper-edition.zip?raw=true) · [Статус и источники](STATUS.md)
 
@@ -49,3 +49,5 @@ scripts/data.py объединяет XML/OSM и gzip в source/osm по типу
     python3 scripts/build.py
 
 Контрольные суммы в source/merge.txt относятся к распакованным данным. Совпадающие тип, ID и версия с разным содержимым останавливают импорт.
+
+Крепость на правом берегу — assets/miniatures/11.svg с viewBox 0 0 100 56. Масштаб и положение задаёт группа fortress-art в слое Ehrenbreitstein. Контур находится в source/geojson/fortress.geojson.

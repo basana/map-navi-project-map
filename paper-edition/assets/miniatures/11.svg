@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 56">
+<title>Ehrenbreitstein Fortress · Christmas Garden</title>
+<path fill="#244757" d="M12 47A38 38 0 0 1 88 47Z"/>
+<circle cx="65" cy="12" r="6" fill="#ffdfa0"/>
+<path fill="#ffeba4" d="M38 5l1 5 5 1-5 1-1 5-1-5-5-1 5-1zM52 11l1 3 3 1-3 1-1 3-1-3-3-1 3-1zM21 19l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+<path fill="#164b40" d="M0 53L8 43 23 37 40 34 85 36 100 54 62 52 38 56Z"/>
+<path fill="#925139" d="M12 37L43 27 82 32 91 40 55 51 18 47Z"/>
+<path fill="#cf8652" d="M24 28L44 20 74 23 74 37 42 39 24 36Z"/>
+<path fill="#f3c68a" d="M24 28L43 21V36L24 40ZM11 36L55 40V51L11 46Z"/>
+<path fill="#ac603c" d="M55 40L89 31V43L55 51Z"/>
+<path stroke="#603b32" stroke-width="2" fill="none" d="M22 28L43 20 76 23M10 36L55 40 91 31"/>
+<path stroke="#fff1aa" stroke-dasharray="1 3.2" stroke-linecap="round" stroke-width="1.8" fill="none" d="M25 29L43 22 74 25M12 38L55 42 88 34"/>
+<path fill="#49352d" d="M30 48V44a4 4 0 0 1 8 0V49Z"/>
+<path stroke="#483b35" stroke-width="2" stroke-dasharray="2 4" d="M46 30L73 31M58 46L86 39M14 42L27 43M41 45L53 46"/>
+<g fill="#267260"><path d="M8 26L0 45H16ZM81 16L73 36H89ZM92 28L83 49H100Z"/></g>
+<path stroke="#ffda74" stroke-width="1.7" fill="none" d="M5 36L11 34M3 41L13 39M78 26L84 24M76 31L86 29M88 40L95 37M86 46L98 42"/>
+</svg>

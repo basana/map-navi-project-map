@@ -3683,8 +3683,8 @@
 <g transform="translate(97.85484202284778 52.50115666333985)" stroke="#28566a" stroke-width=".43" fill="none"><circle cy="-1.42" r=".49"/><path d="M0 -1V1.6M-1 -0.5H1M-1.6 0Q0 3 1.6 0"/></g>
 <text transform="translate(99.95484202284777 53.301156663339846) rotate(0)" font-family="Liberation Sans" font-size="2.45" fill="#28566a" text-anchor="start" font-weight="700" >3</text>
 <path d="M95.170,46.890 95.669,47.003 96.957,47.352" fill="none" stroke="#6e8885" stroke-width="0.36" stroke-linejoin="round" stroke-linecap="round" />
-<g transform="translate(99.06537790587105 47.11354695842436)" stroke="#28566a" stroke-width=".43" fill="none"><circle cy="-1.42" r=".49"/><path d="M0 -1V1.6M-1 -0.5H1M-1.6 0Q0 3 1.6 0"/></g>
-<text transform="translate(101.16537790587104 47.913546958424355) rotate(0)" font-family="Liberation Sans" font-size="2.45" fill="#28566a" text-anchor="start" font-weight="700" >2</text>
+<g transform="translate(99.06537790587105 48.46354695842436)" stroke="#28566a" stroke-width=".43" fill="none"><circle cy="-1.42" r=".49"/><path d="M0 -1V1.6M-1 -0.5H1M-1.6 0Q0 3 1.6 0"/></g>
+<text transform="translate(101.16537790587104 49.26354695842436) rotate(0)" font-family="Liberation Sans" font-size="2.45" fill="#28566a" text-anchor="start" font-weight="700" >2</text>
 <path d="M62.954,40.187 62.785,39.475" fill="none" stroke="#6e8885" stroke-width="0.36" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M78.813,19.809 79.222,19.786" fill="none" stroke="#6e8885" stroke-width="0.36" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M55.799,41.370 55.784,41.026" fill="none" stroke="#6e8885" stroke-width="0.36" stroke-linejoin="round" stroke-linecap="round" />
@@ -3788,17 +3788,38 @@
 <text transform="translate(54 81.1) rotate(0)" font-family="Liberation Sans" font-size="2.23" fill="#183e37" text-anchor="middle" font-weight="700" stroke="#f7efdf" stroke-width=".85" paint-order="stroke" stroke-linejoin="round">Nativity · Town Hall courtyard</text>
 </g>
 </g>
+<g id="Ehrenbreitstein" inkscape:groupmode="layer" inkscape:label="Ehrenbreitstein">
+<g clip-path="url(#crop)">
+<path d="M139.711,43.690 140.512,44.120 140.003,45.082 138.708,44.421 139.092,43.696 138.880,43.489 138.907,43.219 138.300,42.916 138.214,42.727 137.713,42.620 137.427,42.488 137.059,42.051 136.696,41.376 136.495,40.726 136.351,40.126 136.326,39.553 136.731,38.409 137.576,37.068 138.493,35.103 137.913,34.901 138.279,31.583 140.221,31.878 141.101,30.799 141.836,31.042 142.101,30.159 142.444,26.875 142.573,25.680 142.784,24.632 142.311,21.671 142.387,20.743 142.908,19.510 142.038,19.220 142.097,18.624 143.187,18.706 143.334,18.020 146.506,19.234 148.653,13.121 150.423,8.085 153.015,2.402 154.421,5.576 157.166,11.810 158.304,12.276 158.984,13.623 162.044,14.919 162.724,18.358 164.379,19.175 164.632,19.622 164.931,20.151 165.387,19.931 168.151,18.266 168.029,17.867 168.364,17.778 169.027,17.601 169.673,17.428 169.553,16.987 170.049,16.879 170.500,16.903 170.799,16.938 171.360,17.091 171.714,17.252 172.080,17.497 172.334,17.710 172.655,18.009 172.832,18.390 172.911,18.844 172.853,19.198 172.760,19.472 172.539,19.780 171.536,20.508 168.889,22.325 169.421,23.507 169.166,24.278 163.912,28.471 161.999,30.934 161.211,34.025 156.337,32.232 152.938,32.225 152.936,31.711 152.434,31.732 153.166,30.780 152.967,30.706 153.289,30.259 153.285,30.208 149.656,30.520 148.219,30.886 148.373,31.522 147.699,32.227 147.051,31.916 146.382,32.925 141.624,40.353 139.711,43.690" fill="#e4d7b8" stroke="#cdb997" stroke-width="0.24" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M89.906,51.954 93.713,48.872 151.551,2.069 153.925,0.148 155.309,-0.972" fill="none" stroke="#f7efdf" stroke-width="0.82" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M89.906,51.954 93.713,48.872 151.551,2.069 153.925,0.148 155.309,-0.972" fill="none" stroke="#28566a" stroke-width="0.31" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="89.90554800000476" cy="51.95399999998017" r=".85" fill="#28566a"/>
+<g transform="translate(110.83433549806804 35.017350611507965)"><path d="M-1 .8L1 -.8M0 0V1.6" stroke="#28566a" stroke-width=".48"/><rect x="-2.6" y="1.5" width="5.2" height="3.9" rx="1" fill="#8b2934" stroke="#f7efdf" stroke-width=".25"/><path d="M-2 2.2h1.7v1.7H-2zM.3 2.2H2v1.7H.3z" fill="#f7efdf"/></g>
+<text transform="translate(112.43433549806804 32.117350611507966) rotate(-39)" font-family="Liberation Sans" font-size="2.4" fill="#28566a" text-anchor="middle" font-weight="700" stroke="#f7efdf" stroke-width=".85" paint-order="stroke" stroke-linejoin="round">Cable car</text>
+</g>
+<g id="fortress-art" transform="translate(120 19.5) scale(.275)">
+<title>Ehrenbreitstein Fortress · Christmas Garden</title>
+<path fill="#244757" d="M12 47A38 38 0 0 1 88 47Z"/>
+<circle cx="65" cy="12" r="6" fill="#ffdfa0"/>
+<path fill="#ffeba4" d="M38 5l1 5 5 1-5 1-1 5-1-5-5-1 5-1zM52 11l1 3 3 1-3 1-1 3-1-3-3-1 3-1zM21 19l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+<path fill="#164b40" d="M0 53L8 43 23 37 40 34 85 36 100 54 62 52 38 56Z"/>
+<path fill="#925139" d="M12 37L43 27 82 32 91 40 55 51 18 47Z"/>
+<path fill="#cf8652" d="M24 28L44 20 74 23 74 37 42 39 24 36Z"/>
+<path fill="#f3c68a" d="M24 28L43 21V36L24 40ZM11 36L55 40V51L11 46Z"/>
+<path fill="#ac603c" d="M55 40L89 31V43L55 51Z"/>
+<path stroke="#603b32" stroke-width="2" fill="none" d="M22 28L43 20 76 23M10 36L55 40 91 31"/>
+<path stroke="#fff1aa" stroke-dasharray="1 3.2" stroke-linecap="round" stroke-width="1.8" fill="none" d="M25 29L43 22 74 25M12 38L55 42 88 34"/>
+<path fill="#49352d" d="M30 48V44a4 4 0 0 1 8 0V49Z"/>
+<path stroke="#483b35" stroke-width="2" stroke-dasharray="2 4" d="M46 30L73 31M58 46L86 39M14 42L27 43M41 45L53 46"/>
+<g fill="#267260"><path d="M8 26L0 45H16ZM81 16L73 36H89ZM92 28L83 49H100Z"/></g>
+<path stroke="#ffda74" stroke-width="1.7" fill="none" d="M5 36L11 34M3 41L13 39M78 26L84 24M76 31L86 29M88 40L95 37M86 46L98 42"/>
+</g>
+<text transform="translate(134 37.3) rotate(0)" font-family="Georgia, Noto Serif" font-size="3.08" fill="#183e37" text-anchor="middle" font-weight="700" stroke="#f7efdf" stroke-width=".85" paint-order="stroke" stroke-linejoin="round">Ehrenbreitstein</text>
+<text transform="translate(134 40.5) rotate(0)" font-family="Liberation Sans" font-size="2.24" fill="#183e37" text-anchor="middle" font-weight="700" stroke="#f7efdf" stroke-width=".85" paint-order="stroke" stroke-linejoin="round">F O R T R E S S</text>
+<text transform="translate(134 45.8) rotate(0)" font-family="Georgia, Noto Serif" font-size="2.88" fill="#8b2934" text-anchor="middle" font-weight="700" stroke="#f7efdf" stroke-width=".85" paint-order="stroke" stroke-linejoin="round">Christmas Garden</text>
+<text transform="translate(134 49.5) rotate(0)" font-family="Liberation Sans" font-size="2.44" fill="#183e37" text-anchor="middle" font-weight="400" stroke="#f7efdf" stroke-width=".85" paint-order="stroke" stroke-linejoin="round">Ticketed light trail</text>
+</g>
 <g id="Key" inkscape:groupmode="layer" inkscape:label="Key">
-<rect x="118" y="17" width="30" height="32" fill="#f7efdf"/>
-<rect x="118" y="17" width="30" height="0.4" fill="#b58639"/>
-<text transform="translate(133 22.5) rotate(0)" font-family="Georgia, Noto Serif" font-size="2.8" fill="#8b2934" text-anchor="middle" font-weight="700" >YOUR SHIP</text>
-<text transform="translate(133 27.0) rotate(0)" font-family="Liberation Sans" font-size="2.52" fill="#183e37" text-anchor="middle" font-weight="400" >Ask your crew for</text>
-<text transform="translate(133 30.4) rotate(0)" font-family="Liberation Sans" font-size="2.52" fill="#183e37" text-anchor="middle" font-weight="400" >the river and pier</text>
-<text transform="translate(133 33.8) rotate(0)" font-family="Liberation Sans" font-size="2.52" fill="#183e37" text-anchor="middle" font-weight="400" >before you set off.</text>
-<text transform="translate(121 39) rotate(0)" font-family="Liberation Sans" font-size="2.3" fill="#183e37" text-anchor="start" font-weight="700" >River</text>
-<text transform="translate(121 45) rotate(0)" font-family="Liberation Sans" font-size="2.3" fill="#183e37" text-anchor="start" font-weight="700" >Pier</text>
-<path d="M128.000,39.000 145.000,39.000" fill="none" stroke="#b58639" stroke-width="0.22" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M128.000,45.000 145.000,45.000" fill="none" stroke="#b58639" stroke-width="0.22" stroke-linejoin="round" stroke-linecap="round" />
 <rect x="118" y="57" width="30" height="40" fill="#f7efdf"/>
 <rect x="118" y="57" width="30" height="0.4" fill="#b58639"/>
 <text transform="translate(133 62) rotate(0)" font-family="Georgia, Noto Serif" font-size="2.8" fill="#8b2934" text-anchor="middle" font-weight="700" >DIGITAL GUIDE</text>

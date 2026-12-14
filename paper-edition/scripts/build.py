@@ -68,6 +68,7 @@ for i,a,r in piers:
  path(a,s='#6e8885',w=.36)
  x,y=LineString(a).centroid.coords[0]
  if i in rhine_ids and r in {'1','2','3','4','5'}:
+  if r=='2':y+=1.35
   anchor(x+3,y);txt(x+5.1,y+.8,r,2.45,blue,b=1)
  if i=='689169202':anchor(x,y-2.2)
 for b in berths:
@@ -115,15 +116,26 @@ for n,(x,y) in zip(names,[(44,77),(51,58.5),(21.5,70),(14.5,51.7),(34,53.8),(68,
  txt(x,y,n,2.38,'#443a32','middle',1,False,True)
 txt(54,81.1,'Nativity · Town Hall courtyard',2.23,ink,'middle',1,False,True)
 end();end()
+group('Ehrenbreitstein')
+add('<g clip-path="url(#crop)">')
+fort=json.loads(Path('source/geojson/fortress.geojson').read_text())
+path([xy(p) for p in fort['geometry']['coordinates'][0]],'#e4d7b8','#cdb997',.24)
+cable=shape(170857755)
+path(cable,s=paper,w=.82)
+path(cable,s=blue,w=.31)
+x,y=P['633604642']
+add(f'<circle cx="{x}" cy="{y}" r=".85" fill="{blue}"/>')
+x,y=LineString(cable).interpolate(.32,normalized=True).coords[0]
+add(f'<g transform="translate({x} {y})"><path d="M-1 .8L1 -.8M0 0V1.6" stroke="{blue}" stroke-width=".48"/><rect x="-2.6" y="1.5" width="5.2" height="3.9" rx="1" fill="{red}" stroke="{paper}" stroke-width=".25"/><path d="M-2 2.2h1.7v1.7H-2zM.3 2.2H2v1.7H.3z" fill="{paper}"/></g>')
+txt(x+1.6,y-2.9,'Cable car',2.4,blue,'middle',1,False,True,-39)
+end()
+add('<g id="fortress-art" transform="translate(120 19.5) scale(.275)">'+Path('assets/miniatures/11.svg').read_text().split('>',1)[1].rsplit('</svg>',1)[0]+'</g>')
+txt(134,37.3,'Ehrenbreitstein',3.08,ink,'middle',1,True,True)
+txt(134,40.5,'F O R T R E S S',2.24,ink,'middle',1,False,True)
+txt(134,45.8,'Christmas Garden',2.88,red,'middle',1,True,True)
+txt(134,49.5,'Ticketed light trail',2.44,ink,'middle',0,False,True)
+end()
 group('Key')
-rect(118,17,30,32,paper)
-rect(118,17,30,.4,gold)
-txt(133,22.5,'YOUR SHIP',2.8,red,'middle',1,True)
-for j,t in enumerate(['Ask your crew for','the river and pier','before you set off.']):
- txt(133,27+j*3.4,t,2.52,ink,'middle')
-txt(121,39,'River',2.3,ink,b=1)
-txt(121,45,'Pier',2.3,ink,b=1)
-for y in [39,45]:path([(128,y),(145,y)],s=gold,w=.22)
 rect(118,57,30,40,paper)
 rect(118,57,30,.4,gold)
 txt(133,62,'DIGITAL GUIDE',2.8,red,'middle',1,True)
