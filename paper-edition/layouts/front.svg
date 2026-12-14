@@ -3804,12 +3804,14 @@
 <rect x="65.89999999999999" y="72.55" width="5.4" height="3.5" fill="#28566a"/>
 <text transform="translate(68.6 75.1) rotate(0)" font-family="Liberation Sans" font-size="2.24" fill="white" text-anchor="middle" font-weight="700" >WC</text>
 </g>
+<g id="wc-tip" transform="translate(62.25 98.7) scale(.8) translate(-62.25 -98.7)">
 <rect x="44" y="83.5" width="36.5" height="15.2" fill="#f7efdf"/>
 <rect x="44" y="83.5" width="36.5" height="0.4" fill="#28566a"/>
 <text transform="translate(45.3 87) rotate(0)" font-family="Liberation Sans" font-size="2.36" fill="#28566a" text-anchor="start" font-weight="700" >WC · Passage between 3 &amp; 5</text>
 <text transform="translate(45.3 90.2) rotate(0)" font-family="Liberation Sans" font-size="2.36" fill="#28566a" text-anchor="start" font-weight="700" >WC · Görresplatz car park</text>
 <text transform="translate(45.3 94) rotate(0)" font-family="Liberation Sans" font-size="2.49" fill="#183e37" text-anchor="start" font-weight="400" >You can also ask to use the</text>
 <text transform="translate(45.3 97.1) rotate(0)" font-family="Liberation Sans" font-size="2.49" fill="#183e37" text-anchor="start" font-weight="400" >toilet at a café or restaurant.</text>
+</g>
 </g>
 </g>
 <g id="Ehrenbreitstein" inkscape:groupmode="layer" inkscape:label="Ehrenbreitstein">

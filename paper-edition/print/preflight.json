@@ -1,7 +1,7 @@
 {
   "print/front-A6.pdf": {
     "pages": 1,
-    "sha256": "2f3ef85c5909b59c45c0880e5775162b37a17119df903e56795039f8a1d04f3c",
+    "sha256": "51f428e45118952d6890fdbfae5032f242c58dcdb1a9a82467c7b2074438fd40",
     "QR_dpi": [
       150,
       300,
@@ -10,7 +10,7 @@
   },
   "print/front-A6-CMYK.pdf": {
     "pages": 1,
-    "sha256": "a94ede4e9e6ba41b0c3d985ca101ef0ee847d3ed6053a08a25791db5669d11d0",
+    "sha256": "62512daec50e89d08c5a280b1ec811cb48ec4a047ea7dbc9c346b72d15e43273",
     "QR_dpi": [
       150,
       300,
@@ -19,17 +19,17 @@
   },
   "print/back-A6.pdf": {
     "pages": 1,
-    "sha256": "ec2510edfa2b4805d733e50aea7c67272bd75edbcbc03a8e2c42e82710b0e400",
+    "sha256": "f17b5cd3fe06b822363836a38b7b483c295c3b6484ea00a88bd0e2d3edfdf547",
     "QR_dpi": []
   },
   "print/back-A6-CMYK.pdf": {
     "pages": 1,
-    "sha256": "24586af795ef28a467afc4c665f3ac7b9c58c17a7c86460e721e425515e2cc0d",
+    "sha256": "ba5de756e89ddbfea446bd48849d29cadfde158f5936321d5794366fa257437c",
     "QR_dpi": []
   },
   "print/pair-A6.pdf": {
     "pages": 2,
-    "sha256": "0602b7a4bf121c9438fe6267741ba0d01ae243838a13a015acfc8cbc1b86724a",
+    "sha256": "76bfee0ae570cd2d1155651a032aec26e713f1526f38e75c5077ced97909dd47",
     "QR_dpi": [
       150,
       300,
@@ -38,7 +38,7 @@
   },
   "print/pair-A6-CMYK.pdf": {
     "pages": 2,
-    "sha256": "0982226c152388a3a3b4678e17b96fc502d412d1364bf59267fd773d56581d84",
+    "sha256": "af988aabccffef66b826cc3535eb7f79d47471dc9d42e33b99479cf6cd72c94c",
     "QR_dpi": [
       150,
       300,
@@ -47,7 +47,7 @@
   },
   "preview/proof.pdf": {
     "pages": 2,
-    "sha256": "543a27a8cdebb98d45d57d70ace2633a81acc2f05e683fa42fe608bc88b8aa9e",
+    "sha256": "2fca1aa4698a0758a0f704ddb83b9be3b36e650651e955be7203d44c9292cdbd",
     "QR_dpi": [
       150,
       300,
