@@ -1,4 +1,6 @@
 # 14.12.2026 · Фотоверсии 05.1 A и B
+В печать выбрана B 05.1. [Двухстраничный PDF](release/Koblenz-2026-A6-B-CMYK.pdf) · [Комплект с немецкой памяткой](release/Koblenz-2026-A6-B-CMYK.zip?raw=true). Сборка из проверенных PDF командой `python3 scripts/release.py`. При проверке 14 декабря адрес магазина возвращал 404. Активировать до раздачи.
+
 
 [Обе стороны](preview/proof.pdf) · [Пробная печать A4](preview/check-A4.pdf) · [Результаты проверки PDF](print/preflight.json) · [Сверка OSM](source/geojson/review.geojson)
 
