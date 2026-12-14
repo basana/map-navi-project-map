@@ -18,7 +18,8 @@ def rect(x,y,w,h,c):add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{
 def txt(x,y,s,z=2.5,c=ink,a='start',b=0,ser=False,halo=False,rot=0):
  f='Georgia, Noto Serif' if ser else 'Liberation Sans'
  h='stroke="#f7efdf" stroke-width=".85" paint-order="stroke" stroke-linejoin="round"' if halo else ''
- add(f'<text transform="translate({x} {y}) rotate({rot})" font-family="{f}" font-size="{z}" fill="{c}" text-anchor="{a}" font-weight="{700 if b else 400}" {h}>{escape(str(s))}</text>')
+ content=escape(str(s)).replace('Schängelbar','<tspan font-weight="700">Schängelbar</tspan>')
+ add(f'<text transform="translate({x} {y}) rotate({rot})" font-family="{f}" font-size="{z}" fill="{c}" text-anchor="{a}" font-weight="{700 if b else 400}" {h}>{content}</text>')
 def path(a,c='none',s='none',w=0,d=''):
  coords=' '.join(f'{x:.3f},{y:.3f}' for x,y in a)
  add(f'<path d="M{coords}" fill="{c}" stroke="{s}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round" {d}/>')
@@ -213,7 +214,9 @@ for j,n in enumerate(names):
 group('Guide-tip')
 rect(113.5,52,33.5,25,ink)
 txt(116,57,'A LOCAL TIP',2.8,'#f5d490',b=1,ser=True)
-for k,s in enumerate(['Try mulled wine at','Schängelbar. Local','growers make it','with their own wine.']):txt(116,62+k*3.6,s,2.6,'white')
+tip=['Try the mulled wine at','Schängelbar (No. 1),','made by local winegrowers','from their own wine.']
+for k,s in enumerate(tip):
+ txt(115.6,61.8+k*3.7,s,2.4,'white',b=(k==1))
 end()
 group('Postcards')
 rect(0,81,154,30,'#eddfc2')
