@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Middle Rhine Collection · X-MAP+Card</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:780px;background:#f8efdf;color:#163832;font:16px/1.45 system-ui}a{color:inherit}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{padding:14px 5%;font-size:14px}header b{letter-spacing:2px}img{width:100%;height:auto;display:block;border-block:1px solid #bb9457}main{padding:0 5%}h1,h2,summary,b{color:#76142a;font-family:Georgia,serif}h1{font-size:clamp(23px,5vw,36px);margin:18px 0 0}h2,summary{font-size:20px;margin:0;font-weight:bold}p{margin:5px 0 12px;font-size:15px}article,details{padding:16px 0;border-bottom:1px solid #ccb182}button,output{display:inline-grid;place-items:center;min-width:44px;height:44px}button{background:#fffaf0;color:#76142a;border:1px solid #bb9457;border-radius:50%;font-size:24px;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45}summary{cursor:pointer;padding:7px 0}section{padding:18px 0;text-align:center}#mail{background:#76142a;color:white;font-weight:bold;text-decoration:none;padding:14px;display:block;border-radius:6px;margin:12px 0}footer{justify-content:center;border-top:1px solid #ccb182}#list{white-space:pre-line}
+</style>
+<header><b>MAP NAVI</b><a href="https://turrettales.de/">← Back to Navigator</a></header>
+<a href="#shop"><img width="1536" height="1024" src="rhine.jpg" alt="The Middle Rhine Collection — explore all postcards"></a>
+<main id="shop"><h1>Take a piece of Koblenz home</h1>
+<p>Choose a set or pick individual postcards. <a href="rhine.jpg">View artwork</a></p>
+<div id="sets"></div>
+<details><summary>Single postcards · €3 each</summary><div id="cards"></div></details>
+<section><h2 id="total" aria-live="polite">Your selection</h2><p id="list"></p>
+<a id="mail" href="mailto:allyearoundtour@gmail.com">Ask about postcards</a>
+<p>Send the draft in your email app. We’ll confirm availability, delivery costs and payment details by email. No payment is taken here.</p>
+<a href="mailto:allyearoundtour@gmail.com">allyearoundtour@gmail.com</a></section></main>
+<footer>© 2026 Anatoly Basin · Koblenz</footer>
+<script>
+const catalog={
+  "version": "2026-12-03",
+  "currency": "EUR",
+  "items": [
+    {
+      "id": "card-01",
+      "title": "St. Castor Basilica",
+      "price": 3
+    },
+    {
+      "id": "card-02",
+      "title": "Marksburg Castle",
+      "price": 3
+    },
+    {
+      "id": "card-03",
+      "title": "Stolzenfels — Front View",
+      "price": 3
+    },
+    {
+      "id": "card-04",
+      "title": "Rhine & Moselle — Telescope View",
+      "price": 3
+    },
+    {
+      "id": "card-05",
+      "title": "German Corner — View from Ehrenbreitstein",
+      "price": 3
+    },
+    {
+      "id": "card-06",
+      "title": "German Corner — Through the Trees",
+      "price": 3
+    },
+    {
+      "id": "card-07",
+      "title": "Stolzenfels — Castle Gardens",
+      "price": 3
+    },
+    {
+      "id": "card-08",
+      "title": "Emperor William I — German Corner",
+      "price": 3
+    }
+  ],
+  "sets": [
+    {
+      "id": "rhine-castles",
+      "title": "Rhine Castles Collection",
+      "members": [
+        "card-03",
+        "card-07",
+        "card-02"
+      ],
+      "price": 8
+    },
+    {
+      "id": "koblenz",
+      "title": "Koblenz Collection",
+      "members": [
+        "card-08",
+        "card-05",
+        "card-06",
+        "card-01"
+      ],
+      "price": 9
+    }
+  ],
+  "contact": {
+    "email": "allyearoundtour@gmail.com"
+  }
+};
+const el=id=>document.getElementById(id);
+const products=[...catalog.sets,...catalog.items];
+function refresh(){
+ let sum=0, lines=[];
+ for(const p of products)if(p.qty){
+  sum+=p.qty*p.price;
+  lines.push(p.qty+' × '+p.title+' — €'+p.qty*p.price);
+ }
+ el('total').textContent=sum?'Subtotal · €'+sum:'Your selection';
+ el('list').textContent=lines.join('\n');
+ el('mail').textContent=sum?'Request order by email':'Ask about postcards';
+ const body=sum?'I would like to order:\n'+lines.join('\n')+'\nSubtotal: €'+sum+'\nPlease confirm availability and delivery costs.':'Please tell me more about The Middle Rhine Collection.';
+ el('mail').href='mailto:'+catalog.contact.email+'?subject=Koblenz%20postcards&body='+encodeURIComponent('Hello Anatoly,\n\n'+body);
+}
+for(const p of products){
+ p.qty=0;
+ const row=document.createElement('article');
+ const desc=p.members?.map(id=>catalog.items.find(i=>i.id===id).title).join(' · ');
+ row.innerHTML='<h2>'+p.title+'</h2>'+(desc?'<p>'+desc+'</p>':'')+'<div class="row"><strong>'+(desc?p.members.length+' cards · ':'')+'€'+p.price+'</strong><div><button>−</button><output>0</output><button>+</button></div></div>';
+ el(desc?'sets':'cards').append(row);
+ const [minus,plus]=row.querySelectorAll('button');
+ minus.disabled=true;
+ for(const btn of [minus,plus]){
+  btn.setAttribute('aria-label',(btn===plus?'Add ':'Remove ')+p.title);
+  btn.onclick=()=>{
+   p.qty+=btn===plus?1:-1;
+   row.querySelector('output').value=p.qty;
+   minus.disabled=!p.qty;
+   plus.disabled=p.qty===99;
+   refresh();
+  };
+ }
+}
+refresh();
+</script></html>
