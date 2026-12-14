@@ -68,7 +68,7 @@ def check(path,n,front,proof=False):
     for page in doc:
         guide=front and page.number==0
         target='https://turrettales.de/' if guide else 'https://turrettales.de/postcards/'
-        clip=fitz.Rect(119,62,147,90) if guide else fitz.Rect(71,82,94,105)
+        clip=fitz.Rect(119,62,147,90) if guide else fitz.Rect(55,82,77,105)
         if proof:clip=clip+(-3,-3,-3,-3)
         for dpi in [150,300,600]:
             pix=page.get_pixmap(dpi=dpi,clip=clip*(72/25.4))
