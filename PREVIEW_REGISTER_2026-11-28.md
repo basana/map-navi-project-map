@@ -42,6 +42,7 @@
 
 ## E. X-MAP+Card — Christmas Edition 2026 (14 December)
 
+- [Production](https://turrettales.de/) · [Postcards](https://turrettales.de/postcards/) · 14.12.2026 · Владелец опубликовал навигатор и магазин через Netlify Drop. Обе страницы HTTP 200, совпали 29 файлов обновления. Chromium 320/390/768/1280 px, 19 изображений с увеличением, 10 товаров, суммы и ссылки WhatsApp и email без отправки. Stripe и PayPal отключены.
 - [Навигатор с магазином](https://basana.github.io/map-navi-project-map/x-map-card/navi/?mode=xmas) · Изолированная сборка на базе 3bff0c2. Вторая вкладка открывает магазин внутри навигатора. В рождественском режиме обращение перенесено в контакты, подпись скрыта, быстрые кнопки перенесены в замки. Убраны рейсы 28–30 ноября из поиска и списка. Без Netlify.
 
 - [Интернет-Preview](https://basana.github.io/map-navi-project-map/x-map-card/) · [GitHub](https://github.com/basana/turret-tales-preview/commit/82a1c3569649226e97e5e6e7b7418167ac2bd4a3)
