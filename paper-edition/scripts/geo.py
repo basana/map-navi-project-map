@@ -57,4 +57,11 @@ for i,a,r in piers:
   feature('LineString',[N[j] for j in W[i]],osm=i,ref=r,status='verify use and numbering')
 with open('source/geojson/port.json') as f: berths=json.load(f)
 for berth in berths:feature('Point',[berth['lon'],berth['lat']],name=berth['title'],address=berth['address'],source='https://koblenz.leanetec.com/api/calendar/ongetpublicberthrows')
+old_town_wc = {
+ '4127673502': ('Passage from Am Plan to Liebfrauenkirche',25.3,65.3),
+ '10130680665': ('Görresplatz underground car park',68.6,74.3),
+}
+for node,(location,_,_) in old_town_wc.items():
+ assert tags(db['node',node]).get('amenity')=='toilets'
+ feature('Point',N[node],osm='n'+node,amenity='toilets',location=location)
 with open('source/geojson/review.geojson','w') as f:json.dump(dict(type='FeatureCollection',features=features),f,ensure_ascii=False,indent=2)

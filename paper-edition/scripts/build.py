@@ -103,7 +103,7 @@ for x,y,k in poi:
   rect(x-2.35,y-1.55,4.7,3.1,blue);txt(x,y+.72,'WC',2.05,'white','middle',1)
 end()
 group('Miniatures')
-positions=[(40,70,7.1),(49,51,8.5),(19.8,76.8,7.7),(15,59,8.3),(38.7,61,7.5),(70,71,9),(28.15,81.7,7.1),(53.6,71,7),(96,29,9),(88,44,8)]
+positions=[(40,70,7.1),(49,51,8.5),(19.8,76.8,7.7),(15,59,8.3),(38.7,61,7.5),(72,68,8.5),(28.15,81.7,7.1),(53.6,71,7),(96,29,9),(88,44,8)]
 for i,(x,y,w) in enumerate(positions,1):
  add(f'<g id="mini-{i}">'+art.miniature(i,x,y,w)+'</g>')
 end()
@@ -111,10 +111,29 @@ group('Markets')
 for j,g in enumerate(areas):
  x,y=g.centroid.coords[0]
  if j==6:y-=2.7
+ if j==5:y-=1.1
  badge(x,y,j+1)
-for n,(x,y) in zip(names,[(44,77),(51,58.5),(21.5,70),(14.5,51.7),(34,53.8),(68,78),(31,93)]):
+for n,(x,y) in zip(names,[(44,77),(51,58.5),(21.5,70),(14.5,51.7),(34,53.8),(68,78.4),(31,93)]):
  txt(x,y,n,2.38,'#443a32','middle',1,False,True)
 txt(54,81.1,'Nativity · Town Hall courtyard',2.23,ink,'middle',1,False,True)
+end()
+group('Old-town-WC')
+for node,(location,x,y) in old_town_wc.items():
+ u,v=P[node]
+ add(f'<g id="wc-{node}"><title>{location}</title>')
+ for color,width in [(paper,.78),(blue,.35)]:
+  path([(x,y),(u,v)],s=color,w=width)
+ add(f'<circle cx="{u}" cy="{v}" r=".53" fill="{blue}" stroke="{paper}" stroke-width=".15"/>')
+ rect(x-2.95,y-2,5.9,4,paper)
+ rect(x-2.7,y-1.75,5.4,3.5,blue)
+ txt(x,y+.8,'WC',2.24,'white','middle',1)
+ end()
+rect(44,83.5,36.5,15.2,paper)
+rect(44,83.5,36.5,.4,blue)
+txt(45.3,87,'WC · Passage between 3 & 5',2.36,blue,b=1)
+txt(45.3,90.2,'WC · Görresplatz car park',2.36,blue,b=1)
+txt(45.3,94,'You can also ask to use the',2.49,ink)
+txt(45.3,97.1,'toilet at a café or restaurant.',2.49,ink)
 end();end()
 group('Ehrenbreitstein')
 add('<g clip-path="url(#crop)">')

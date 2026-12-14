@@ -836,6 +836,36 @@
         "address": "Peter-Altmeier-Ufer 60",
         "source": "https://koblenz.leanetec.com/api/calendar/ongetpublicberthrows"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.5956658,
+          50.3605264
+        ]
+      },
+      "properties": {
+        "osm": "n4127673502",
+        "amenity": "toilets",
+        "location": "Passage from Am Plan to Liebfrauenkirche"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.6009901,
+          50.359697
+        ]
+      },
+      "properties": {
+        "osm": "n10130680665",
+        "amenity": "toilets",
+        "location": "Görresplatz underground car park"
+      }
     }
   ]
 }
