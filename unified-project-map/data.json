@@ -1457,11 +1457,11 @@
       "group": "partners",
       "title": "Koblenz-Touristik",
       "subtitle": "Erste Firma für den Navigator · Demo zuerst",
-      "status": "verify",
-      "summary": "Lokale Tourismusfirma in Koblenz, bei der Anatoly zertifiziert ist.",
+      "status": "planned",
+      "summary": "Koblenz Touristik · Koblenz-Touristik · Lokale Tourismusfirma in Koblenz, bei der Anatoly zertifiziert ist.",
       "details": "Zuerst die Demo für Koblenz zeigen (Standard- und Weihnachtsversion), dann das Angebot. Wer zahlt, ist offen.",
       "where": "Projekt MAP: aktuelle-schritte, Punkt 21",
-      "next": "Termin für die Vorführung vereinbaren; was brauchen sie?",
+      "next": "Встреча подтверждена: 27.01.2027, 14:00–16:00. См. kt-meeting-2027.",
       "source": "turret-tales",
       "original": {
         "id": "koblenztouristik",
@@ -2737,7 +2737,7 @@
       "id": "kt-meeting-2027",
       "group": "partners",
       "title": "Koblenz-Touristik — встреча 27.01.2027",
-      "summary": "14:00–16:00; Anne-Carin Ebel, Frau Bersch. Подтверждение отправлено 15.12.2026.",
+      "summary": "Koblenz Touristik · Koblenz-Touristik · 14:00–16:00; Anne-Carin Ebel, Frau Bersch. Подтверждение отправлено 15.12.2026.",
       "details": "Подготовить нейтральное демо, Apple Sheet, причалы, Paper Edition, варианты сотрудничества и защиту IP.",
       "status": "planned",
       "source": "map-navi",
@@ -2747,8 +2747,8 @@
       "id": "kt-neutral-demo",
       "group": "navigation",
       "title": "Koblenz Tourism Partner Demo",
-      "summary": "Приоритет Apple Sheet Style. Отдельная конфигурация без рекламы личных экскурсий и продаж автора.",
-      "details": "Нейтральное оформление; официальные предложения и ссылки только после проверки; без логотипа без согласия. Preview отдельно от Production.",
+      "summary": "Koblenz Touristik · Koblenz-Touristik · Приоритет Apple Sheet Style. Отдельная конфигурация без рекламы личных экскурсий и продаж автора.",
+      "details": "Нейтральное оформление; официальные предложения и ссылки только после проверки; без логотипа без согласия. Preview отдельно от Production.\nGPS, достопримечательности, туалеты, аптеки, причалы, Tourist Information, City Tours, Museums & Attractions, Events, Rhine & Moselle Experiences. Убрать личные баннеры, ссылки бронирования, открытки. Сохранить авторство, не использовать чужой логотип. Не дублировать ядро.",
       "status": "planned",
       "source": "map-navi",
       "next": "Подготовка к встрече 27.01.2027"
@@ -2757,8 +2757,8 @@
       "id": "kt-cooperation",
       "group": "partners",
       "title": "Koblenz-Touristik — модели сотрудничества",
-      "summary": "Предложения для обсуждения, не согласованные условия.",
-      "details": "Пилот по причалам; лицензия/white label; интеграция официального бронирования; оплачиваемое сопровождение. Не передавать управление экскурсиями и не обещать эксклюзивность.",
+      "summary": "Koblenz Touristik · Koblenz-Touristik · Предложения для обсуждения, не согласованные условия.",
+      "details": "Пилот по причалам; лицензия/white label; интеграция официального бронирования; оплачиваемое сопровождение. Не передавать управление экскурсиями и не обещать эксклюзивность.\nA: пилот причалов и QR; B: контекстные городские предложения с бронированием в их системе; C: лицензия White Label с сохранением собственности на технологию; D: оплачиваемая интеграция с их разработчиками, разделение прав. Начать с A, показать B, оставить C/D открытыми. Не фиксировать цены заранее.",
       "status": "planned",
       "source": "map-navi",
       "next": "Подготовка к встрече 27.01.2027"
@@ -2767,8 +2767,8 @@
       "id": "kt-ip-protection",
       "group": "legal",
       "title": "Koblenz-Touristik — защита ресурсов",
-      "summary": "До раскрытия непубличных материалов согласовать конфиденциальность.",
-      "details": "Не передавать исходники, ключи, полный набор данных, коммерческие условия и алгоритмы. NDA до технического раскрытия; предупреждение не заменяет NDA. Закрытое демо с контролем доступа.",
+      "summary": "Koblenz Touristik · Koblenz-Touristik · До раскрытия непубличных материалов согласовать конфиденциальность.",
+      "details": "Не передавать исходники, ключи, полный набор данных, коммерческие условия и алгоритмы. NDA до технического раскрытия; предупреждение не заменяет NDA. Закрытое демо с контролем доступа.\nVertraulichkeitshinweis: Die im Rahmen dieser Präsentation vorgestellten, nicht öffentlich zugänglichen Konzepte, technischen Lösungen, Inhalte und Materialien dienen ausschließlich der Prüfung einer möglichen Zusammenarbeit. Eine Weitergabe an Dritte, Vervielfältigung oder eigenständige kommerzielle Nutzung dieser Materialien bedarf meiner vorherigen schriftlichen Zustimmung. Sämtliche Rechte an den von mir erstellten Inhalten, Fotografien, Illustrationen, Designs und Softwarekomponenten bleiben vorbehalten. Die Präsentation beinhaltet keine Übertragung von Nutzungsrechten oder sonstigen Schutzrechten. Vielen Dank für die vertrauliche Behandlung der vorgestellten Unterlagen. Anatoly Basin. NDA отдельно, юридическая проверка; браузерный код доступен для изучения.",
       "status": "planned",
       "source": "map-navi",
       "next": "Подготовка к встрече 27.01.2027"
@@ -2777,11 +2777,56 @@
       "id": "kt-apple-codex",
       "group": "technical",
       "title": "Apple Sheet — Codex / приоритет к 27.01",
-      "summary": "Стабилизировать существующую ветку Apple Sheet; нейтральный профиль Partner Demo.",
-      "details": "Проверить актуальный HEAD, GPS, POI, дистанции, fitBounds, шторки, корабль, offline, iPhone/iPad. Только Preview. Предлагаемый внутренний срок 20.01.2027.",
+      "summary": "Koblenz Touristik · Koblenz-Touristik · Стабилизировать существующую ветку Apple Sheet; нейтральный профиль Partner Demo.",
+      "details": "Проверить актуальный HEAD, GPS, POI, дистанции, fitBounds, шторки, корабль, offline, iPhone/iPad. Только Preview. Предлагаемый внутренний срок 20.01.2027.\nP0. Repo basana/turret-tales-preview; проверить test/apple-sheet-refactor-GM и map-navi/map-viewport-counter-layout, актуальный HEAD и SHA. Единое ядро, нижняя шторка три состояния, верхняя Highlights, горизонтальные POI, iOS safe area, Safari viewport, светлый/тёмный режим, pinch zoom, GPS Follow/Free View, recenter, Haversine при каждом GPS update, fitBounds с padding, A/T/Reset без двойного тапа, без GPS, сохранение/удаление корабля и времени, все причалы, offline, Image Library, lazy/responsive, слабая сеть. Профиль koblenz-touristik-demo без личных продаж; проверенные официальные ссылки, без неподтвержденного API. Отдельная закрытая сборка без секретов; iPhone/iPad/Mac Safari, SHA, результаты, ошибки, две Preview ссылки. Не менять Production/Netlify, не добавлять функции вне задания. Задание подготовлено, запуск не подтвержден.",
       "status": "planned",
       "source": "map-navi",
       "next": "Подготовка к встрече 27.01.2027"
+    },
+    {
+      "id": "kt-paper",
+      "group": "postcards",
+      "title": "Koblenz Touristik — Paper Edition",
+      "summary": "Koblenz Touristik · Koblenz-Touristik · Нейтральная городская карта с QR, без личной рекламы; совместный выпуск только по согласованию.",
+      "details": "Нейтральная городская карта с QR, без личной рекламы; совместный выпуск только по согласованию.",
+      "status": "planned",
+      "source": "map-navi"
+    },
+    {
+      "id": "kt-berths",
+      "group": "navigation",
+      "title": "Koblenz Touristik — Причалы",
+      "summary": "Koblenz Touristik · Koblenz-Touristik · Все пассажирские причалы, сохранение корабля и времени отправления, возврат к причалу; запрос актуальных данных у организации, без выдуманных назначений.",
+      "details": "Все пассажирские причалы, сохранение корабля и времени отправления, возврат к причалу; запрос актуальных данных у организации, без выдуманных назначений.",
+      "status": "planned",
+      "source": "map-navi"
+    },
+    {
+      "id": "kt-presentation",
+      "group": "marketing",
+      "title": "Koblenz Touristik — Презентация DE",
+      "summary": "Koblenz Touristik · Koblenz-Touristik · Немецкоязычная демонстрация: GPS, городская инфраструктура, Highlights, официальное бронирование, преимущества для туристов; не раскрывать внутреннюю архитектуру.",
+      "details": "Немецкоязычная демонстрация: GPS, городская инфраструктура, Highlights, официальное бронирование, преимущества для туристов; не раскрывать внутреннюю архитектуру.",
+      "status": "planned",
+      "source": "map-navi"
+    },
+    {
+      "id": "kt-negotiation",
+      "group": "partners",
+      "title": "Koblenz Touristik — Переговоры",
+      "summary": "Koblenz Touristik · Koblenz-Touristik · Выяснить потребности, данные причалов, существующую систему бронирования, возможности интеграции и сотрудничества с их разработчиками. Риск копирования — гипотеза, не установленный факт.",
+      "details": "Выяснить потребности, данные причалов, существующую систему бронирования, возможности интеграции и сотрудничества с их разработчиками. Риск копирования — гипотеза, не установленный факт.",
+      "status": "planned",
+      "source": "map-navi"
+    },
+    {
+      "id": "kt-schedule",
+      "group": "governance",
+      "title": "Koblenz Touristik — График подготовки",
+      "summary": "Koblenz Touristik · Koblenz-Touristik · 15–22.12 аудит; 23.12–10.01 стабилизация; 11–20.01 материалы; 21–26.01 тесты и репетиция; 27.01 встреча 14–16. Предложенные сроки, не подтверждённые обязательства.",
+      "details": "15–22.12 аудит; 23.12–10.01 стабилизация; 11–20.01 материалы; 21–26.01 тесты и репетиция; 27.01 встреча 14–16. Предложенные сроки, не подтверждённые обязательства.",
+      "status": "planned",
+      "source": "map-navi"
     }
   ],
   "edges": [
@@ -3612,6 +3657,46 @@
     [
       "kt-neutral-demo",
       "apple-partner-modules"
+    ],
+    [
+      "kt-meeting-2027",
+      "kt-paper"
+    ],
+    [
+      "kt-meeting-2027",
+      "kt-berths"
+    ],
+    [
+      "kt-meeting-2027",
+      "kt-presentation"
+    ],
+    [
+      "kt-meeting-2027",
+      "kt-negotiation"
+    ],
+    [
+      "kt-meeting-2027",
+      "kt-schedule"
+    ],
+    [
+      "kt-paper",
+      "paper-edition"
+    ],
+    [
+      "kt-berths",
+      "tt-cruise"
+    ],
+    [
+      "kt-presentation",
+      "kt-neutral-demo"
+    ],
+    [
+      "kt-negotiation",
+      "kt-cooperation"
+    ],
+    [
+      "kt-schedule",
+      "kt-apple-codex"
     ]
   ],
   "sourceCrosslinks": [
