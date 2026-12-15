@@ -747,8 +747,14 @@
       "where": "basana/turret-tales-preview · feature/christmas-edition-2026 · index.html, map-navi-full-panel.js, manifest.json, sw.js, postcards.html, postcards-data.json",
       "next": "Проверить оба QR-кода флаера на iPhone и завершить проверку платёжных аккаунтов.",
       "links": [
-        {"label":"Production · Postcards","url":"https://turrettales.de/postcards/"},
-        {"label": "Интернет-Preview · X-MAP+Card", "url": "https://basana.github.io/map-navi-project-map/x-map-card/"},
+        {
+          "label": "Production · Postcards",
+          "url": "https://turrettales.de/postcards/"
+        },
+        {
+          "label": "Интернет-Preview · X-MAP+Card",
+          "url": "https://basana.github.io/map-navi-project-map/x-map-card/"
+        },
         {
           "label": "Рабочая ветка",
           "url": "https://github.com/basana/turret-tales-preview/tree/feature/christmas-edition-2026"
@@ -2726,6 +2732,56 @@
         "d": "Selbstbedienungs-QR (ohne ?src): allgemeine Auslage, Postkarten, Online. Partner-QR (mit ?src=name): individuell pro Partner, Tracking und Umsatzbeteiligung. Stripe Payment Links für beide: ein Link ohne, einer mit Partner-ID. GoatCounter zeigt beide Quellen getrennt.",
         "check": "Zwei verschiedene Stripe Payment Links anlegen."
       }
+    },
+    {
+      "id": "kt-meeting-2027",
+      "group": "partners",
+      "title": "Koblenz-Touristik — встреча 27.01.2027",
+      "summary": "14:00–16:00; Anne-Carin Ebel, Frau Bersch. Подтверждение отправлено 15.12.2026.",
+      "details": "Подготовить нейтральное демо, Apple Sheet, причалы, Paper Edition, варианты сотрудничества и защиту IP.",
+      "status": "planned",
+      "source": "map-navi",
+      "next": "Подготовка к встрече 27.01.2027"
+    },
+    {
+      "id": "kt-neutral-demo",
+      "group": "navigation",
+      "title": "Koblenz Tourism Partner Demo",
+      "summary": "Приоритет Apple Sheet Style. Отдельная конфигурация без рекламы личных экскурсий и продаж автора.",
+      "details": "Нейтральное оформление; официальные предложения и ссылки только после проверки; без логотипа без согласия. Preview отдельно от Production.",
+      "status": "planned",
+      "source": "map-navi",
+      "next": "Подготовка к встрече 27.01.2027"
+    },
+    {
+      "id": "kt-cooperation",
+      "group": "partners",
+      "title": "Koblenz-Touristik — модели сотрудничества",
+      "summary": "Предложения для обсуждения, не согласованные условия.",
+      "details": "Пилот по причалам; лицензия/white label; интеграция официального бронирования; оплачиваемое сопровождение. Не передавать управление экскурсиями и не обещать эксклюзивность.",
+      "status": "planned",
+      "source": "map-navi",
+      "next": "Подготовка к встрече 27.01.2027"
+    },
+    {
+      "id": "kt-ip-protection",
+      "group": "legal",
+      "title": "Koblenz-Touristik — защита ресурсов",
+      "summary": "До раскрытия непубличных материалов согласовать конфиденциальность.",
+      "details": "Не передавать исходники, ключи, полный набор данных, коммерческие условия и алгоритмы. NDA до технического раскрытия; предупреждение не заменяет NDA. Закрытое демо с контролем доступа.",
+      "status": "planned",
+      "source": "map-navi",
+      "next": "Подготовка к встрече 27.01.2027"
+    },
+    {
+      "id": "kt-apple-codex",
+      "group": "technical",
+      "title": "Apple Sheet — Codex / приоритет к 27.01",
+      "summary": "Стабилизировать существующую ветку Apple Sheet; нейтральный профиль Partner Demo.",
+      "details": "Проверить актуальный HEAD, GPS, POI, дистанции, fitBounds, шторки, корабль, offline, iPhone/iPad. Только Preview. Предлагаемый внутренний срок 20.01.2027.",
+      "status": "planned",
+      "source": "map-navi",
+      "next": "Подготовка к встрече 27.01.2027"
     }
   ],
   "edges": [
@@ -3504,6 +3560,58 @@
     [
       "unified-regional-navigation",
       "tt-mosel"
+    ],
+    [
+      "kt-meeting-2027",
+      "tt-koblenztouristik"
+    ],
+    [
+      "kt-meeting-2027",
+      "kt-neutral-demo"
+    ],
+    [
+      "kt-meeting-2027",
+      "kt-cooperation"
+    ],
+    [
+      "kt-meeting-2027",
+      "kt-ip-protection"
+    ],
+    [
+      "kt-meeting-2027",
+      "kt-apple-codex"
+    ],
+    [
+      "kt-meeting-2027",
+      "paper-edition"
+    ],
+    [
+      "kt-neutral-demo",
+      "apple-sheet-style"
+    ],
+    [
+      "kt-apple-codex",
+      "apple-modular-2027"
+    ],
+    [
+      "kt-neutral-demo",
+      "apple-highlight-engine"
+    ],
+    [
+      "kt-cooperation",
+      "partner-model"
+    ],
+    [
+      "kt-neutral-demo",
+      "tt-cruise"
+    ],
+    [
+      "kt-apple-codex",
+      "apple-connected-sheets"
+    ],
+    [
+      "kt-neutral-demo",
+      "apple-partner-modules"
     ]
   ],
   "sourceCrosslinks": [
@@ -6008,8 +6116,14 @@
           "where": "basana/turret-tales-preview · feature/christmas-edition-2026 · index.html, map-navi-full-panel.js, manifest.json, sw.js, postcards.html, postcards-data.json",
           "next": "Проверить оба QR-кода флаера на iPhone и завершить проверку платёжных аккаунтов.",
           "links": [
-            {"label":"Production · Postcards","url":"https://turrettales.de/postcards/"},
-            {"label": "Интернет-Preview · X-MAP+Card", "url": "https://basana.github.io/map-navi-project-map/x-map-card/"},
+            {
+              "label": "Production · Postcards",
+              "url": "https://turrettales.de/postcards/"
+            },
+            {
+              "label": "Интернет-Preview · X-MAP+Card",
+              "url": "https://basana.github.io/map-navi-project-map/x-map-card/"
+            },
             {
               "label": "Рабочая ветка",
               "url": "https://github.com/basana/turret-tales-preview/tree/feature/christmas-edition-2026"
