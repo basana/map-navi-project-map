@@ -2778,7 +2778,7 @@
       "group": "technical",
       "title": "Apple Sheet — Codex / приоритет к 27.01",
       "summary": "Koblenz Touristik · Koblenz-Touristik · Стабилизировать существующую ветку Apple Sheet; нейтральный профиль Partner Demo.",
-      "details": "Проверить актуальный HEAD, GPS, POI, дистанции, fitBounds, шторки, корабль, offline, iPhone/iPad. Только Preview. Предлагаемый внутренний срок 20.01.2027.\nP0. Repo basana/turret-tales-preview; проверить test/apple-sheet-refactor-GM и map-navi/map-viewport-counter-layout, актуальный HEAD и SHA. Единое ядро, нижняя шторка три состояния, верхняя Highlights, горизонтальные POI, iOS safe area, Safari viewport, светлый/тёмный режим, pinch zoom, GPS Follow/Free View, recenter, Haversine при каждом GPS update, fitBounds с padding, A/T/Reset без двойного тапа, без GPS, сохранение/удаление корабля и времени, все причалы, offline, Image Library, lazy/responsive, слабая сеть. Профиль koblenz-touristik-demo без личных продаж; проверенные официальные ссылки, без неподтвержденного API. Отдельная закрытая сборка без секретов; iPhone/iPad/Mac Safari, SHA, результаты, ошибки, две Preview ссылки. Не менять Production/Netlify, не добавлять функции вне задания. Задание подготовлено, запуск не подтвержден.",
+      "details": "Проверить актуальный HEAD, GPS, POI, дистанции, fitBounds, шторки, корабль, offline, iPhone/iPad. Только Preview. Предлагаемый внутренний срок 20.01.2027.\nP0. Repo basana/turret-tales-preview; проверить test/apple-sheet-refactor-GM и map-navi/map-viewport-counter-layout, актуальный HEAD и SHA. Единое ядро, нижняя шторка три состояния, верхняя Highlights, горизонтальные POI, iOS safe area, Safari viewport, светлый/тёмный режим, pinch zoom, GPS Follow/Free View, recenter, Haversine при каждом GPS update, fitBounds с padding, A/T/Reset без двойного тапа, без GPS, сохранение/удаление корабля и времени, все причалы, offline, Image Library, lazy/responsive, слабая сеть. Профиль koblenz-touristik-demo без личных продаж; проверенные официальные ссылки, без неподтвержденного API. Отдельная закрытая сборка без секретов; iPhone/iPad/Mac Safari, SHA, результаты, ошибки, две Preview ссылки. Не менять Production/Netlify, не добавлять функции вне задания. Задание подготовлено, запуск не подтвержден.\n15.12: P0-A Universal и P0-B Partner Demo развивать параллельно с начала, не последовательно. Две постоянные Preview и независимые статусы; общие исправления через Core, двойная проверка.",
       "status": "planned",
       "source": "map-navi",
       "next": "Подготовка к встрече 27.01.2027"
@@ -2825,6 +2825,33 @@
       "title": "Koblenz Touristik — График подготовки",
       "summary": "Koblenz Touristik · Koblenz-Touristik · 15–22.12 аудит; 23.12–10.01 стабилизация; 11–20.01 материалы; 21–26.01 тесты и репетиция; 27.01 встреча 14–16. Предложенные сроки, не подтверждённые обязательства.",
       "details": "15–22.12 аудит; 23.12–10.01 стабилизация; 11–20.01 материалы; 21–26.01 тесты и репетиция; 27.01 встреча 14–16. Предложенные сроки, не подтверждённые обязательства.",
+      "status": "planned",
+      "source": "map-navi"
+    },
+    {
+      "id": "apple-parallel-a",
+      "group": "technical",
+      "title": "Apple Sheet — P0-A Universal",
+      "summary": "Koblenz Touristik · Основной универсальный навигатор, независимый от партнёрства. Собственная постоянная Preview A; общие исправления через Core.",
+      "details": "Основной универсальный навигатор, независимый от партнёрства. Собственная постоянная Preview A; общие исправления через Core.",
+      "status": "planned",
+      "source": "map-navi"
+    },
+    {
+      "id": "apple-parallel-b",
+      "group": "technical",
+      "title": "Koblenz Touristik — P0-B Partner Demo",
+      "summary": "Koblenz Touristik · Начать одновременно с A, отдельная конфигурация и постоянная Preview B. Без личной рекламы; общие исправления через Core.",
+      "details": "Начать одновременно с A, отдельная конфигурация и постоянная Preview B. Без личной рекламы; общие исправления через Core.",
+      "status": "planned",
+      "source": "map-navi"
+    },
+    {
+      "id": "apple-parallel-qa",
+      "group": "technical",
+      "title": "Apple Sheet — контроль двух Preview",
+      "summary": "Koblenz Touristik · Каждое существенное изменение Core проверять в A и B. Статусы: planned, in progress, committed, preview, verified, blocked. Для каждой задачи SHA, URL, дата проверки, результат, блокер. Предлагаемые контрольные даты: 22.12, 10.01, 20.01, 26.01. Не считать обсуждение началом реализации.",
+      "details": "Каждое существенное изменение Core проверять в A и B. Статусы: planned, in progress, committed, preview, verified, blocked. Для каждой задачи SHA, URL, дата проверки, результат, блокер. Предлагаемые контрольные даты: 22.12, 10.01, 20.01, 26.01. Не считать обсуждение началом реализации.",
       "status": "planned",
       "source": "map-navi"
     }
@@ -3697,6 +3724,34 @@
     [
       "kt-schedule",
       "kt-apple-codex"
+    ],
+    [
+      "kt-apple-codex",
+      "apple-parallel-a"
+    ],
+    [
+      "kt-apple-codex",
+      "apple-parallel-b"
+    ],
+    [
+      "kt-apple-codex",
+      "apple-parallel-qa"
+    ],
+    [
+      "apple-parallel-a",
+      "apple-sheet-style"
+    ],
+    [
+      "apple-parallel-b",
+      "kt-neutral-demo"
+    ],
+    [
+      "apple-parallel-qa",
+      "apple-parallel-a"
+    ],
+    [
+      "apple-parallel-qa",
+      "apple-parallel-b"
     ]
   ],
   "sourceCrosslinks": [
