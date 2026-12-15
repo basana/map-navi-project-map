@@ -2854,6 +2854,20 @@
       "details": "Каждое существенное изменение Core проверять в A и B. Статусы: planned, in progress, committed, preview, verified, blocked. Для каждой задачи SHA, URL, дата проверки, результат, блокер. Предлагаемые контрольные даты: 22.12, 10.01, 20.01, 26.01. Не считать обсуждение началом реализации.",
       "status": "planned",
       "source": "map-navi"
+    },
+    {
+      "id": "project-memory-continuity",
+      "group": "governance",
+      "title": "MAP NAVI — PROJECT MEMORY & CONTINUITY",
+      "summary": "Постоянная память проекта; ключевые слова, решения, журнал, задачи, ссылки, творческие оригиналы, переход между чатами.",
+      "details": "Перед продолжением темы читать документацию. После этапа сохранять решения, предложения, статусы, SHA, Preview, тесты, блокировки и следующий шаг. Не считать обсуждение реализацией. Оригинальные изображения и ссылки сохранять отдельно; закрытые материалы не публиковать. PROJECT_MEMORY.md создан; остальные журналы предстоит создать.",
+      "status": "planned",
+      "links": [
+        {
+          "label": "PROJECT_MEMORY.md",
+          "url": "https://github.com/basana/map-navi-project-map/blob/main/PROJECT_MEMORY.md"
+        }
+      ]
     }
   ],
   "edges": [
@@ -3752,6 +3766,14 @@
     [
       "apple-parallel-qa",
       "apple-parallel-b"
+    ],
+    [
+      "project-memory-continuity",
+      "architectural-storymarks"
+    ],
+    [
+      "project-memory-continuity",
+      "apple-parallel-qa"
     ]
   ],
   "sourceCrosslinks": [
