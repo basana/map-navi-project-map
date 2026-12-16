@@ -8,12 +8,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: Check read-only API access
+      - name: Check documented API endpoints
         env:
           GOAT_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
         run: |
           set +x
           test -n "$GOAT_TOKEN" || { echo 'Missing repository secret'; exit 1; }
-          status=$(curl --silent --show-error --max-time 20 --output /dev/null --write-out '%{http_code}' -H "Authorization: Bearer $GOAT_TOKEN" -H 'Content-Type: application/json' 'https://rhine-guide.goatcounter.com/api/v0/stats/total')
-          echo "GoatCounter HTTP status: $status"
-          test "$status" = 200
+          ok=0
+          for endpoint in me stats/total stats/hits; do
+            status=$(curl --silent --show-error --max-time 20 --output /dev/null --write-out '%{http_code}' -H "Authorization: Bearer $GOAT_TOKEN" -H 'Content-Type: application/json' "https://rhine-guide.goatcounter.com/api/v0/$endpoint")
+            echo "$endpoint: HTTP $status"
+            if [[ "$endpoint" == stats/* && "$status" == 200 ]]; then ok=1; fi
+          done
+          test "$ok" = 1
