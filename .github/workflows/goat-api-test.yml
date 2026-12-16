@@ -1,0 +1,19 @@
+name: GOAT API connectivity test
+on:
+  push:
+    branches: [goat-api-test]
+permissions: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check read-only API access
+        env:
+          GOAT_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+        run: |
+          set +x
+          test -n "$GOAT_TOKEN" || { echo 'Missing repository secret'; exit 1; }
+          status=$(curl --silent --show-error --max-time 20 --output /dev/null --write-out '%{http_code}' -H "Authorization: Bearer $GOAT_TOKEN" -H 'Content-Type: application/json' 'https://rhine-guide.goatcounter.com/api/v0/stats/total')
+          echo "GoatCounter HTTP status: $status"
+          test "$status" = 200
