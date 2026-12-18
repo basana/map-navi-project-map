@@ -2868,6 +2868,58 @@
           "url": "https://github.com/basana/map-navi-project-map/blob/main/PROJECT_MEMORY.md"
         }
       ]
+    },
+    {
+      "id": "live-guided-experiences",
+      "group": "live",
+      "title": "🔴 MAP NAVI — LIVE GUIDED EXPERIENCES",
+      "subtitle": "MAP NAVI Premium · Bringing the destination on board.",
+      "status": "agreed",
+      "summary": "Гид ведёт экскурсию с берега для пассажиров речного круиза, в том числе для гостей с ограниченной мобильностью.",
+      "details": "LIVE Public Viewing, LIVE Private Tour и Hybrid Tour. Вопросы в прямом эфире. Рабочие чаты — DEV, DESIGN, PARTNER. Связанные направления — CONTENT, Синие рисунки, STORYMARKS, PARTNER & PROMO, Special Experiences.",
+      "where": "Карта проекта · 18.12.2026",
+      "next": "Проверить спрос и связь. Провести один англоязычный пилот в Deutsches Eck, Koblenz (20–30 минут). После оценки решить вопрос о масштабировании.",
+      "links": [],
+      "source": "map-navi"
+    },
+    {
+      "id": "live-guided-experiences-dev",
+      "group": "live",
+      "title": "🔴 MAP NAVI — LIVE GUIDED EXPERIENCES • DEV",
+      "subtitle": "MAP NAVI Premium · Bringing the destination on board.",
+      "status": "agreed",
+      "summary": "Техническая проверка видеосвязи на борту.",
+      "details": "Рабочий чат направления Live Guided Experiences. Пилот в подготовке.",
+      "where": "Карта проекта · 18.12.2026",
+      "next": "Проверить экраны, внешний сигнал, звук и обратную связь.",
+      "links": [],
+      "source": "map-navi"
+    },
+    {
+      "id": "live-guided-experiences-design",
+      "group": "live",
+      "title": "🔴 MAP NAVI — LIVE GUIDED EX• DESIGN",
+      "subtitle": "MAP NAVI Premium · Bringing the destination on board.",
+      "status": "agreed",
+      "summary": "Визуальная подача экскурсии на большом экране.",
+      "details": "Рабочий чат направления Live Guided Experiences. Пилот в подготовке.",
+      "where": "Карта проекта · 18.12.2026",
+      "next": "Подготовить переходы между эфиром и авторскими фотографиями.",
+      "links": [],
+      "source": "map-navi"
+    },
+    {
+      "id": "live-guided-experiences-partner",
+      "group": "live",
+      "title": "🔴 MAP NAVI — LIVE GUIDE EX• PARTNER",
+      "subtitle": "MAP NAVI Premium · Bringing the destination on board.",
+      "status": "agreed",
+      "summary": "Работа с круизными компаниями и туроператорами.",
+      "details": "Рабочий чат направления Live Guided Experiences. Пилот в подготовке.",
+      "where": "Карта проекта · 18.12.2026",
+      "next": "Проверить данные судов на Рейне и Мозеле и найти партнёра для пилота.",
+      "links": [],
+      "source": "map-navi"
     }
   ],
   "edges": [
@@ -3774,6 +3826,38 @@
     [
       "project-memory-continuity",
       "apple-parallel-qa"
+    ],
+    [
+      "live-guided-experiences",
+      "live-guided-experiences-dev"
+    ],
+    [
+      "live-guided-experiences",
+      "live-guided-experiences-design"
+    ],
+    [
+      "live-guided-experiences",
+      "live-guided-experiences-partner"
+    ],
+    [
+      "live-guided-experiences",
+      "live-tours"
+    ],
+    [
+      "live-guided-experiences",
+      "premium-modes"
+    ],
+    [
+      "live-guided-experiences",
+      "architectural-storymarks"
+    ],
+    [
+      "live-guided-experiences",
+      "cruise-prospects"
+    ],
+    [
+      "live-guided-experiences",
+      "partner-model"
     ]
   ],
   "sourceCrosslinks": [
