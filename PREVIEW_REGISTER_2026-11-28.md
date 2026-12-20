@@ -124,3 +124,9 @@ A source branch is not a published Preview. A URL is not proof of which source i
 ## SHOP-READY · Original HTML
 
 [Separate preview](https://basana.github.io/map-navi-project-map/shop-ready/postcards/) · [Unmodified source](https://github.com/basana/turret-tales-preview/blob/bc77e8cf13f9a5e416b63396b8df9a15e7aff6f8/postcards/index.html). Standalone comparison copy. Keep delivery terms from the newer feature branch when reviewing any production update. No Netlify deploy.
+
+## Street test 01 · [A6](https://basana.github.io/map-navi-project-map/street-test/)
+
+Проба после отзывов гостей. [Сравнение 1:1](street-test/compare-A4.pdf).
+
+SHOP-READY проверен на 320/390/768/1280 px в WebKit и Chromium. При проверке https://turrettales.de/postcards/ вернул 200. HTML совпадает с 82a1c3569649226e97e5e6e7b7418167ac2bd4a3. Все 38 изображений совпадают с ZIP. [Резервная папка магазина](shop-ready/netlify-postcards-patch-only.zip) содержит только postcards/. Не публиковать как отдельный Netlify Drop.
