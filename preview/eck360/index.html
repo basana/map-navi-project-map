@@ -1,0 +1,143 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Deutsches Eck · MAP NAVI</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#f8f2e4;color:#193e51;font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif;overflow:hidden;user-select:none}main{height:100dvh;display:flex;flex-direction:column}header{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 20px 10px;z-index:1}small{font-size:10px;font-weight:700;letter-spacing:2px;color:#85364a}h1,h2{font:normal 28px Georgia,serif;margin:4px 0}h2{font-size:23px}button{border:none;background:#fffdf6;color:inherit;font:inherit;font-weight:500;cursor:pointer;border-radius:22px;padding:12px 15px;box-shadow:0 1px 5px #204a5617;min-height:42px}button:active{opacity:.64}section{flex:1;min-height:0;position:relative;background:radial-gradient(ellipse,#fffef7,#f8f2e4 74%)}canvas{width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#tools{position:absolute;right:13px;bottom:40px;display:grid;gap:6px}#tools button{padding:0;width:42px;font-size:23px}#hint{position:absolute;bottom:11px;width:100%;text-align:center;font-size:12px;color:#405d68;pointer-events:none}#dial{display:grid;place-items:center;gap:3px;font-size:11px;font-variant-numeric:tabular-nums;padding:4px 10px;background:transparent;box-shadow:none}#needle{color:#8f3348;font-size:23px}footer{background:#fffcf5;border-radius:26px 26px 0 0;padding:9px max(16px,calc(50vw - 310px)) calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 23px #163a5012;z-index:1}.bar{width:42px;height:4px;border-radius:4px;background:#d7d2c8;margin:0 auto 12px}.row{display:flex;gap:7px;align-items:center;justify-content:space-between}.switch{display:flex;background:#efece3;padding:3px;border-radius:24px;margin:12px 0 9px}.switch button{flex:1;background:none;box-shadow:none;font-size:14px;min-height:37px;padding:7px 4px}.switch .on,.on{background:#1d516b;color:white}#loc{background:#862e45;color:white;flex:1}#views{flex:1}#extra{max-height:30dvh;overflow:auto}#extra button{font-size:13px;margin:4px 3px;padding:9px 12px}p{font-size:13px;line-height:1.4;margin:8px 0}#fold{font-size:19px;padding:0;width:42px}footer.mini .hide{display:none}footer.mini #fold{transform:rotate(180deg)}@media(max-height:520px){header{position:absolute;top:0;width:100%;pointer-events:none}#dial{pointer-events:auto}h1{font-size:20px}footer{position:absolute;bottom:0;left:0;width:245px;padding:9px}h2{font-size:18px}#hint{display:none}#loc,#views{font-size:12px;padding:6px}#extra{max-height:30vh}}
+</style>
+<main><header><div><small>MAP NAVI　/　KOBLENZ</small><h1>Deutsches Eck</h1></div><button id="dial" aria-label="Вид с севера"><span id="needle">▲</span><span id="deg"></span></button></header>
+<section><canvas aria-label="Трёхмерная схема Немецкого угла"></canvas><div id="tools"><button id="plus" aria-label="Приблизить">+</button><button id="minus" aria-label="Отдалить">−</button><button id="reset" aria-label="Исходный вид">↺</button></div><div id="hint">Вращайте пальцем · Два пальца для масштаба</div></section>
+<footer><div class="bar"></div><div class="row"><div><small>360°　/　ЭСКИЗ</small><h2 id="title">Вильгельм I</h2></div><button id="fold" aria-label="Свернуть или раскрыть">⌄</button></div>
+<div class="hide"><div class="switch"><button id="mon" class="on">Монумент</button><button id="land">Весь мыс</button><button id="ride">Всадник</button></div>
+<div class="row"><button id="views">Ракурсы</button><button id="loc">◎ Где я стою?</button></div><div id="extra"></div></div></footer></main>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas'),ctx=c.getContext('2d'),pi=Math.PI,rad=pi/180,{sin,cos,hypot}=Math;
+let scene=[],group=0,mode=0,a=-1.05,b=.31,zoom=1,W,H,scale,ca,sa,cb,sb,focus,frame,gps=null,manual=false,request=0;
+function face(p,t=0,line=false){scene.push({p,t,line,group,center:[0,1,2].map(j=>p.reduce((s,v)=>s+v[j],0)/p.length)})}
+function line(p,t=4){face(p,t,true)}
+function join(u,v,t){for(let i=0;i<u.length;i++){let j=(i+1)%u.length;face([u[i],u[j],v[j],v[i]],t)}}
+function box(x,y,z,w,d,h,t=0,k=1,rot=0){
+let rect=(z,f)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[x+f*(i*w*cos(rot)-j*d*sin(rot))/2,y+f*(i*w*sin(rot)+j*d*cos(rot))/2,z]);
+let u=rect(z,1),v=rect(z+h,k);join(u,v,t);
+if(w>8&&d>5){for(let i=0;i<4;i++)face([v[i],v[(i+1)%4],[x,y,z+h]],t+10)}else face(v,t)}
+function loft(rows,t=2,n=8,along=false){let prev;for(let [x,y,z,r,s] of rows){let ring=Array.from({length:n},(_,i)=>{let q=2*pi*i/n;return along?[x+r*cos(q),y,z+s*sin(q)]:[x+r*cos(q),y+s*sin(q),z]});if(prev)join(prev,ring,t);else face(ring,t);prev=ring}face(prev,t)}
+function limb(points,t=2){loft(points.map(([x,y,z,r])=>[x,y,z,r,r]),t,6)}
+// Crescent colonnade, parapets and terraces
+group=1;
+for(let i=-12;i<=12;i++){let q=i*.099,x=33*sin(q),y=-33*cos(q);
+box(x,y,0,3.4,4,1,1,1,q);box(x,y,1,1.35,1.7,5.1,0,1,q);box(x,y,5.8,1.9,2.1,.5,1,1,q);box(x,y,6.3,3.4,2.5,1,0,1,q);box(x,y,7.3,3.4,3,.32,1,1,q);
+if(Math.abs(i)==12){box(x,y,0,5,5,8,0,.91,q);box(x,y,8,5.3,5.3,.7,1);loft([[x,y,8.7,1,1],[x,y,10.6,1.6,1.6],[x,y,11,.7,.7]],1)}}
+for(let j=0;j<12;j++)box(0,0,.28*j,55-j,44-j,.29,0);
+group=0;
+for(let [z,w,d,h,k,t] of [[3.36,26,21,1,.97,1],[4.36,24.5,20,5,.88,0],[9.36,22.4,18.3,.65,1,1],[10,21,17,.75,1,0],[10.75,19,15,3,.78,0],[13.75,15,12,.55,1,1],[14.3,10,7,6,1,2],[20.3,16,13,.75,1,1],[21,16.8,13.8,.45,1,0],[21.45,14,11,1.1,1,0],[22.55,14.4,11.4,.4,1,1],[22.95,12,9,1.5,.9,0],[24.45,11.8,9,.5,1,1],[24.95,9,7,1.3,.9,0],[26.25,8.6,6.8,.45,1,1]])box(0,0,z,w,d,h,t,k);
+for(let s of [-1,1]){
+for(let i=-2;i<=2;i++){let x=i*3.12;box(x,s*5.2,14.3,1.65,1.65,5.6,0,.87);box(x,s*5.2,19.9,2,2,.4,1);box(x,s*5.2,14.3,2,2,.48,1)}
+for(let i=-1;i<=1;i++){box(6.23*s,i*2.6,14.3,1.7,1.6,5.7,0,.89);box(6.23*s,i*2.6,19.9,2,1.9,.45,1)}
+for(let i=-5;i<=5;i++)box(i*1.12,s*5.56,21.65,.42,.12,.58,2);
+for(let j=1;j<=4;j++){let v=1-.12*j/5;line([[-12.25*v,10*v*s,4.36+j],[12.25*v,10*v*s,4.36+j],[12.25*v,0,4.36+j]],3)}
+for(let i=-4;i<=4;i++)line([[i*2.2,s*10,4.36],[i*1.94,s*8.81,9.36]],3)
+}
+for(let j=0;j<15;j++)box(0,-16+j*.39,3.36+j*.42,7,.42,.43,0);
+for(let i=-9;i<=9;i++)box(i*.82,6.4,21.45,.09,.09,1,1);
+line([[-7.6,6.4,22.45],[7.6,6.4,22.45]]);
+for(let i=-6;i<=6;i++){
+let x=i*.75;line([[x,9.84,5.1],[x,9.48,6.6],[x,9.34,7.2]],3)
+}
+for(let s of [-1,1])for(let i=-4;i<=4;i++)line([[s*12.3,i*1.9,4.36],[s*10.83,i*1.67,9.36]],3);
+// Equine anatomy, rider and winged companion, metres above plinth
+group=2;
+function horse(rows,t=2,n=10,along=false){loft(rows.map(([y,z,r,s,x=0])=>[x-.6,y,26.7+z,r,s]),t,n,along)}
+horse([[-3.9,5,.45,.6],[-3.2,5.25,1.17,1.42],[-2.2,5.2,1.38,1.52],[-.7,4.96,1.26,1.55],[.75,5,1.29,1.57],[1.9,5.2,1.18,1.58],[2.65,5.4,.71,1]],2,12,true);
+horse([[1.5,5,.94,1.2],[1.96,6.4,1,1.22],[2.1,7.4,.78,.96],[2.6,8.24,.65,.76],[3,8.7,.45,.57]]);
+horse([[2.5,8.15,.42,.64],[3.16,8,.75,.91],[3.85,7.66,.58,.72],[4.48,7.11,.43,.48],[4.84,7.04,.34,.31]],2,9,true);
+for(let s of [-1,1]){
+horse([[3,8.55,.22,.21,.38*s],[2.91,9.38,.025,.03,.52*s]],2,5);
+let leg=(p)=>horse(p.map(([y,z,r])=>[y,z,r,r*1.16,.78*s]),2,7);
+leg([[-2.55,5.6,.59],[-2,3.68,.54],[-3.26+s*.34,2.27,.33],[-3.04+s*.62,.58,.18],[-2.92+s*.62,.35,.32],[-2.8+s*.62,.02,.35]]);
+leg(s>0?[[1.65,5.4,.52],[1.44,3.6,.4],[1.84,2.17,.27],[1.81,.5,.18],[2,0,.35]]:[[1.8,5.3,.52],[2,3.9,.36],[3.36,3.14,.33],[2.88,1.72,.18],[3.05,1.29,.34]]);
+horse([[-.65,6.85,.49,.5,.83*s],[.44,5.62,.39,.45,1.31*s],[.19,4.13,.25,.3,1.43*s],[.5,4,.27,.54,1.43*s]],2,7);
+horse([[-.56,9.31,.37,.45,.82*s],[.03,8.09,.31,.4,1*s],[1.54,7.69,.2,.3,.49*s]],2,7);
+line([[-.6+s*.49,1.5,34.4],[-.6+s*.94,2.82,33.3],[-.6+s*.48,4.26,33.78]],4)}
+horse([[-3.23,5.98,.43,.41],[-4.32,4.77,.5,.62],[-4.69,2.7,.46,.61],[-5.48,1.19,.25,.31],[-5.9,1.09,.04,.05]]);
+horse([[-.66,6.21,1.04,1.05],[-.61,7.73,.77,.71],[-.65,9.18,1.08,.67],[-.63,9.68,.54,.5],[-.6,9.92,.36,.38]]);
+horse([[-.38,9.87,.37,.46],[-.51,10.57,.54,.61],[-.54,10.93,.48,.56],[-.49,11,.72,.83],[-.54,11.41,.54,.65],[-.57,11.62,.23,.33],[-.61,12.36,.06,.05]]);
+horse([[-3.3,5.8,1.36,.52],[-2.3,7.2,1.21,.57],[-1.13,9.4,.92,.4]],1);
+limb([[1.66,0,26.75,1],[1.66,.33,30,.64],[1.68,.31,31.7,.48],[1.7,.39,32.74,.81],[1.7,.42,33.19,.29],[1.7,.5,33.67,.51],[1.7,.5,34.21,.12]],1);
+for(let i=0;i<6;i++)limb([[1.8,-.4,31,.18],[2+i*.14,-1.7,32.3,.27],[2.2+i*.16,-3.3+i*.3,35.65-i*.65,.04]],1);
+limb([[2.85,.9,26.7,.07],[2.85,.9,36,.07]],2);limb([[2.85,.9,35,.07],[3.28,.9,36.1,.34],[2.85,.9,37.4,.06]],1);
+group=3;
+let coast=[[0,102],[-5,98],[-52,-23],[-68,-90],[66,-90],[47,-13],[5,98]];
+for(let i=0;i<coast.length;i++){let p=coast[i],q=coast[(i+1)%coast.length];face([[...p,-3],[...q,-3],[...q,0],[...p,0]],1)}
+for(let s of [-1,1]){
+for(let i=0;i<9;i++){let x=s*(10+i*3.86),y=77-i*9.5;line([[x,y,0],[x,y,9]],4);face([[x,y,9],[x+2.7,y-.8,8.6],[x+2.7,y-.8,7.3],[x,y,7.7]],5)}
+for(let i=0;i<9;i++){let x=s*(38+i*2.15),y=-12-i*8;line([[x,y,0],[x,y,6]]);loft([[x,y,3,1,1],[x,y,5,3.8,3.7],[x,y,9,2.7,2.8],[x,y,10,.5,.5]],6,6)}
+}
+let palette=['#d3eaf3','#92c5df','#609dc3','#81b3c9','#255f82','#983950','#d6e0d1'];
+function proj([x,y,z]){let d=x*sa+y*ca;return [W/2+(y*sa-x*ca)*scale,H*.48+((d-focus[0]*ca)*sb-(z-focus[1])*cb)*scale]}
+function path(points){ctx.beginPath();for(let p of points)ctx.lineTo(...proj(p))}
+function gLayer(f){if(f.group===3)return -200;if(f.group===0&&f.center[2]<14.3)return -90+f.center[2];if(f.group===1&&f.center[2]<3.36&&Math.abs(f.center[0])<27.6&&Math.abs(f.center[1])<=22)return -120+f.center[2];return 0}
+function paint(){
+frame=0;ca=cos(a);sa=sin(a);cb=cos(b);sb=sin(b);focus=[[0,18],[6,2],[0,32]][mode];scale=zoom*Math.min(W/[46,226,16][mode],H/[52,238,17][mode]);
+ctx.clearRect(0,0,W,H);ctx.fillStyle="#fbf6ea";ctx.fillRect(0,0,W,H);ctx.lineJoin='round';ctx.lineCap='round';
+if(mode===1){
+ctx.fillStyle='#cee6ec';ctx.fillRect(0,0,W,H);
+for(let i=-25;i<26;i++){path([[-420,i*10,-3],[420,i*10,-3]]);ctx.strokeStyle='#aacfdc';ctx.lineWidth=.45;ctx.stroke()}
+path(coast.map(p=>[...p,0]));ctx.closePath();ctx.fillStyle='#f9f1dc';ctx.fill();ctx.strokeStyle='#598ca8';ctx.lineWidth=1.6;ctx.stroke();
+for(let k of [.94,.87,.81]){path(coast.map(([x,y])=>[x*k,y*k,0]));ctx.strokeStyle='#c2b595';ctx.lineWidth=.8;ctx.stroke()}
+for(let [x,y,t] of [[-60,38,'МОЗЕЛЬ'],[57,38,'РЕЙН']]){ctx.font='italic 13px Georgia';ctx.textAlign='center';ctx.fillStyle='#315f7b';ctx.fillText(t,...proj([x,y,-3]))}
+}
+if(mode!==2){let p=proj([0,0,0]);ctx.save();ctx.translate(...p);ctx.scale(scale,scale*sb);ctx.fillStyle='#37628719';ctx.beginPath();ctx.ellipse(0,0,31,26,0,0,2*pi);ctx.fill();ctx.restore()}
+let list=[];for(let f of scene){if(f.group===3&&mode!==1||mode===2&&f.group===1)continue;
+let [x,y,z]=f.center;let [u,v]=proj(f.center);if((f.group==2||f.group==1)&&(u<-scale*8||u>W+scale*8||v<-scale*8||v>H+scale*8))continue;
+f.layer=gLayer(f);f.depth=(x*sa+y*ca)*cb+z*sb+(f.line?.15:0);list.push(f)}
+list.sort((l,r)=>l.layer-r.layer||l.depth-r.depth);
+for(let f of list){let {p,t,line,group:g}=f;path(p);if(!line){ctx.closePath();ctx.fillStyle=palette[t%10];ctx.globalAlpha=g===2?.76:.60;ctx.fill()}
+ctx.globalAlpha=line?.78:g===2?.69:.85;ctx.strokeStyle=line?palette[t]:t===5?'#8f3346':t===6?'#6a938f':'#225e89';ctx.lineWidth=line?1:g===2?(mode===2?.74:mode===1?.26:.48):mode===1?.62:1;if(t<10)ctx.stroke()}
+ctx.globalAlpha=1;
+if(gps&&mode===1){let [x,y]=proj([...gps,1]);ctx.beginPath();ctx.arc(x,y,7,0,pi*2);ctx.fillStyle='#962744';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=2;ctx.stroke()}
+let deg=(Math.round(a/rad+33)%360+360)%360;$('#deg').textContent=String(deg).padStart(3,'0')+'°';$('#needle').style.transform='rotate('+(180-deg)+'deg)'}
+function draw(){if(!frame)frame=requestAnimationFrame(paint)}
+new ResizeObserver(()=>{W=c.clientWidth;H=c.clientHeight;let k=Math.min(devicePixelRatio,2);c.width=W*k;c.height=H*k;ctx.setTransform(k,0,0,k,0,0);draw()}).observe(c)
+let ids=['mon','land','ride'],names=['Вильгельм I','Слияние рек','Конная группа'];
+function setMode(m){mode=m;zoom=1;b=[.31,1.05,.16][m];$('#title').textContent=names[m];ids.forEach((v,i)=>$('#'+v).classList.toggle('on',i===m));draw()}
+function closePanel(){request++;manual=false;$('#extra').replaceChildren();$('#hint').textContent='Вращайте пальцем · Два пальца для масштаба'}
+ids.forEach((v,i)=>$('#'+v).onclick=()=>{closePanel();if(i===1)a=147*rad;setMode(i)});
+function reset(){closePanel();a=mode===1?147*rad:-1.05;setMode(mode)}
+$('#reset').onclick=reset;$('#dial').onclick=()=>{a=-33*rad;draw()};
+$('#fold').onclick=()=>{$('footer').classList.toggle('mini');closePanel()};
+function mag(f){zoom=Math.max(.56,Math.min(3.2,zoom*f));draw()}
+$('#plus').onclick=()=>mag(1.24);$('#minus').onclick=()=>mag(1/1.24);
+let pointers=new Map(),dist=0,last=0,moved=false,origin;
+function distance(){let [p,q]=[...pointers.values()];return hypot(p[0]-q[0],p[1]-q[1])}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===1){origin=[e.clientX,e.clientY];moved=false}else{dist=distance();moved=true}};
+c.onpointermove=e=>{let p=pointers.get(e.pointerId);if(!p)return;let x=e.clientX,y=e.clientY;pointers.set(e.pointerId,[x,y]);if(pointers.size===2){let d=distance();if(dist>2)mag(d/dist);dist=d}else if(!manual){a-=(x-p[0])*2*pi/W;b=Math.max(.03,Math.min(pi/2,b+(y-p[1])*.006));draw()}if(hypot(x-origin[0],y-origin[1])>5)moved=true};
+c.onpointercancel=e=>pointers.delete(e.pointerId);
+c.onpointerup=e=>{pointers.delete(e.pointerId);if(moved)return;if(manual){let r=c.getBoundingClientRect(),u=(e.clientX-r.left-W/2)/scale,v=(e.clientY-r.top-H*.48)/scale+6*ca;locate(u*sa+v*ca,-u*ca+v*sa,'Вручную');return}
+if(Date.now()-last<320)reset();last=Date.now()};
+c.onwheel=e=>{e.preventDefault();mag(Math.exp(-e.deltaY*.001))};c.ondblclick=reset;
+let panel=$('#extra');
+function btn(label,fn){let el=document.createElement('button');el.textContent=label;el.onclick=fn;panel.append(el)}
+function msg(s){let p=document.createElement('p');p.textContent=s;panel.append(p)}
+$('#views').onclick=()=>{let active=panel.dataset.kind==='view'&&panel.childNodes.length;closePanel();if(active)return;panel.dataset.kind='view';
+for(let [label,az,tilt] of [['С Рейна',120,14],['С Мозеля',305,15],['От крепости',82,29],['Сверху',0,90],['С тыла',213,16],['С мыса',33,12]])btn(label,()=>{a=(az-33)*rad;b=tilt*rad;zoom=1;closePanel();draw()})};
+function locate(x,y,source){closePanel();let d=hypot(x,y);gps=d<103?[x,y]:null;if(d>2)a=Math.atan2(x,y);setMode(0);panel.dataset.kind='gps';msg(source+' · '+(d<1000?Math.round(d)+' м':(d/1000).toFixed(1)+' км')+' до центра. '+(d<=2?'Слишком близко для определения стороны.':'Вид со стороны выбранной точки.'));if(gps)btn('Точка на мысе',()=>{setMode(1);b=pi/2;draw()});btn('Готово',closePanel)}
+function choose(note){closePanel();panel.dataset.kind='gps';msg(note);btn('Указать на схеме',()=>{closePanel();setMode(1);manual=true;b=pi/2;a=147*rad;$('#hint').textContent='Коснитесь своей позиции на схеме';draw()});
+btn('Демо · у Рейна',()=>locate(32,12,'Демо без GPS'));btn('Закрыть',closePanel)}
+function findMe(){
+ closePanel();gps=null;draw();
+ const help=location.protocol==='file:'?' Для проверки на Mac запустите Mac.command в папке Eck360.':'';
+ if(!window.isSecureContext||!navigator.geolocation)return choose('Геолокация недоступна на этой странице. Откройте её через HTTPS или localhost.'+help);
+ const token=request;
+ msg('Запрашиваем геопозицию… Координаты остаются на устройстве.');
+ btn('Отмена',closePanel);
+ let done=false;
+ const finish=fn=>{if(done||request!==token)return;done=true;clearTimeout(timer);fn()};
+ const fail=e=>finish(()=>choose(({1:'Доступ к геопозиции запрещён. Проверьте разрешение для браузера в macOS и для этой страницы.',2:'Устройство не смогло определить положение.',3:'Браузер не ответил вовремя. Повторите запрос.'}[e.code]||'Браузер не смог запросить геопозицию.')+help));
+ const timer=setTimeout(()=>fail({code:3}),16000);
+ try{navigator.geolocation.getCurrentPosition(({coords:p})=>finish(()=>{
+ let dx=(p.longitude-7.60563)*70900,dy=(p.latitude-50.36414)*111230,t=33*rad,d=hypot(dx,dy);
+ const status='Геопозиция получена. До памятника ≈ '+(d>=1000?(d/1000).toFixed(1)+' км':Math.round(d)+' м')+', точность ±'+Math.ceil(p.accuracy)+' м. ';
+ if(d>800)return choose(status+'Авторакурс работает в радиусе 800 м. Попробуйте демо.');
+ if(p.accuracy>Math.min(45,d)||d<2)return choose(status+'Для выбора стороны точности недостаточно.');
+ locate(dx*cos(t)-dy*sin(t),dx*sin(t)+dy*cos(t),'Геопозиция ±'+Math.ceil(p.accuracy)+' м')
+ }),fail,{enableHighAccuracy:true,timeout:12000,maximumAge:0})}catch(e){fail(e)}
+}
+$('#loc').onclick=findMe;
+</script></html>
